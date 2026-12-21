@@ -25,3 +25,11 @@ The [submission record](SUBMISSION.md) contains the text and links sent for revi
 ## Next step
 
 At 21 vertices, already the configuration bound for five recruits, one red edge incident to 0 and none incident to 1 gives 66,592, exceeding the threshold of 59,049. This is a failure of the upper estimate. It is not a losing position. The formula can be checked with the functions in check.py using T(19,5,8,0) − 3 binom(17,3) + 2 binom(16,2) + T(14,4,6,1) + T(13,4,6,0). The next step is to preserve more of the forced red and blue incidences in the compression or find a six-clique opening with comparable control.
+
+## Follow-up · 21 December 2026
+
+We looked for a stronger opening, starting at 21. The candidate builds a blue six-clique. The key small boards are a complete graph on six vertices with one edge unavailable and a complete graph on seven vertices with a matching of three unavailable. Bob moves first on each board. A search with four blue turns succeeds on both, even when Alice plays on the board after each turn.
+
+Ignoring all blue exclusions and keeping just the total number of red edges fails badly. Sixteen red moves could already contain a red six-clique. Shifting within two blocks of vertices gave a preliminary bound through 35. A cleaner estimate preserves the exact number of vertices incident to a red edge. Every connected component after the resulting restricted shifts has a universal vertex, which then permits every shift within it. This gives a candidate through 40. Next, check the reduction, the timing and the support enumeration independently.
+
+In parallel we are investigating a sequence of nested blue stars with greedy replies to Alice outside the active vertex set, and the obstruction to matching newly touched vertices in the one-against-two game.
