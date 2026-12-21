@@ -2,9 +2,9 @@
 
 Fahd AfwAllah · 21 December 2026 · [AI disclosure](README.md)
 
-**Theorem.** In the second game of [Erdős problem 778](https://www.erdosproblems.com/778), Bob wins for every $21\le n\le40$.
+**Theorem.** In the second game of [Erdős problem 778](https://www.erdosproblems.com/778), Bob wins for every $21\le n\le41$.
 
-Alice colors one free edge of $K_n$ red, then Bob colors two free edges blue, until the board is full. A player with fewer edges available takes all that remain. Bob needs his largest clique to be strictly larger than Alice's. This extends [the earlier note](proof.md) on 8 through 20. The finite computations in this proof are in [six.py](six.py), which uses only integer arithmetic.
+Alice colors one free edge of $K_n$ red, then Bob colors two free edges blue, until the board is full. A player with fewer edges available takes all that remain. Bob needs his largest clique to be strictly larger than Alice's. This extends [the earlier note](proof.md) on 8 through 20. The finite computations in this proof are in [six.py](six.py) and [extra.py](extra.py). Both use only integer arithmetic. Sections 1–5 prove the claim through 40. Section 6 treats 41.
 
 ## 1. Opening
 
@@ -65,7 +65,7 @@ The helper `value` evaluates coefficients by excluding or including the least re
 
 ## 5. Upper bound and defense
 
-A live set contains no blue edge. Sum $3^r$ over all live six-sets to obtain $P$. Pad the board to 40 vertices with free edges, which can only increase $P$. Let $d$ be the sum of the red degrees of the anchors and $y$ the red degree of vertex 0. We have $1\le y\le d$ since $02$ is red and $01$ is blue.
+A live set contains no blue edge. Sum $3^r$ over all live six-sets to obtain $P$. In this section assume $n\le40$. Pad the board to 40 vertices with free edges, which can only increase $P$. Let $d$ be the sum of the red degrees of the anchors and $y$ the red degree of vertex 0. We have $1\le y\le d$ since $02$ is red and $01$ is blue.
 
 The graph on the 38 nonanchors has $q=t+6-d\ge\ell$ red edges. Let $h$ count its nonisolated vertices. We have $h\ge s$, and $h\ge s+2$ if $d=1$, since then $A_2$ avoids the anchors and its endpoints were excluded from $S$. At most $e$ red edges among nonanchors have both ends outside $S$, where
 
@@ -100,3 +100,21 @@ For the second link we may still use all $d-y$ marks, as $12$ is blue. The funct
 | 10 | 14,284,712 |
 
 All are below $3^{15}=14,348,907$. Bob now takes a free edge of maximum load twice per turn, recomputing after each choice. The load is the sum of the current weights of live six-sets containing the edge. Each blue edge removes its load and cannot increase any other load. Alice adds twice the load of her chosen edge, at most what Bob just removed. A short last blue turn can only help. Thus $P$ remains below the weight of a single red six-clique, and Bob wins.
+
+## 6. One more vertex
+
+**Addendum.** Bob also wins at $n=41$.
+
+Repeat the calculation of Section 5 with 39 nonanchors, keeping the component list for each shifted graph. The function `exceptional` in [extra.py](extra.py) checks every row before taking the maximum over component lists. Only seven rows give a bound of at least $3^{15}$. Each has a component $H$ with six vertices and thirteen edges, and at most two other nontrivial components, each a single edge. Since the shifts of Section 4 preserve component vertex sets and internal edge counts, the original red graph on the nonanchors in such a case has this same description. The sum of the two anchor terms is at most $395703$ in all seven rows.
+
+Bob can compute $P$ directly after $A_{t+6}$. If it is below the threshold he uses the usual defense. Otherwise the shifted bound must also exceed or equal the threshold, so the exceptional description applies. Bob colors the two nonred edges of $H$ blue, taking any spare choices elsewhere if either is already blue.
+
+After Alice's next move the contribution of sets containing an anchor is at most $3\cdot395703$. For the other sets we keep only the two blue exclusions in $H$. Before Alice's move the red edges outside $H$ on the nonanchors form a matching of size at most two. Enlarge it to size two for the estimate. Alice's next edge has an endpoint outside $H$, since all edges of $H$ are colored. If her edge avoids the anchors, mark one such endpoint. Counting the mark as an extra red edge in every set containing it bounds the effect of her move. If her edge meets an anchor we may still mark any nonanchor outside $H$ for an upper bound.
+
+The two blue edges in $H$ meet or are disjoint. The marked vertex lies on the matching or off it. For each of these four cases `contribution` enumerates subsets of the six vertices of $H$, four matching endpoints and one further vertex, filling to size six from 28 isolated vertices. The largest sum is $13042779$. We have
+
+```math
+ P\le13042779+3\cdot395703=14229888<14348907.
+```
+
+Bob can therefore use the same greedy defense from here.

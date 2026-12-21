@@ -45,7 +45,7 @@ These rules preserve the matching on the surviving candidates. No surviving cand
 
 Indeed an edge in the second case either adds one matching edge or causes the loss of one existing edge. Exactly $a-r$ candidates have been selected, including any subsequently retired.
 
-Let $L=s-1-2m+x$ be the initial number of unmatched candidates. At most one new unmatched candidate appears on an Alice move. Thus between Alice moves the number of unselected unmatched candidates never increases and stays zero once it reaches zero. On each of the $r-z$ moves retiring an unmatched candidate, it drops by three or reaches zero. Consequently
+Let $L=s-1-2m+x$ be the initial number of unmatched candidates. At most one new unmatched candidate appears on an Alice move. Thus the number of unselected unmatched candidates, measured just before each attack-round Alice move, never increases and stays zero once it reaches zero. On each of the $r-z$ moves retiring an unmatched candidate, it drops by three or reaches zero. Consequently
 
 ```math
  r-z\le\left\lceil\frac{L-e}{3}\right\rceil.
@@ -103,7 +103,7 @@ By (1) and the terminal cases, $T>b_j$ guarantees a blue $K_j$. In particular th
 
 At each retirement the vertex has at most two attack-round red edges to vertices still active. In a star this follows from the matching rule, including the edge just played. It also holds at any preliminary deletion in Section 3.
 
-As soon as Bob finishes the attack, retire all remaining vertices one at a time. Their attack-round red graph consists of a matching plus at most three more edges, since the four-turn finish begins with Bob. In any subset of $t\ge3$ vertices there are at most $\lfloor t/2\rfloor+3<3t/2$ edges for $t\ge4$, and at most three edges for $t=3$. Hence there is a vertex of degree at most two. Repeatedly retire one such vertex, using the same rule trivially for one or two vertices. This gives an order with at most two forward attack-round red edges per vertex. Only real red edges are counted.
+As soon as Bob finishes the attack, retire all remaining vertices one at a time. Their attack-round red graph consists of a matching plus at most three more edges, since the four-turn finish begins with Bob. Any subset of $t\ge4$ vertices spans at most $\lfloor t/2\rfloor+3<3t/2$ edges. A three-set spans at most three edges. Hence there is a vertex of degree at most two. Repeatedly retire one such vertex, using the same rule trivially for one or two vertices. This gives an order with at most two forward attack-round red edges per vertex. Only real red edges are counted.
 
 In particular any $j\ge2$ vertices span at most $2j-3$ of these edges. This counts at most two edges per vertex except for the last two, which contribute at most one between them.
 
