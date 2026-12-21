@@ -16,7 +16,7 @@ We give an opening followed by a greedy defense. The [finite verifier](check.py)
 
 ## 2. Defense
 
-Write $A_i$ for Alice's $i$th move and $B_i$ for the following turn of Bob. Fix $k=4$ or 5. A live $k$-set contains no blue edge. Give it weight $3^r$ if it contains $r$ red edges. Let $P$ be the sum of these weights. The load of a free edge is the sum over live sets containing that edge.
+In round $i$, denote Alice's move by $A_i$ and Bob's reply by $B_i$. Fix $k=4$ or 5. A live $k$-set contains no blue edge. Give it weight $3^r$ if it contains $r$ red edges. Let $P$ be the sum of these weights. The load of a free edge is the sum over live sets containing that edge.
 
 Once Bob has a blue $K_k$, it suffices to have
 
