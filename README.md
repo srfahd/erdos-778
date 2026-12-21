@@ -1,6 +1,6 @@
 # Erdős 778 · Bob wins through twenty vertices
 
-[Proof and strategy](proof.md) · [Research log](RESEARCH.md) · [Original question](https://www.erdosproblems.com/778)
+[Proof and strategy](proof.md) · [Research log](RESEARCH.md) · [Submission record](SUBMISSION.md) · [Original question](https://www.erdosproblems.com/778)
 
 Fahd AfwAllah · Partial result for review · 21 December 2026
 

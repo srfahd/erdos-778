@@ -18,6 +18,10 @@ Two final independent reviews checked the extended range, including the case of 
 
 The search included the references above, the [forum](https://www.erdosproblems.com/forum/thread/778), the later report and searches for the title, bias and problem number. The bounds for 8 and 9 had already been obtained. No matching result for 10 through 20 was found in the references checked. This search does not certify priority.
 
+## Publication
+
+The [submission record](SUBMISSION.md) contains the text and links sent for review as a partial result. The site confirmed receipt with reference **q7wmmw** on 21 December 2026. Acknowledgment does not imply acceptance.
+
 ## Next step
 
 At 21 vertices, already the configuration bound for five recruits, one red edge incident to 0 and none incident to 1 gives 66,592, exceeding the threshold of 59,049. This is a failure of the upper estimate. It is not a losing position. The formula can be checked with the functions in check.py using T(19,5,8,0) − 3 binom(17,3) + 2 binom(16,2) + T(14,4,6,1) + T(13,4,6,0). The next step is to preserve more of the forced red and blue incidences in the compression or find a six-clique opening with comparable control.
