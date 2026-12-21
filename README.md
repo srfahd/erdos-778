@@ -1,16 +1,40 @@
-# Erdős 778 · Bob wins through twenty vertices
+# Erdős 778 · The one-against-two clique game
 
-[Proof and strategy](proof.md) · [Research log](RESEARCH.md) · [Submission record](SUBMISSION.md) · [Original question](https://www.erdosproblems.com/778)
+Fahd AfwAllah · Partial results for review · 21 December 2026
 
-Fahd AfwAllah · Partial result for review · 21 December 2026
+**Bob wins for every order from 8 through 41, from 57 through 71, and from 87 onwards.** Combining these results with the [known wins on 4 through 7](https://erdosproblemaday.com/report/778) leaves 30 orders outside the proofs here, namely **42–56 and 72–86**.
 
-Alice colors one edge red, then Bob colors two edges blue. Bob has to finish with a strictly larger clique. This note gives a winning strategy on every complete graph from 8 to 20 vertices. Relative to the [previous certificates for 8 and 9](https://erdosproblemaday.com/day/778-bob-wins-k8-and-the-large-n-claim-refereed), the additional range is **10 through 20**.
+In the second game of [Erdős problem 778](https://www.erdosproblems.com/778), Alice colors one edge red, then Bob colors two edges blue. Bob needs a strictly larger final clique. These notes concern this question only. Neither of the other games is treated.
 
-Bob first builds a blue clique. He then protects his lead by coloring edges that remove the most weight from Alice's remaining chances of tying. The proof covers all replies by Alice, including the final incomplete turn. It does not settle the game for every order or address the two other games on the problem page.
+## Results and dependencies
 
-## Verify the bounds
+| Note | What it proves | Verification |
+| --- | --- | --- |
+| [Original opening](proof.md) | 8–20, extending the [certificates for 8 and 9](https://erdosproblemaday.com/day/778-bob-wins-k8-and-the-large-n-claim-refereed) | [check.py](check.py) |
+| [Six-clique opening](extension.md) | 21–40 by shifting with prescribed support, then 41 by an extra turn | [six.py](six.py), [extra.py](extra.py) |
+| [Nested blue stars](stars.md) | All orders from 136 onwards by a hand proof, plus two shorter intervals | [stars.py](stars.py) checks the arithmetic |
+| [Finite refinements](refine.md) | 57–71 and every order from 87 onwards, using the star argument | [refine.py](refine.py) |
 
-Run `python3 check.py` using Python 3.10 or later. No third-party packages are needed.
+[Didin and Pimenov](https://zenodo.org/records/21813052) previously proved the result for sufficiently large orders. The star proof combines an explicit attack on shrinking boards with greedy defense elsewhere. The refinement keeps track of the first two vertices to leave each potential red clique. The six-clique opening is independent of the star argument.
+
+See the [research log](RESEARCH.md) for prior work, restrictions of the methods and unresolved cases. The [first submission](SUBMISSION.md) covered 8–20.
+
+## Reproduce the results
+
+Use Python 3.10 or later in this directory. The programs need only the standard library. They use exact arithmetic.
+
+```sh
+python3 -B check.py
+python3 -B six.py
+python3 -B extra.py
+python3 -B stars.py
+python3 -B refine.py
+python3 -B boundaries.py
+```
+
+The first five scripts check the proof computations. The [last script](boundaries.py) illustrates where the sufficient conditions fail. A failed sufficient condition does not prove a win for Alice.
+
+## Output of the original verifier
 
 ```text
 Template 1: 16215 completions, maximum 707

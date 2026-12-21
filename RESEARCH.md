@@ -1,5 +1,7 @@
 # Erdős 778 · Biased clique game
 
+**Current status.** The proofs in this repository give Bob a strict win in the second game for 8–41, 57–71 and every order from 87 on. Together with the published small cases, the two remaining intervals in this approach are 42–56 and 72–86. The last section gives specific next steps.
+
 ## 2026-12-21
 
 [Community data](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml) · [Problem](https://www.erdosproblems.com/778) · [Tracker](https://erdosproblemaday.com/problem/778)
@@ -22,7 +24,7 @@ The search included the references above, the [forum](https://www.erdosproblems.
 
 The [submission record](SUBMISSION.md) contains the text and links sent for review as a partial result. The site confirmed receipt with reference **q7wmmw** on 21 December 2026. Acknowledgment does not imply acceptance.
 
-## Next step
+## Obstacle after the first submission
 
 At 21 vertices, already the configuration bound for five recruits, one red edge incident to 0 and none incident to 1 gives 66,592, exceeding the threshold of 59,049. This is a failure of the upper estimate. It is not a losing position. The formula can be checked with the functions in check.py using T(19,5,8,0) − 3 binom(17,3) + 2 binom(16,2) + T(14,4,6,1) + T(13,4,6,0). The next step is to preserve more of the forced red and blue incidences in the compression or find a six-clique opening with comparable control.
 
@@ -33,3 +35,22 @@ We looked for a stronger opening, starting at 21. The candidate builds a blue si
 Ignoring all blue exclusions and keeping just the total number of red edges fails badly. Sixteen red moves could already contain a red six-clique. Shifting within two blocks of vertices gave a preliminary bound through 35. A cleaner estimate preserves the exact number of vertices incident to a red edge. Every connected component after the resulting restricted shifts has a universal vertex, which then permits every shift within it. This gives a candidate through 40. Next, check the reduction, the timing and the support enumeration independently.
 
 In parallel we are investigating a sequence of nested blue stars with greedy replies to Alice outside the active vertex set, and the obstruction to matching newly touched vertices in the one-against-two game.
+
+## Results of the follow-up
+
+* In [the extension](extension.md), shifts only at distance one or two preserve every component and its edge count. This gives five certified bounds up to 40. At 41 a component with thirteen red edges on six vertices occurs in every exceptional row. Closing its two missing edges cuts the exceptional bound to 14,229,888, below 14,348,907.
+* [The star argument](stars.md) gives an explicit uniform range. An earlier version discarded unused choices at the end of each star and reached 453. Carrying these choices over and ending with two small hand strategies gives 136. The case of a perfect matching with two carried choices needs a parity check.
+* [The refinement](refine.md) proves the additional ranges with a recursion for attack and a second reserve for defense. The reserve must keep tracking the edges from the first retired vertex even if the primary weight has vanished. This makes the polynomial at the second retirement affine in each edge factor. Exact maximization at the endpoints gives the certificate.
+* A possible shortcut was to take the edge between the two remaining red neighbors whenever a vertex retires with two such neighbors. This would limit the unpaid red edges sharply. It also consumes blue choices that the matching strategy needs. In particular Alice can leave many matched vertices at a phase boundary. A direct count that treats the initial matching as a credit has the wrong sign.
+
+The literature search included the sources at the start of this file, the [original large-order preprint](https://zenodo.org/records/21813052), its [formalization](https://zenodo.org/records/21940324), the forum, and searches for the problem number, game, authors and bias. The asymptotic conclusion is known. The finite reductions here use a different attack. No source found in these searches gives the same coverage. This is not a priority certification.
+
+### Adversarial checks
+
+Independent AI reviewers checked the component argument and recomputed the bounds using threshold-graph construction sequences, also checking the small games with all replies and passes. A separate review of 41 reproduced the seven exceptions and four possible marked sums. Reviews of the stars checked the two terminal strategies and the parity case. An initial hand strategy for seven vertices had the wrong deficits on the base connections. The second blue turn in the corrected strategy takes 36 and 46. Other reviewers checked the second-retirement reserve, repeated its sums in rational arithmetic and reproduced the three attack starts without using the hand threshold as a shortcut. There is no claim of external acceptance, human refereeing or machine-checked formal proof.
+
+## What remains
+
+Run [boundaries.py](boundaries.py). The simple six-clique inequality at 42 with eight recruits gives 16,458,323 against 14,348,907. At 72 the scaled reserve inequality with target nine is 1,225,838,325,712 against 1,129,718,145,924. The attack recursion itself gives no certificate for a nine-clique on 56 or a ten-clique on 86. These are limitations of the bounds only.
+
+For 42–56 the next experiment is to recruit until a subset carries a matching permitting the five-clique attack of refine.py with two blue choices. This would give seven with the anchors. Each failed test forces internal red edges. The main obstacle is controlling their concentration during the longer opening. For 72–86 the next step is to bound the maximum load at the second retirement more sharply, or improve the size of the surviving board by allowing a controlled red path instead of only a matching.
