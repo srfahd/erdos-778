@@ -49,6 +49,10 @@ The literature search included the sources at the start of this file, the [origi
 
 Independent AI reviewers checked the component argument and recomputed the bounds using threshold-graph construction sequences, also checking the small games with all replies and passes. A separate review of 41 reproduced the seven exceptions and four possible marked sums. Reviews of the stars checked the two terminal strategies and the parity case. An initial hand strategy for seven vertices had the wrong deficits on the base connections. The second blue turn in the corrected strategy takes 36 and 46. Other reviewers checked the second-retirement reserve, repeated its sums in rational arithmetic and reproduced the three attack starts without using the hand threshold as a shortcut. There is no claim of external acceptance, human refereeing or machine-checked formal proof.
 
+## Follow-up publication
+
+The site acknowledged the [partial follow-up](SUBMISSION2.md) under reference **d2tkbx** on 21 December 2026. The notes and code sent for review are pinned to [c69f076](https://github.com/srfahd/erdos-778/tree/c69f076a7ae9f2f44dd683384288f1a161c6b6c2). The submission is in the queue. No verdict has been received in this session.
+
 ## What remains
 
 Run [boundaries.py](boundaries.py). The simple six-clique inequality at 42 with eight recruits gives 16,458,323 against 14,348,907. At 72 the scaled reserve inequality with target nine is 1,225,838,325,712 against 1,129,718,145,924. The attack recursion itself gives no certificate for a nine-clique on 56 or a ten-clique on 86. These are limitations of the bounds only.

@@ -17,7 +17,7 @@ In the second game of [Erdős problem 778](https://www.erdosproblems.com/778), A
 
 [Didin and Pimenov](https://zenodo.org/records/21813052) previously proved the result for sufficiently large orders. The star proof combines an explicit attack on shrinking boards with greedy defense elsewhere. The refinement keeps track of the first two vertices to leave each potential red clique. The six-clique opening is independent of the star argument.
 
-See the [research log](RESEARCH.md) for prior work, restrictions of the methods and unresolved cases. The [first submission](SUBMISSION.md) covered 8–20. The follow-up consists of the six-clique opening, the nested stars proof and the finite refinements.
+See the [research log](RESEARCH.md) for prior work, restrictions of the methods and unresolved cases. The [first submission](SUBMISSION.md) covered 8–20. The [follow-up submission](SUBMISSION2.md) consists of the six-clique opening, the nested stars proof and the finite refinements.
 
 ## Reproduce the results
 
