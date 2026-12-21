@@ -74,18 +74,38 @@ def maximum(n, size, edges, spokes=0):
     return best
 
 
-def main_nine():
-    # A vertex of positive degree at most two, or a cubic graph on six vertices.
-    bounds = [maximum(16, 5, 9-j) + maximum(16, 4, 9-j, j) for j in (1, 2)]
-    cubic = sum(comb(6, h) * comb(11, 5-h) * 3**r
-                for h, r in enumerate((0, 0, 1, 3, 4, 6)))
-    cubic -= (20-6) * (3**3 - 3**2) * comb(11, 2)
-    print("Nine-edge cases:", *bounds, cubic)
-    return max(*bounds, cubic)
+def on_support(h):
+    """Nine edges with exactly h nonisolated vertices in an 18-vertex graph."""
+    best = 0
+    for red in combinations(combinations(range(h), 2), 9):
+        degree = [0] * h
+        for u, v in red:
+            degree[u] += 1
+            degree[v] += 1
+        # Every graph admits a relabeling with degrees in decreasing order.
+        if not degree[-1] or degree != sorted(degree, reverse=True):
+            continue
+        total = 0
+        for size in range(6):
+            w = comb(18-h, 5-size)
+            for block in combinations(range(h), size):
+                total += w * 3 ** sum(i in block and j in block for i, j in red)
+        best = max(best, total)
+    return best
 
 
 def large():
-    nine = main_nine()
+    six, seven = on_support(6), on_support(7)
+    shifted = 0
+    for shape in partitions(9, 17):
+        if shape[0] < 6:
+            continue
+        red = [(i, i+j+1) for i, a in enumerate(shape) for j in range(a)]
+        total = sum(3 ** sum(x in q and y in q for x, y in red)
+                    for q in combinations(range(18), 5))
+        shifted = max(shifted, total)
+    print("Nine-edge cases:", six, seven, shifted)
+    lost = 3 * comb(16, 3) - 2 * comb(15, 2)
     for t in (4, 5, 6):
         need = no_book_minimum(t)
         if need != {4: 2, 5: 4, 6: 6}[t]:
@@ -94,11 +114,13 @@ def large():
         best = 0
         for d in range(1, t + 5 - least):
             q = t + 4 - d
-            main = nine if q == 9 else maximum(17, 5, q)
-            for d0 in range(1, d + 1):
-                link0 = maximum(17-t, 4, q-least, d0)
-                link1 = maximum(16-t, 4, q-least, d-d0)
-                best = max(best, main + link0 + link1)
+            options = [(maximum(18, 5, q), q-least)] if q < 9 else [
+                (six, 1), (max(seven, shifted), q-least)]
+            for main, inside in options:
+                for d0 in range(1, d + 1):
+                    link0 = maximum(18-t, 4, inside, d0)
+                    link1 = maximum(17-t, 4, inside, d-d0)
+                    best = max(best, main - lost + link0 + link1)
         print(f"t = {t}: book obstruction needs {need}, potential at most {best}")
         if best >= 3**10:
             raise ArithmeticError((t, best))
