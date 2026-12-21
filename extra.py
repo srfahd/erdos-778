@@ -54,4 +54,3 @@ if __name__ == "__main__":
     print("Final exceptional bound:", after + 3*links)
     if after + 3*links >= 3**15:
         raise ArithmeticError(after)
-
