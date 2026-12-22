@@ -35,9 +35,15 @@ int readByte() {
 int countBits(int x) { return __builtin_popcount(unsigned(x)); }
 
 struct Board {
-  int n, a[10] = {}, s[10] = {};
+#ifdef ELEVEN_BOUND
+  static constexpr int slots = 11;
+#else
+  static constexpr int slots = 10;
+#endif
+  static constexpr int maxMoves = slots * (slots + 1) / 2;
+  int n, a[slots] = {}, s[slots] = {};
   unsigned live;
-  explicit Board(int size) : n(size), live((1u << size) - 1) {}
+  explicit Board(int size) : n(size), live((1u << size) - 1) { assert(size <= slots); }
   bool has(int i) const { return i >= 0 && i < n && (live >> i & 1); }
   bool single(int i) const { return (countBits(a[i]) + s[i]) % 2 != 0; }
   bool freeMove(int i, int j) const {
@@ -64,8 +70,8 @@ struct Board {
   }
   // Sorting only chooses a permutation. Pack every score and edge.
   Key key(bool split = false) const {
-    int p[10], r = 0;
-    long long w[10] = {}, z[10] = {};
+    int p[slots], r = 0;
+    long long w[slots] = {}, z[slots] = {};
     for (int i = 0; i < n; ++i) if (has(i)) {
       p[r++] = i;
       int f = countBits(a[i]);
@@ -114,7 +120,7 @@ struct Board {
   // with capacity s. Singles are assigned to their sole vertex as moves
   // for its demand, without spending any capacity.
   bool pairs() const {
-    int delta[1024];
+    int delta[1u << slots];
     delta[0] = 0;
     for (unsigned q = 1; q < (1u << n); ++q) if (!(q & ~live)) {
       unsigned h = q & (q - 1);
@@ -143,7 +149,7 @@ struct Board {
     if (!live) return true;
     Key h = key();
 #ifdef FIXED_SLOTS
-    // A ten-vertex key and its result occupy at most 107 bits.
+    // The complete key plus its result occupies at most 123 bits at size 11.
     auto &entry = fixedSlots[Hash{}(h) >> 39];
     if (entry / 2 == h) return entry & 1;
     auto remember = [&](bool v) { entry = 2 * h + v; return v; };
@@ -159,7 +165,7 @@ struct Board {
 #ifndef DIRECT15
     if (pairs()) return remember(true);
 #endif
-    Choice red[55], blue[55];
+    Choice red[maxMoves], blue[maxMoves];
     int length = choices(red, false);
     assert(length > 0);
     for (int i = 0; i < length; ++i) {

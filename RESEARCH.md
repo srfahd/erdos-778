@@ -1077,3 +1077,17 @@ Play AB in blue on two still unused ordinary vertices and withdraw their sum. Th
 ### Ordinary against ordinary
 
 The [sixth positive test](first18.md) is 27, which covers all fifteen edges between ordinary vertices. The direct traversal from the experimental checker used 315,916,326 additional red choices with verified blue answers for this root, reaching 993,516,789 cumulative choices. The two remaining tests 46 and 56 failed to give a strategy in this approach. The reviewer checked the six positive roots and the coverage. A new way to avoid these two tests is to postpone the mixed splits.
+
+### Delaying the mixed splits
+
+[Leave all three links free](mixed18.md) and wait for the first of 64 moves. Once a red edge has been added to the holes, its incidence is indistinguishable from an earlier hole for the score calculation. A withdrawal can include a vertex incident with one missing crossing. This observation covers the two troublesome types 46 and 56 and all ordinary red contacts at the triangle. A separate auditor assigned the physical edges and checked the orientations for all 128 initial moves. The remaining choices are equivalent to three games on eleven. Check them with the extended reader, keeping the whole key including the score at the contracted pair. The search for W10 is independent of these three tests.
+
+```sh
+python3 -B mixed18.py
+c++ -O3 -std=c++17 mixed18.cpp -o /tmp/mixed18
+/tmp/mixed18 A04
+/tmp/mixed18 A05
+/tmp/mixed18 B06
+```
+
+An independent projection to ten without vertex 1 and the exploratory test of eleven requirements have also consumed over a billion calls apiece. No negative conclusion follows from their running time.
