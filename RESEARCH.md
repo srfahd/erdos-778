@@ -992,3 +992,7 @@ The fixed-target W10 search also returned no certificate on 34, leaving all four
 ### Four more first moves in B
 
 The new red proofs [after 35 and 36](extra34.md) use 18. The two verifications extend the cumulative number of checked blue choices in that run to 7,296,349,986. Review included the symmetry swapping 3 and 4, so the results also settle 45 and 46. This covers 18 of 35 initial blue moves in B, including the two earlier uniqueness results. Continue with 37 and the four representatives at 1.
+
+### Three additional blue exclusions after 03/89 in D
+
+[Red 38 after 18 and red 13 after 04](extra34.md) passed their verification traversals, with 1,580,780,605 and 352,674,247 additional blue choices checked. The independent review confirmed the swap of 8 and 9 giving red 39 after 19. Thirteen of 33 choices are now excluded. Check 05 and 28 next.
