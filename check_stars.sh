@@ -11,10 +11,12 @@ case "${1:-search}" in
         build split_win
         build test_four
         build preemption
+        build fifth
         build star_cases
         "$work/split_win" 5
         "$work/test_four"
         "$work/preemption"
+        "$work/fifth"
         set -- star_cases c x y z f 0 1 4 3 2
         ;;
     audit)
