@@ -41,6 +41,8 @@ python3 -B verify_all.py
 
 [The driver](verify_all.py) compiles the checker in a temporary directory, verifies the three [strategy certificates](certificates) and runs the eight Python checks. These deterministic computations use exact integer or rational arithmetic. The arguments in the notes justify the reductions and the infinite range. The checker reads Bob's choices, reconstructs the targets and checks every necessary reply using full state equality. See [the certificate format](centers.md) for individual commands and counts.
 
+For an independent check of the local games, run `python3 -B replay.py`. This [Python checker](replay.py) visits every edge in the surviving union and a pass. The [research log](RESEARCH.md) also explains how to regenerate the certificates with the optional [heuristic search](search.cpp).
+
 [boundaries.py](boundaries.py) illustrates where the earlier sufficient conditions failed. It plays no role in the proof.
 
 ## Prior results and review history

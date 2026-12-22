@@ -1,6 +1,6 @@
 # Erdős 778 · Biased clique game
 
-**Current status.** The proofs in this repository give Bob a strict win in the second game for 8–41, 57–71 and every order from 87 on. Together with the published small cases, the two remaining intervals in this approach are 42–56 and 72–86. The last section gives specific next steps.
+**Current status.** A computer-assisted proof for review now covers the entire second question of Erdős 778, for every integer greater than three. The [proof index](README.md) lists all ranges. The two other games are outside this result. The following entries are chronological.
 
 ## 2026-12-21
 
@@ -53,7 +53,7 @@ Independent AI reviewers checked the component argument and recomputed the bound
 
 The site acknowledged the [partial follow-up](SUBMISSION2.md) under reference **d2tkbx** on 21 December 2026. The notes and code sent for review are pinned to [c69f076](https://github.com/srfahd/erdos-778/tree/c69f076a7ae9f2f44dd683384288f1a161c6b6c2). The submission is in the queue. No verdict has been received in this session.
 
-## What remains
+## Remaining obstacles after the second submission
 
 Run [boundaries.py](boundaries.py). The simple six-clique inequality at 42 with eight recruits gives 16,458,323 against 14,348,907. At 72 the scaled reserve inequality with target nine is 1,225,838,325,712 against 1,129,718,145,924. The attack recursion itself gives no certificate for a nine-clique on 56 or a ten-clique on 86. These are limitations of the bounds only.
 
@@ -62,3 +62,37 @@ For 42–56 the next experiment is to recruit until a subset carries a matching 
 ## Closing the finite gaps · 22 December 2026
 
 Working on 42–56 and 72–86. A two-center version of a star lets Bob buy two clique vertices at once. Three small terminal subgames for a blue five-clique are enough for the new attack recursion to reach 47 and 72. The local search first conflated distinct families of targets in a heuristic cache. Those paths were discarded. New certificates store the actual blue choices. A separate deterministic checker uses exact equality of the whole family after relabeling, and needs none of the search heuristics. The three checks cover 367,652 distinct blue decisions. Next steps are to review the global red accounting, and cover 42–46 by an opening for seven vertices.
+
+### Results and rejected approaches
+
+* [Two centers](centers.md) cover 47–56 and 72–86. The terminal board can have more red edges than the original degeneracy argument permits. Charging the same bound at every retirement would be unjustified. Instead, leave the terminal board intact. A final red clique of the target size would have to meet an earlier retirement, and the terminal vertices cost at most two extra powers of three. The resulting inequalities are strict.
+* [The seven-clique opening](seven.md) covers 42–56, independently of the two-center recursion. Counting only the allowed number of turns gives up to 27 red edges, enough for a red seven-clique. The useful quantity is the time to finish minus the number of local replies. With nine vertices this is at most five. A failed earlier test then limits how much a dangerous seven-set can overlap the small board.
+* Ordinary shifting can create a red seven-clique. The potential calculation singles out five dense component types **before** shifting. Simply dropping the treatment of the nine-vertex component with 23 edges failed even on the board padded only to 46. The final calculation on 56 keeps the exceptions and gives at most 10,043,050,695 against 10,460,353,203.
+* For 4–7, [small.py](small.py) gives a self-contained reproduction of the known triangle wins. The full proof therefore needs no external strategy file or external large-order theorem.
+
+### Reproducible experiments
+
+Run `python3 -B verify_all.py` for the checks used by the proof. A separate [Python replay](replay.py) uses sets of edges and explicitly examines every edge of the surviving union and a pass. It can be run with `python3 -B replay.py`.
+
+To reproduce the **discovery** step, [search.cpp](search.cpp) tries promising blue pairs using row weights and a cache of fingerprints. A collision, a cutoff or the limit on the number of pairs tried could affect that search. Neither the checker nor the proof relies on its correctness. These commands produced byte-identical copies of the certificates.
+
+```sh
+set -e
+work=$(mktemp -d)
+c++ -std=c++17 -O3 -Wall -Wextra -pedantic search.cpp -o "$work/search"
+for n in 9 10 11
+do
+    "$work/search" "$n" > "$work/k$n.txt"
+    cmp "$work/k$n.txt" "certificates/k$n.txt"
+done
+```
+
+### Review of the combined proof
+
+Separate AI reviewers checked the local games, the two-center recursion, the opening and the potential. Independent replays in Python and C++ reproduced the decision counts and the three pairs of bounds (9,5), (8,5) and (8,6). The main checker now requires all three bounds. The Python replay checked 5,820,856 local replies, including those leaving immediate wins. The C++ checker rejected test files with a duplicated blue choice, premature end of file or an extra character. Another calculation used a split-graph generating polynomial and different complement enumeration to reproduce the support bounds, anchor terms and all eight maxima. The largest occurs at 16 recruits, three red edges at the anchors, 24 on nonanchors and all three anchor edges incident to 0.
+
+A reviewer of the earlier ranges rechecked the local games, shifted components, exceptional rows at 41, attack thresholds and reserve inequalities. A further reviewer examined the combined proof and independently recomputed the small games and certificates. The text now specifies that the support estimate uses the previous failed test, explains the contribution of the first three red moves, and uses two vertices with the isolates to improve the concentration bound. No substantive objection remained in these reviews.
+
+The search for prior results was repeated using the problem number, game, bias and authors. The [tracker](https://erdosproblemaday.com/problem/778) and [formal statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/) were checked again. No prior full proof of the second question was found. Priority and external acceptance remain unconfirmed.
+
+Next step is to submit the combined result with a permanent link to the checked version and request an independent review of the second question.
