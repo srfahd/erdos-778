@@ -111,7 +111,7 @@ def main(work):
         missing5 += bool(holes)
         if gaps[pos]:
             cap.append(pos)
-    assert (missing5, missing) == (3, 11)
+    assert (missing5, missing) == (2, 9)
     print("C guaranteed wins", 34 * 32 - missing, "of", 34 * 32)
     d = D + ("03",)
     assert gaps[d] == set("38 39 78 79 89".split())
@@ -121,10 +121,11 @@ def main(work):
     assert set(relabel("78", m) for m in swaps) == {"78", "79"}
     assert not gaps[d + ("38", "67")]
     assert gaps[d + ("78", "16")] == {"26"}
+    assert extra.pop(d + ("78", "16")) == {"26"}
     assert board(d + ("89", "67")) == board(E + ("03",))
     assert gaps[E + ("03",)] == {"16", "26", "46"}
     cap.extend([d, d + ("78", "16"), E + ("03",)])
-    print("D guaranteed wins", 34 * 32 - 2 - 3, "of", 34 * 32)
+    print("D guaranteed wins", 34 * 32 - 3, "of", 34 * 32)
     print("E 03 guaranteed wins", 32 - 3, "of", 32)
     e = E + ("37",)
     assert gaps[e] == {"07", "16"}
@@ -147,9 +148,9 @@ def main(work):
     assert wa + wb + wc + wd + second("35") == 52
     assert (wa, wb, wc, wd, we) == (12, 12, 8, 16, 8)
     assert not extra
-    left5 = wa + wb + wc * missing5 + wd * 3 + we
-    left6 = wa + wb * 32 + wc * missing + wd * 5 + we * (len(gaps[e]) - 1)
-    assert (left5, left6) == (104, 572)
+    left5 = wa + wb + wc * missing5 + wd + we
+    left6 = wa + wb * 32 + wc * missing + wd * 3 + we * (len(gaps[e]) - 1)
+    assert (left5, left6) == (64, 524)
     print("Gaps per 34 at moves five and six", left5, left6)
     checked = "03 04 05 08 24 25 26 27 28 38 45 46 47 48 57 58 78".split()
     other = ["23"]

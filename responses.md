@@ -64,7 +64,7 @@ There is a further restriction in X. Suppose Bob opens one of the pairs 16 and 2
 
 ## 3. C, D and E
 
-A blue policy wins against at least **1,077 of 1,088** ordered red histories of length two from C and **1,083 of 1,088** from D. In E it wins against at least **31 of 32** next red moves. A covered history includes a win against all subsequent red moves. There is no assumption of random play.
+A blue policy wins against at least **1,079 of 1,088** ordered red histories of length two from C and **1,085 of 1,088** from D. In E it wins against at least **31 of 32** next red moves. A covered history includes a win against all subsequent red moves. There is no assumption of random play.
 
 In C start with blue 08. Of the 34 next red moves, 26 have full continuations in the root certificate. For the other eight use the following table.
 
@@ -74,18 +74,18 @@ In C start with blue 08. Of the 34 next red moves, 26 have full continuations in
 | 18 | 19 | 09, 36, 39, 49, 89 |
 | 28 | 18 | None |
 | 38 | 36 | None |
-| 48 | 46 | 36, 67 |
+| 48 | 46 | None |
 | 89 | 67 | 18, 26, 36, 46 |
 
-The stored strategies initially leave twenty histories. Use the [additional continuations](continuations.txt) on the specified sixth moves. This leaves $5+2+4=11$ histories. In D start with blue 03. There are five exceptions to the root certificate, of which 39 and 79 follow from 38 and 78 by exchanging 8 and 9.
+The stored strategies initially leave twenty histories. Use the [additional continuations](continuations.txt) on the specified sixth moves. This leaves $5+4=9$ histories. In D start with blue 03. There are five exceptions to the root certificate, of which 39 and 79 follow from 38 and 78 by exchanging 8 and 9.
 
 | Fifth red | Blue | Sixth red outside the blue proof |
 | --- | --- | --- |
 | 38 or 39 | 67 | None |
-| 78 or 79 | 16 | 26 |
+| 78 or 79 | 16 | None |
 | 89 | 67 | 16, 26, 46 |
 
-In the last row the resulting state is exactly E followed by blue 03. Only the order of moves of each color differs. **Alice wins after E followed by blue 03**, by taking 26. The check with `redT.cpp` covered 805,115,187 subsequent blue edges. We do not claim uniqueness. Consequently the particular reply 67 after D followed by blue 03 and red 89 loses. The total outside the blue proof is $2+3=5$. In E itself choose blue **37** instead. The certificate at this root has two exceptions, 07 and 16. The following calculations settle 16.
+In the last row the resulting state is exactly E followed by blue 03. Only the order of moves of each color differs. **Alice wins after E followed by blue 03**, by taking 26. The check with `redT.cpp` covered 805,115,187 subsequent blue edges. We do not claim uniqueness. Consequently the particular reply 67 after D followed by blue 03 and red 89 loses. After the fifth red 78 and blue 16, answer 26 by 49 using the additional continuation. After 79 use 48 instead. Only the three entries after 89 remain outside this blue proof. In E itself choose blue **37** instead. The certificate at this root has two exceptions, 07 and 16. The following calculations settle 16.
 
 Two subsequent positions admit a sharper conclusion. In E after blue 37 and **16/17**, the unique winning red move among 30 is **07**. After that move and blue **03**, the unique winning red move among 28 is **27**. At the second position we can equally well use the move order 07/03 16/17. A red proof on the indicated move and a blue proof on every alternative establish each uniqueness statement. After 16 the exchange of 0 and 1 also excludes blue 07. These are local statements about specific choices by Bob.
 
@@ -151,11 +151,11 @@ Per initial red 34, follow the earlier strategy until [the five positions](trian
 | --- | ---: | ---: | ---: |
 | A | 12 | 1 | 1 |
 | B | 12 | 1 | 32 |
-| C | 8 | 3 | 11 |
-| D | 16 | 3 | 5 |
+| C | 8 | 2 | 9 |
+| D | 16 | 1 | 3 |
 | E | 8 | 1 | 1 |
 
-Here D has weight eight from 06 followed by 36 and another eight from the reverse order, including exchanges of 0 and 1. E comes from the two choices after 89/67, with weight four each. These are upper bounds of **104** gaps through the fifth red move and **572** through the sixth, out of 1,860,480 and 59,535,360 histories per initial 34. This improves the coverage bound while identifying a forced loss of this policy. For example, Alice can choose the moves leading to A and then use Section 2.
+Here D has weight eight from 06 followed by 36 and another eight from the reverse order, including exchanges of 0 and 1. E comes from the two choices after 89/67, with weight four each. These are upper bounds of **64** gaps through the fifth red move and **524** through the sixth, out of 1,860,480 and 59,535,360 histories per initial 34. This improves the coverage bound while identifying a forced loss of this policy. For example, Alice can choose the moves leading to A and then use Section 2.
 
 ## 4. A later adaptive deadline
 
