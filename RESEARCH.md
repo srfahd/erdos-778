@@ -1191,3 +1191,7 @@ The [additional interruption](hubextra.md) raises the proven bound for a single 
 The [earlier change of answer](early18.md) withdraws 46, 57 and 2B together. It solves the whole branch after 17/57 18. One can discard the earlier ten uses of W10 in this branch and both uses of D10. Three opening rows settle 52 of 64 moves. In the three other types the new tables settle all but one red move, namely 23 in R. In that case the linked game on ten passed both with the last link active and with the link split off against a clique edge. Keep the latter proof. From a cold cache `early18.cpp` verified 78,996,172 red moves. A reviewer reconstructed all 153 original edges and expanded the moves and auxiliary games separately.
 
 Together the new proofs leave only 17/57 48, 17/57 58, 27/78 19 and 27/78 49 in the old list of 24 W10 uses. No use of W10 in a different branch of this order is required. Try 29 in the first two, keeping two links of a marked triangle. For the last two, 27/24 instead of 27/78 would give the negative sum on 24 early, leaving six links.
+
+### D after 03/89 and blue 45
+
+The [reply 13](extra34.md) passed the full traversal with 1,476,525,398 additional blue choices. A reviewer checked legality, cumulative counts and the remaining eight choices. Next in this group is 47. The independent computation on C after 18/13 still has no verdict.
