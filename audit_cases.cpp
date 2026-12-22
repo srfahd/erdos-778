@@ -7,6 +7,7 @@
 #include "star_cases.cpp"
 #undef main
 #include <cassert>
+#include "record15.h"
 #include <unordered_map>
 #include <unordered_set>
 
@@ -62,7 +63,7 @@ struct Board {
       for (unsigned b = g[i]; b;)
         z[i] += w[pick(b)];
     }
-    sort(p, p + n, [&](int i, int j) { return z[i] < z[j]; });
+    sort(p, p + n, [&](int i, int j) { return z[i] != z[j] ? z[i] < z[j] : i < j; });
     Code a = 1;
     for (int i = 0; i < n; ++i) {
       int v = p[i];
@@ -178,6 +179,7 @@ struct Board {
     }
     if (!x.win())
       return false;
+    target15(t, i, j, k);
     ++targets;
     if (k >= 0)
       ++reserved[((g[i] >> k) & 1) + ((g[j] >> k) & 1)];
@@ -229,7 +231,8 @@ struct Board {
             }
             x.g[i] = x.g[j] = 0;
             if (bound <= 0 && bound >= -2 && x.proposal().solve(depth)) {
-              ++discards;
+              emit15(128 + 10 * i + j);
+            ++discards;
               x.verify(depth);
               return true;
             }
@@ -248,6 +251,7 @@ struct Board {
         hi = max(hi, worst);
       }
       if (lo + hi <= 0) {
+        emit15(255);
         checked.insert(h);
         return;
       }
@@ -262,6 +266,7 @@ struct Board {
       checked.insert(h);
       return;
     }
+    emit15(254);
     assert(depth < LIMIT || (!fallback && pop(active) <= 5));
     int count = 0;
     for (int i = 0; i < 9; ++i)
@@ -280,6 +285,7 @@ struct Board {
                 c.take(candidates[r].i, candidates[r].j, -1);
                 if (!c.proposal().solve(depth + 1, !pass))
                   continue;
+                emit15(10 * candidates[r].i + candidates[r].j);
                 c.verify(depth + 1);
                 ++openReplies;
                 ok = true;
@@ -421,6 +427,7 @@ bool byRound(const Board &x, int left) {
   return timed[k] = true;
 }
 
+#ifndef AUDIT_BOARD_ONLY
 int main(int argc, char **argv) {
   if (argc != 2 || !argv[1][0] || argv[1][1])
     return 2;
@@ -465,3 +472,4 @@ int main(int argc, char **argv) {
          mode, checked.size(), openReplies, targets, discards, reserved[1],
          reserved[2], memo.size(), fixedReplies);
 }
+#endif

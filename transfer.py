@@ -128,18 +128,20 @@ def handoff(n, m):
 
 
 def main(mode):
-    if mode not in ("openings", "14", "all"):
-        raise SystemExit("use openings, 14 or all")
+    if mode not in ("openings", "14", "15", "all"):
+        raise SystemExit("use openings, 14, 15 or all")
     roots = set()
     for m in (5, 7, 8, 9, 10, 11):
         for extra in (0, 2, 4):
             n = m + extra
-            if mode == "14" and n != 14:
+            if mode in ("14", "15") and n != int(mode):
                 continue
-            if m == 11 and mode != "openings":
+            if m == 11 and mode not in ("openings", "15"):
                 continue
             roots.add(handoff(n, m))
-    if mode == "openings":
+    if mode == "15":
+        require(roots == {"P11"}, "missing P11 root")
+    if mode in ("openings", "15"):
         print("Transfer only. No outcome assumed for any marked game.")
         return
 

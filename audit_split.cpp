@@ -3,6 +3,7 @@
 #undef main
 #include <array>
 #include <cassert>
+#include "record15.h"
 #include <unordered_set>
 using U = __uint128_t;
 struct H {
@@ -284,12 +285,14 @@ struct Initial {
                 fprintf(stderr, "bad target! t %d i %d j %d\n", t, i, j);
                 abort();
               }
+              target15(t, i, j, -1);
               ++cand[t == 4][j >= 0][rounds];
               initial.insert(key);
               return;
             }
         }
     }
+    emit15(254);
     assert(rounds < 5);
     for (int i = 0; i < 10; ++i)
       for (int j = 0; j < i; ++j)
@@ -311,6 +314,7 @@ struct Initial {
                 continue;
               Initial v = u;
               v.take(a, b, -1);
+              emit15(10 * a + b);
               v.verify(z, rounds + 1);
               found = true;
               ++reps;
