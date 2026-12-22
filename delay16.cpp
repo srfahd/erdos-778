@@ -247,6 +247,7 @@ struct G {
 #undef main
 #endif
 #include "walk16.h"
+#ifndef TRIANGLE_PREFIX
 int main() {
   G h;
   for (int i = 0; i < 10; i++)
@@ -278,3 +279,4 @@ int main() {
   return 0;
 #endif
 }
+#endif
