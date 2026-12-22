@@ -965,3 +965,16 @@ The first two runs suggest a solution for the first nine requirements, with 1,33
 ### Playing the clique of leaves first
 
 The [lexicographic strategy](corefirst.md) answers Alice's first move with any prescribed disjoint edge. It wins without any early red spoke and gives a criterion on the realized scores when the two kinds of play interleave. The reviewer checked the core objective for each opening with two through six leaves, the count of available rows and the obstruction. The obstruction is an example of a possible bad completion under a restricted criterion. It does not force that completion against an adaptive strategy. `python3 -B corefirst.py` also checked 1,185,414 orientations. Next control early spokes independently of the realized scores.
+
+### Allowing two early spokes
+
+Bob may now play any first edge disjoint from Alice's first edge, and handle [up to two red spokes](early2.md) at the original two centers before the other clique fills. This holds for every order from four. With [one early spoke](early.md) use the ordinary same-row reply and two six-edge endings. Against a second, if the number of core edges is odd, delay the reply until the core is full. For an even number use a fresh leaf at the same center as the second early spoke. Larger scores then permit horizontal splits with a controlled set of individual rows. For the two smaller levels we checked 70 finite endings. Reviewers independently checked the parity cases and the protection of a minimum. The independent pairing proof found plans with just 278 orientations in all.
+
+```sh
+python3 -B early.py
+python3 -B early2.py
+python3 -B early2pairs.py
+python3 -B corefour.py
+```
+
+The [earlier obstruction](corefour.md) applies from four leaves on. The reviewer checked the 630 schedules through both possible choices of a red path and 48 cases for three leaves. Next distinguish how many early red moves can force a problem for **immediate** blue spoke replies, and which of these cases can be handled by another delay.
