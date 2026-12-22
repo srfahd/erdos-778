@@ -194,4 +194,5 @@ int main(int argc, char **argv) {
     cerr << "Rejected at reply " << replies << ", " << e.what() << endl;
     return 1;
   }
+  return 0;
 }

@@ -235,4 +235,5 @@ int main(int argc, char **argv) {
          "nodes\n",
          proved.size(), (unsigned long long)replies, (unsigned long long)cc,
          (unsigned long long)cn);
+  return 0;
 }

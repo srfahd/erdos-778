@@ -978,3 +978,13 @@ python3 -B corefour.py
 ```
 
 The [earlier obstruction](corefour.md) applies from four leaves on. The reviewer checked the 630 schedules through both possible choices of a red path and 48 cases for three leaves. Next distinguish how many early red moves can force a problem for **immediate** blue spoke replies, and which of these cases can be handled by another delay.
+
+### Every choice of nine in the common twelve
+
+The [nine-vertex requirement theorem](nineof12.md) was verified for each of the 220 subsets. The generator and independent reader both reported 19,871,651 states and 502,710,149 blue replies. The reviewer compared every root and 342,436 first move combinations, examined the reduction to single incidences and checked that a missing, invalid or truncated stream is rejected. We added explicit success returns to the included stand-alone programs. The compressed proof expands to the same bytes as the verified stream.
+
+```sh
+sh check_nineof12.sh
+```
+
+The fixed-target W10 search also returned no certificate on 34, leaving all four first move types unresolved. The variable search is separate. The twelve-vertex problem can be probed by asking for ten of the requirements at once. The exploratory solver suggested a strategy when both omitted vertices are untouched by the six missing edges. The next step is a direct replay without any Hall shortcuts and a check of the other orbits.
