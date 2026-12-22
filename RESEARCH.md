@@ -872,3 +872,7 @@ The [direct degree comparison](irregular.md) also locates the two extremes on ir
 ### Receipt for seventeen
 
 On 22 December 2026 at 21:32 UTC the submission page was back online and [the proof at order seventeen](SUBMISSION17.md) was acknowledged as **sdsahj**. The result is in the queue as a partial contribution to the third question. The earlier failed attempt received no identifier.
+
+### Where can a fixed strategy win?
+
+The [covering argument](cover.md) forces any fixed winning first-player strategy to allow at least $n-1$ distinct vertices as unique maximizing vertices in victories by one. The [prefix version](sameprefix.md) forces different possible unique maximizers even after any three moves of that strategy except when they make a triangle. The reviewer checked the permutations, pointed out that the orientation cannot be prescribed and found a direct argument in the triangle case that excludes any **permanent** maximizing vertex. This last assertion permits ties at the maximum. Run `python3 -B sameprefix.py`. The next question is whether more moves can be fixed while keeping control of possible maximizers.
