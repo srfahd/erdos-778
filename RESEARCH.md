@@ -868,3 +868,7 @@ A fresh download of `a441a9c` matched all 386 tracked files. The seven Python ch
 ### Beyond regular graphs
 
 The [direct degree comparison](irregular.md) also locates the two extremes on irregular graphs unless all maximum-degree vertices lie on the omitted edge and their degree is odd. The exception allows an overlap without forcing one. The independent review identified that distinction and gave the extra restrictions on possible winning openings and the spare edge. `python3 -B irregular.py` verifies 6,274 comparisons up to five vertices. Next use distinct winning openings to constrain a single fixed strategy.
+
+### Receipt for seventeen
+
+On 22 December 2026 at 21:32 UTC the submission page was back online and [the proof at order seventeen](SUBMISSION17.md) was acknowledged as **sdsahj**. The result is in the queue as a partial contribution to the third question. The earlier failed attempt received no identifier.

@@ -16,7 +16,7 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
-For all orders from eight onward, Bob wins (iii) if Alice interrupts the initial star **at most twice** before it fills. Her later play is unrestricted. See the [even](two_even.md) and [odd](two_odd.md) arguments, and the simpler [one-interruption proof](starinterrupt.md) from order six. A separate [strategy-stealing argument](steal.md) shows that any winning strategy for Alice would have to allow plays in which either endpoint of her opening edge is the unique vertex of maximum red degree.
+For all orders from eight onward, Bob wins (iii) if Alice interrupts the initial star **at most twice** before it fills. Her later play is unrestricted. See the [even](two_even.md) and [odd](two_odd.md) arguments, and the simpler [one-interruption proof](starinterrupt.md) from order six. A separate [strategy-stealing argument](steal.md) shows that any winning strategy for Alice would have to allow plays in which either endpoint of her opening edge is the unique vertex of maximum red degree. The [irregular-graph extension](irregular.md) identifies a possible exception and gives examples.
 
 Two general results delimit possible strategies in (iii). In some [legal positions for every order from nine onward](witnesses.md), Bob wins but needs $`\lfloor(n-1)/2\rfloor`$ possible witnesses if he is to designate them immediately. A separate [conditional obstruction](four.md) applies to using a hypothetical first-player win on a smaller clique when adding four vertices.
 
@@ -34,7 +34,7 @@ sh check17.sh win
 
 This checks all opening tables, the partition into 43 splits and the nine-vertex game on the last line, and the five underlying finite certificates. For details see [the proof](win17.md#4-checking-the-proof).
 
-The [submission of the complete proof for this order](SUBMISSION17.md) is pending due to a site quota limit.
+The [submission of the complete proof for this order](SUBMISSION17.md) was acknowledged as [sdsahj](https://erdosproblemaday.com/submission/sdsahj). It is a partial result on (iii).
 
 ### Earlier approaches at order 17
 

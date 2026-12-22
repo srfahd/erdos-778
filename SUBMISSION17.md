@@ -1,10 +1,10 @@
 # Order seventeen and a bound on protected rows
 
-**Pending submission.** The site returned HTTP 429 with Cloudflare error 1027 at 20:51 UTC on 22 December 2026. No receipt has been issued for this proof.
+Erdős Problem a Day acknowledged receipt under **sdsahj** on 22 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/sdsahj) may be unavailable pending a verdict.
 
-Prepared as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
+Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 
-## Links prepared
+## Links sent
 
 * [win17.md](https://github.com/srfahd/erdos-778/blob/4032ef1811ea4f68dd0541d81cddd1ce73a117d6/win17.md)
 * [check17.sh](https://github.com/srfahd/erdos-778/blob/4032ef1811ea4f68dd0541d81cddd1ce73a117d6/check17.sh)
@@ -17,7 +17,7 @@ Prepared as a partial result on problem 778 by Fahd AfwAllah with consent to pub
 * [fraction.md](https://github.com/srfahd/erdos-778/blob/4032ef1811ea4f68dd0541d81cddd1ce73a117d6/fraction.md)
 * [nine17.md](https://github.com/srfahd/erdos-778/blob/4032ef1811ea4f68dd0541d81cddd1ce73a117d6/nine17.md)
 
-## Text prepared
+## Text sent
 
 Follow-up to adx9bq and bqfyx6 on Erdős 778(iii). We prove an unconditional win for Bob in the maximum-degree game on K17. This extends the range covered in this project to 4 through 17. It is a partial result on the question for arbitrary orders.
 
@@ -29,6 +29,6 @@ Run sh check17.sh win from the root with Python 3.10 or later, gzip and GCC or C
 
 Separately, fraction.md strengthens the obstruction in cross17.md for the alternative opening 01/02 13/12 03/23 followed by red 45, with the remaining clique allowed arbitrary size m >= 13. A winning Bob strategy in that position can guarantee two blue crossing edges at only O(sqrt(m log m)) specified core vertices. For m = 13, even protecting nine specified vertices suffices for Alice to force a strict win, as in nine17.md. Neither restriction is an assumption of the K17 proof.
 
-## AI disclosure prepared
+## AI disclosure sent
 
 OpenAI Codex (GPT-6) and its agents developed the proofs, code and searches. Separate GPT-6 agents reviewed the arguments adversarially, reconstructed the incidence bounds and checked the finite certificates with alternate verification procedures. No human review, formal verification or priority determination claimed.
