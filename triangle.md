@@ -2,7 +2,7 @@
 
 Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
-**Partial result for [Erdős 778(iii)](https://www.erdosproblems.com/778).** In the [reduction for order sixteen](sixteen.md), Bob wins one opening of the last auxiliary game unconditionally. We determine the optimal time for choosing a target in that opening. For the other two openings, 34 and 03, we exclude commitments through rounds nine and eleven respectively. For both we give explicit sets of exceptions and a fallback on the same lines of play.
+**Partial result for [Erdős 778(iii)](https://www.erdosproblems.com/778).** In the [reduction for order sixteen](sixteen.md), Bob wins one opening of the last auxiliary game unconditionally. We determine the optimal time for choosing a target in that opening. For the other two openings, 34 and 03, we exclude commitments through rounds ten and eleven respectively. For both we give explicit sets of exceptions and a fallback on the same lines of play.
 
 ## 1. Statement
 
@@ -13,7 +13,7 @@ Write `03/04` for red 03 followed by blue 04. A **commitment** is a promise at t
 | First red edge | Multiplicity | Blue reply used here | Earliest guaranteed commitment | Covered to round three, per first edge | Unresolved to round four, at most |
 | --- | ---: | --- | --- | ---: | ---: |
 | 23 | 7 | 45 | Exactly 9 | 1,520 | 0 |
-| 34 | 21 | 56 | At least 10 | 1,490 | 52 |
+| 34 | 21 | 56 | At least 11 | 1,490 | 52 |
 | 03 | 14 | 04 | At least 12 | 1,441 | 548 |
 
 The lower bounds hold against **every** blue first reply. After 23, a move joining two untouched leaves is the only type that attains the deadline nine. There are 15 such replies. No optimality claim about the unrestricted game is implied by uniqueness for this deadline.
@@ -30,12 +30,12 @@ For the converse apply the [deadline argument](delay16.md) after each possible f
 | --- | --- | ---: |
 | 23 | 45 | 8 |
 | 23 | 03, 04, 24, 34 | 9 |
-| 34 | 56, 25, 05, 03, 23, 35 | 9 |
+| 34 | 56, 25, 05, 03, 23, 35 | 10 |
 | 03 | 13, 23, 24, 34, 45, 14, 04 | 11 |
 
 Each row with a fixed first round starts on Alice's second turn. A traversal checks the necessary sweep conditions again at each open node, chooses a legal red obstruction and checks **all** legal blue replies. If a reply first leaves a four, no commitment is possible immediately. Before the deadline the verifier additionally requires an actual red win forcing a five while keeping a floor of minus three. This rules out even a later commitment. See [the proof of these tests](delay16.md#1-necessary-conditions). No intermediate ceiling is assumed.
 
-In the last row the checking traversal made 149,937,680 nonterminal visits and examined 3,221,333,894 blue replies, including 327,891,045 early breaches in our run. The packed tables may evict entries. Counts can include repeat visits. The table index alone is never used for identification. The two full key components specify shifted scores and all 45 free-edge flags under a common permutation. The red advice and verdict occupy separate bits. Free edge count fixes depth and a run uses just one deadline. Lost advice can be regenerated. The separate checking table records success only after all children pass, so collisions can add work without supplying a proof.
+For 34 we checked 1,852,553,207 blue replies in 79,064,197 nonterminal visits. In the last row the checking traversal made 149,937,680 nonterminal visits and examined 3,221,333,894 blue replies, including 327,891,045 early breaches in our run. The packed tables may evict entries. Counts can include repeat visits. The table index alone is never used for identification. The two full key components specify shifted scores and all 45 free-edge flags under a common permutation. The red advice and verdict occupy separate bits. Free edge count fixes depth and a run uses just one deadline. Lost advice can be regenerated. The separate checking table records success only after all children pass, so collisions can add work without supplying a proof.
 
 ## 3. First three rounds
 
@@ -131,11 +131,11 @@ work=$(mktemp -d)
 c++ -std=c++17 -O3 -DPACKED16 lowerT.cpp -o "$work/low"
 "$work/low" 8 23 45
 "$work/low" 9 23 03 04 24 34
-"$work/low" 9 34 56 25 05 03 23 35
+"$work/low" 10 34 56 25 05 03 23 35
 "$work/low" 11 03 13 23 24 34 45 14 04
 ```
 
-The last four commands check the lower bounds. Allow several GB of RAM and substantially more time for the last line. The [prefix driver](lowerT.cpp) starts the [search](delay16.cpp) and [checking traversal](walk16.h) on independently constructed boards. For the shorter runs one can omit `-DPACKED16`. Adding `-DALTERNATE16` switches the red fixed-game check in the checking traversal to the separate [slack solver](replay15.cpp).
+The last four commands check the lower bounds. Allow several GB of RAM and several minutes for the last two lines. The [prefix driver](lowerT.cpp) starts the [search](delay16.cpp) and [checking traversal](walk16.h) on independently constructed boards. For the two short runs after 23 one can omit `-DPACKED16`. Adding `-DALTERNATE16` switches the red fixed-game check in the checking traversal to the separate [slack solver](replay15.cpp).
 
 **Open strategy.** Each [manifest](triangle.txt) line gives the name of a [compressed proof](certificates/triangle), the maximum number of additional rounds, a search budget, and a prefix in alternating colors. If present, `except=061636` for example excludes only red edges 06, 16 and 36 on the very next red move. At an open node byte 255 specifies one legal blue reply for each admitted red move in the readers' common order, followed recursively by the proof for that reply before going on to the next move. There must be a red move. Both readers reconstruct the initial position, check every edge and enforce the deadline. They can reuse identical states, since depth is determined by the number of free edges. The root restriction cannot recur lower down.
 
