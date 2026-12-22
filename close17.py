@@ -75,6 +75,7 @@ def outcomes(state, spec, generators=(), show=False):
     d, used = state
     all_slots = {i for p in used for i in p}
     fresh = d.keys() - all_slots
+    check(len(fresh) >= 2 and all(d[v] == 0 for v in fresh))
     c = Counter()
     seen = set()
     for data in spec.strip().splitlines():

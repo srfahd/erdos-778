@@ -19,7 +19,7 @@ def table(prefix, spec, trace=False):
     d, used = state
     active = {v for t in used for v in t}
     fresh = d.keys() - active
-    check(not any(d[i] for i in fresh))
+    check(len(fresh) >= 2 and not any(d[i] for i in fresh))
     counts = Counter()
     seen = set()
     for line in spec.strip().splitlines():

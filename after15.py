@@ -72,6 +72,7 @@ def table(prefix, spec, trace=False):
     d, used = state
     z = {v for p in used for v in p}
     fresh = d.keys() - z
+    check(len(fresh) >= 2 and all(d[v] == 0 for v in fresh))
     swap = lambda i: 3 - i if i in (0, 3) else i
     check({edge(swap(x), swap(y)) for x, y in used} == used)
     check(all(d[swap(i)] == d[i] for i in d))

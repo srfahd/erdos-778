@@ -805,3 +805,16 @@ A further search for K17 against the [formal statement](https://google-deepmind.
 Next try lifting each opening by one vertex. The type tables concern only a few occupied edges, so a new fresh vertex introduces no new type where at least two fresh labels remain. The terminal games would need new strategies. In particular T10 is the old order-sixteen triangle whose winner is still undetermined here. Seek other withdrawals before reaching it.
 
 The anonymous GitHub archive for `4032ef1811ea4f68dd0541d81cddd1ce73a117d6` matched all 365 tracked files. The check of order seventeen completed successfully from that archive. The GitHub math displays checked for the proof, final transition, fraction and index rendered without errors. A further reviewer checked the integrated proof and amended driver. The [prepared submission](SUBMISSION17.md) is pending. The site's owner quota caused Cloudflare error 1027 on the POST at 20:51 UTC. Check availability before retrying and keep this distinct from the earlier partial submission adx9bq.
+
+### Lifting the tables past seventeen
+
+The [even-board auxiliaries](even14.md) establish Q12, the two-leaf game Z12, Q14, N14 and M16. An independent reviewer checked the withdrawals and replayed the three extra P10 proofs with a separate reader. We corrected a permutation of the negative leaf in the line 05/24 of S and verified the corrected table. The three stored-count comparisons involve 41,488,286 blue replies in total. The local driver generated and checked them all.
+
+The [uniform reduction](pad18.md) isolates the hypotheses for any order from seventeen onwards. On eighteen these are W10, M10 and D10. Replacing the 89 reply uses W10 again, keeping M10 and D10 out of the 16/12 branch. In the 46/16 branch, padding the older table gives 1,610 moves and 227 terminals, of which 51 still require one of the three hypotheses. This is a sufficient condition. Only at order seventeen do we yet have all the hypotheses. The example runs at 17, 18, 19, 30 and 55 all passed the structural checks.
+
+```sh
+sh check_even14.sh
+python3 -B pad18.py
+```
+
+An attempt to generate the usual joint target at three for W10 and M10 produced no certificate. The search uses pruning and a deadline. Neither negative search implies a red win. Next try variable thresholds on W10 and change the policy in the 46 branch before the first reduction to ten. The submission form still returned error 1027 at 20:58 UTC.
