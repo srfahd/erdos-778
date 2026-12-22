@@ -53,3 +53,12 @@ do
   "$work/five" "$row" || exit 1
 done
 ```
+
+### Alternative check of the dichotomy
+
+The [second implementation](auditFive.cpp) reconstructs the five inputs and checks 107 blue ceilings, 136 red joint targets and 504 red single targets, including the intervening blue choices in C. It uses [slack margins](replay15.cpp) in place of demands. For instance, the two margins $d_i+3$ and $d_j+3$ become $d_i+d_j-8$ upon imposing the pair sum eight. Common free neighbors are split off by symmetric difference. For the other guarantee after a retained move, a direct traversal takes every red choice and finds a blue reply until some score is at most minus two at the start of a Bob turn. At most five further blue replies suffice before sweeping. This latter check needs no tight-neighbor argument.
+
+```sh
+c++ -O3 -std=c++17 auditFive.cpp -o "$work/auditFive"
+"$work/auditFive"
+```
