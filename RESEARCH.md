@@ -988,3 +988,7 @@ sh check_nineof12.sh
 ```
 
 The fixed-target W10 search also returned no certificate on 34, leaving all four first move types unresolved. The variable search is separate. The twelve-vertex problem can be probed by asking for ten of the requirements at once. The exploratory solver suggested a strategy when both omitted vertices are untouched by the six missing edges. The next step is a direct replay without any Hall shortcuts and a check of the other orbits.
+
+### Four more first moves in B
+
+The new red proofs [after 35 and 36](extra34.md) use 18. The two verifications extend the cumulative number of checked blue choices in that run to 7,296,349,986. Review included the symmetry swapping 3 and 4, so the results also settle 45 and 46. This covers 18 of 35 initial blue moves in B, including the two earlier uniqueness results. Continue with 37 and the four representatives at 1.
