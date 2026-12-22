@@ -906,3 +906,14 @@ The new [B29 and D038917 results](extra34.md) have passed the verifying traversa
 ### Both directions of 18 and 28 in B
 
 The [last uniqueness claim](extra34.md) is now verified. After blue 18 in B, red 28 passed a separate traversal of 2,485,294,344 open visits and 9,957,967,548 blue choices. The review connected this result with the independently checked 33 off-path exclusions. The two B command groups in extra34.md now account for 16,227,127,546 checked blue choices. The number of excluded first blue moves in B is fourteen. Try the remaining orientation of this same pair in X.
+
+### Three interruptions in odd order
+
+The [odd-order theorem](three_odd.md) holds from seven onward. A mark of two in one copy of the comparison can be dropped, or can represent conceding the last blue spoke. The verifier allows one leaf reply in advance or one reply delayed. The count from the original verifier agrees with independent tests including the complete maps on isolated vertices and all changes in the numbers of hidden pairs. The reviewer also checked orders seven, nine and eleven with no clipping of counts, and all labeled choices at seven. The full labeled check beyond seven was memory-limited and is not required for the proof.
+
+```sh
+c++ -O3 -std=c++17 -Wall -Wextra three_odd.cpp -o /tmp/three_odd
+/tmp/three_odd
+```
+
+There are 3,380,403 stored positions in this run. Both parities now have proofs for three interruptions. The essential obstacle to removing the bound is the number of active leaves, since their graph of occupied edges is retained in full. Next try to discard entire components before the final exchange.
