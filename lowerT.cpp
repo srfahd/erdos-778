@@ -32,9 +32,12 @@ int main(int argc, char **argv) {
       return 1;
     }
     x.check(1);
+#ifndef PACKED16
+    size_t visits = seen.size();
+#endif
     printf("%s %s excluded through %d, cumulative %zu states and %llu blue "
            "edges, %llu early breaches\n",
-           argv[2], argv[l], limit, seen.size(), blue, breaches);
+           argv[2], argv[l], limit, visits, blue, breaches);
     fflush(stdout);
   }
 }

@@ -4,14 +4,26 @@
 #undef main
 #include <cassert>
 #include <unordered_map>
+#ifndef PACKED16
 // Encoded red choices for the second traversal. The number of moves
 // determines the depth of a state.
 unordered_map<Key, ll, Hash> advice;
+#endif
 struct Entry {
   ll a, b;
 };
+#ifdef PACKED16
+#ifndef TRIANGLE_PREFIX
+#error Build lowerT.cpp for the packed traversal
+#endif
+// Keep the full sorted key and the red edge in one cache entry.
+// A miss in the reader regenerates the move.
+constexpr int w = 27;
+Entry *cache = new Entry[1u << w]();
+#else
 constexpr int w = 24;
 Entry cache[1 << w];
+#endif
 unsigned long calls, reds;
 int limit;
 
@@ -108,8 +120,8 @@ struct G {
     }
     for (int i = 0; i < 10; i++)
       EACH(j, g[i] & ((1u << i) - 1))
-      if (!(must & ~((1u << i) | (1u << j))))
-          a[n++] = {i, int(j), weights[i] + weights[j]};
+    if (!(must & ~((1u << i) | (1u << j))))
+      a[n++] = {i, int(j), weights[i] + weights[j]};
     sort(a, a + n);
     return n;
   }
@@ -193,7 +205,11 @@ struct G {
     Entry &t = cache[((a * 0x9E3779B97F4A7C15ULL ^ b * 0x3C79AC492BA7B653ULL) *
                       0xD6E8FEB86659FD93ULL) >>
                      (64 - w)];
+#ifdef PACKED16
+    if ((t.a >> 7) == a && (t.b >> 1) == b)
+#else
     if (t.a == a && (t.b >> 1) == b)
+#endif
       return t.b & 1;
     Mv x[45], y[45];
     int n = moves(x, false);
@@ -221,6 +237,9 @@ struct G {
           }
         }
       if (!ok && !h.escapes(depth)) {
+#ifdef PACKED16
+        t = {(a << 7) + 10 * r[x[i].i] + r[x[i].j], b << 1};
+#else
 #ifndef PROBE16
         ll order = 0;
         for (int z = 9; z >= 0; --z)
@@ -228,10 +247,15 @@ struct G {
         advice[{a, b}] = 100 * order + 10 * x[i].i + x[i].j;
 #endif
         t = {a, b << 1};
+#endif
         return false;
       }
     }
+#ifdef PACKED16
+    t = {a << 7, 2 * b + 1};
+#else
     t = {a, 2 * b + 1};
+#endif
     return true;
   }
 };

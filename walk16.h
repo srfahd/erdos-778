@@ -3,7 +3,12 @@
 #ifdef NDEBUG
 #error Assertions required
 #endif
+#ifdef PACKED16
+Entry *seen = new Entry[1u << 26]();
+size_t visits;
+#else
 unordered_set<Key, Hash> seen;
+#endif
 unsigned long long blue, breaches;
 struct Tree {
   int score[10]{};
@@ -81,6 +86,30 @@ struct Tree {
       for (int j = i - 1; j >= 0; j--)
         key.b = 2 * key.b + free[p[i]][p[j]];
     }
+#ifdef PACKED16
+    // Retrieve only a red move. Legality, all conditions and every reply
+    // are still checked here, even when the generator returns a cache hit.
+    ll a = key.a, b = key.b;
+    auto &prior = seen[hashkey(a, b) >> (64 - 26)];
+    if (prior.a == a && prior.b == b)
+      return;
+    Entry &adv = cache[hashkey(a, b) >> (64 - ::w)];
+    if ((adv.a >> 7) != a || (adv.b >> 1) != b) {
+      G h;
+      for (int i = 0; i < 10; ++i) {
+        h.s[i] = score[i];
+        h.g[i] = 0;
+        for (int j = 0; j < 10; ++j)
+          h.g[i] |= unsigned(free[i][j]) << j;
+      }
+      assert(!h.solve(turn));
+    }
+    assert((adv.a >> 7) == a && adv.b == 2 * b);
+    int move = adv.a & 127;
+    assert(move < 100);
+    Tree red = *this;
+    int u = p[move / 10], v = p[move % 10];
+#else
     if (seen.count(key))
       return;
 
@@ -99,6 +128,7 @@ struct Tree {
         red.free[q[i]][q[j]] = red.free[q[j]][q[i]] = free[p[i]][p[j]];
     }
     int u = move / 10, v = move % 10;
+#endif
     assert(red.free[u][v]);
     red.free[u][v] = red.free[v][u] = false;
     red.score[u]++;
@@ -159,6 +189,11 @@ struct Tree {
             }
           }
         }
+#ifdef PACKED16
+    prior = {key.a, key.b};
+    ++visits;
+#else
     seen.insert(key);
+#endif
   }
 };
