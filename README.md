@@ -18,7 +18,7 @@ In a fixed pairing strategy Bob partitions the available edges into pairs and re
 
 ### Part (iii) at order 16
 
-**The winner is open here.** A [two-round opening](sixteen.md) reduces the remaining question for this strategy to one position on ten vertices with a preplayed triangle. Bob can force any loss to be 9–8 with at most three vertices of red degree nine. The [three openings of the triangle](triangle.md) have different bounds. After 23 Bob wins, and his optimal deadline for a single or joint commitment is nine. After 34 and 03 the same class of commitments is impossible through rounds nine and eleven respectively, even with adaptive choice of the odd threshold. Under one strategy Bob wins on at least 2,289,476 of 2,298,240 histories through four rounds. One uncovered history could still decide the game.
+**The winner is open here.** A [two-round opening](sixteen.md) reduces the remaining question for this strategy to one position on ten vertices with a preplayed triangle. Bob can force any loss to be 9–8 with at most three vertices of red degree nine. The [three openings of the triangle](triangle.md) have different bounds. After 23 Bob wins, and his optimal deadline for a single or joint commitment is nine. After 34 and 03 the same class of commitments is impossible through rounds nine and eleven respectively, even with adaptive choice of the odd threshold. Under one strategy Bob wins on at least 2,289,476 of 2,298,240 histories through four rounds. One uncovered history could still decide the game. After 34, [five residual positions](five.md) suffice. Of their 171 blue replies, 64 lose in the auxiliary game.
 
 ```sh
 sh check16.sh

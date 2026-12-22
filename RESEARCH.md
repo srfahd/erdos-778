@@ -455,3 +455,20 @@ Under the promises from that argument, the optimal deadline following 23 is nine
 The three-spoke proof in [twostars.md](twostars.md) works even if the opening stars alternate. A separate set of continuations uses XZ compressed byte streams under `certificates/triangle/`. In [triangle.txt](triangle.txt) the columns give file stem, additional reply deadline, generator budget per fixed test, then moves after T in alternating order. An optional `except=` field lists uncovered early moves as consecutive pairs of digits. It affects just the next red move. The generator and both checkers now reject omissions covering an illegal edge or the entire turn, following a negative control suggested in review. The earlier guard in both readers already rejected an empty turn.
 
 The two readers accepted the nineteen initial streams. Run `python3 -B triangle.py --paths` for the combined verification and the maps from a position to a certified continuation. The program can reuse a proper descendant of a partially covered root, never the incomplete root itself. The first combined run covered 1,219 histories after 03/04 and 1,490 after 34/56 out of 1,520 in each. It used the second-round replies 24/34, 34/25 and 45/34 following 03/04. Further searches are changing those replies. These are counts under a policy, with no assertion about the chance of winning. One omitted history can suffice for Alice.
+
+## 2026-12-22 · The three opening types and the first four rounds
+
+We obtained an optimal deadline of nine after 23, a lower bound of ten after 34 and a lower bound of twelve after 03. See [the proof and commands](triangle.md). The full key and red choice fit together in the packed table. When a collision erases the move, the second traversal asks for a replacement and checks every reply. There is no assumption of a collision-free hash. This overcame the memory obstacle from the earlier eleven-round probe. The successful 03 checking run examined 3,221,333,894 blue replies with possible repetitions.
+
+The final choices after 03/04 include 05/46, 13/45 and 14/15. The order of play at the two stars can be changed to reach previously solved positions. At 03/04 34/25 the proof for 56/27 covers four moves at once. The same positive search failed to certify 26/47 and 26/57 at eight extra rounds and a budget of 300 per fixed attempt. The former took over 700 million calls. This only records the obstruction in that search. One can reproduce those trials with the following commands. The generator exits unsuccessfully on an unproved position.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 makeT.cpp -o "$work/make"
+"$work/make" "$work/trial47" 8 300 03 04 34 25 26 47
+"$work/make" "$work/trial57" 8 300 03 04 34 25 26 57
+```
+
+The move lookup requires a full isomorphism taking scores and free edges to scores and free edges. Eight redundant streams were removed and another was added. Both readers agreed on the remaining 45, comprising 302,535,756 uncompressed bytes. They checked 746,405 open red choices and 301,224,090 fixed replies across the separate streams. Counts across streams can overlap. We verified all 204 files from an anonymous download of [4b18ce5](https://github.com/srfahd/erdos-778/tree/4b18ce50c1df896ad746e94ff0bbfa84ce096c97) against Git and ran the positive checks and lower bounds through nine from that archive.
+
+An independent adversarial review of the manuscript reconstructed the orbits and compared all the coverage rows and the 45 pairs of reader totals with the public run. An earlier review used a separate isomorphism test. The fallback statement was narrowed to the exact nodes where the policy calls it. There are seven direct ceiling checks and fifteen checks before a fourth red move in the attack test. At least 62,104 histories through round three and 2,289,476 through round four admit winning continuations. All other histories still have the original loss bound. An outright winning continuation can allow a result above three for one member of a joint target.
