@@ -1119,3 +1119,9 @@ Use [a prescribed first move](odd_free.md) in one of the two linked plays when t
 ### W10 alone suffices
 
 The [six-edge auxiliary game with 07](corner18.md#a04-and-a05) gives two different forty-move games. The original computation and the new production run of `six18.cpp` both verified 409,911,115 responses for A04 followed by 60,419,556 for A05, with 21,503,668 total cache misses. The separate audit checked the auxiliary responses, both hole lists, the extension of the earlier tables to eighteen and the elimination of D. The 89 and 9A branches are both covered without W10. The next step is to remove W10 itself. Its remaining uses in this strategy are the two terminal classes after 16/12 and 24 lines of the 46/16 table.
+
+### Removing the two uses after 16/12
+
+Bob can [remove three pairs](paths18.md) with one of their sums at most minus four and leave three red holes on twelve, with maximum degree of the holes two. Every red choice adds a fourth hole. The four-hole table works in all ten possible shapes on ten. Independent classification of all 147,735 labeled choices satisfying the degree bound assigns 123,480 to 12, 18,900 to 24, 4,725 to 27 and 630 to 0507. The remaining 1,260 choices are four-edge stars. The reviewer verified all opening counts and the reservations. The only W10 uses remaining are in 46/16. For 27 an alternative blue reply of 12 before any withdrawals allows stopping at known games except when Alice plays at 7 to a fresh vertex. Work next on that variant and on a change to 05 instead.
+
+The [D calculation](extra34.md) verified 37 with red 17. The two commands now account for 16,024,978,272 checked blue choices. This excludes 21 of 33. Blue 13 after 18/19 89 in C returned no proof at 3,088,419,402 calls. Try changing 19 itself.
