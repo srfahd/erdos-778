@@ -1053,3 +1053,7 @@ A direct independent allocation of the 39 AB moves and 21 residual moves fails b
 [Postponing the choice](pairbounds.md#delaying-the-choice-of-the-ten-vertices) does not suffice if the embedded 39 edges have to be untouched and one only credits their 29 promised incidences. In any feasible lower-bound problem on a simple graph with Alice next, every free degree is at most the sum of all slacks. Before a short red matching one omitted vertex violates this inequality, and later the free copy is impossible. A reviewer checked the timing and the sweep argument. The next possibility is to preserve a partially played model game.
 
 The unit-margin conclusion also holds for the original pair 03. The [example with 08 omitted](margin08.py) checks that the numerical guarantees alone allow a margin of two elsewhere. Run `python3 -B margin08.py`. It does not show that the illustrated coloring can be forced.
+
+### Twenty exclusions in B and seventeen in D
+
+[Red 18 after 37](extra34.md) passed the checking traversal with 1,577,239,885 further blue moves. The reviewer confirmed that the same reply works after 47 by the symmetry exchanging 3 and 4. In D after 03/89, the new wins after 07 and 28 account for another 313,611,713 and 2,955,153,098 blue choices. Exchanging 8 and 9 gives red 19 after 29 as well. The next representatives are 38 in B and 08 in D.
