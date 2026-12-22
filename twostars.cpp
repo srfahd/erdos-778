@@ -226,7 +226,14 @@ static void check(const char *s) {
   fflush(stdout);
   assert(won);
 }
-int main() {
+int main(int argc, char **argv) {
+  if (argc == 2 && string(argv[1]) == "shift") {
+    // Separate run so cache entries from the other strategy have no effect.
+    check("03 04 05 46 06 07");
+    return 0;
+  }
+  if (argc != 1)
+    return 2;
   for (auto s : {"03 04 05 06 07 08", "03 04 05 06 14 16", "03 04 05 06 13 16",
                  "03 04 05 06 17 14", "03 04 13 14 05 46", "03 04 15 14 05 46",
                  "03 04 15 14 06 47", "03 04 14 13 05 06 16 15",
