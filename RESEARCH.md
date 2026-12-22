@@ -1019,3 +1019,16 @@ python3 -B earlypasses_small.py
 ```
 
 An extension to arbitrary interleavings needs more than the terminal comparison. Test a strategy that forces particular score inequalities at the leaves touched before the core fills.
+
+### Reducing each size to two tests
+
+An [injection of incidence sets](embed12.md) replaces a special target by an ordinary one. If a single is lost at a fixed vertex, one newly available edge between two targets serves in its place. The code checks all 2,509 subsets of sizes six to eleven. A reviewer examined the injection, the 55 and 11 sets of size ten, the AB root and the exact fixed-target checker. [Protecting ten including vertex 1](tenof12.md) used 236,949,513 blue responses in a direct traversal. The extra clearing rule never identifies unequal keys. A separate direct traversal for omissions 03 checked 257,426,185 responses. We stopped the redundant searches for 02 and 14 after the reduction.
+
+```sh
+python3 -B embed12.py
+c++ -O3 -std=c++17 tenof12.cpp -o /tmp/tenof12
+/tmp/tenof12 AB
+/tmp/tenof12 12
+```
+
+The second model omitting 1 and 2 is still under study. The unrestricted twelve-demand search reached three billion calls without a verdict. Neither computation is a proof of failure.

@@ -137,6 +137,9 @@ struct Board {
       }
     if (!live) return true;
     Key h = key();
+#ifdef MAX_FIXED_STATES
+    if (solved.size() >= MAX_FIXED_STATES) solved.clear();
+#endif
     auto old = solved.find(h);
     if (old != solved.end()) return old->second;
 #ifndef DIRECT15
