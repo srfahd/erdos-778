@@ -25,7 +25,7 @@ python3 -B cap_examples.py
 
 **All three profiles occur against the specified implementation.** [The profile strategies](profiles.md) give Alice her choice and determine how long Bob can follow the old pairs on one branch. A [new pairing](repair.md) wins that branch for Bob from round ten, the earliest possible switch to a pairing that also maintains the cap. A [different branch](turn.md) shows that the last certified reply can already be too late to change strategy. We classify all twenty options at that decision.
 
-From the start of the ten-vertex game, [two certificates](threshold.md) force either a breach or three high scores and rule out committing to a threshold and a weighted average through round nine. A [third certificate](hall.md) rules out a pairing with a prescribed negative target and the stated bounds through round twelve. These are restrictions on particular approaches to finding a strategy.
+From the start of the ten-vertex game, [two certificates](threshold.md) force either a breach or three high scores and rule out committing to a threshold and a weighted average through round nine. A [third certificate](hall.md) rules out a pairing with a prescribed negative target and the stated bounds through round twelve. These are restrictions on particular approaches to finding a strategy. The [submission on the three profiles](SUBMISSION7.md) is in the review queue under **5gn5he**.
 
 ```sh
 python3 -B repair.py

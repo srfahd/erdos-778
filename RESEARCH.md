@@ -277,3 +277,7 @@ sh check_hall.sh
 ```
 
 Separate AI reviewers tested the reachability of the profiles, the strategy files and the mathematical leaf rules. The profile check now includes every tie-breaking choice, and the generator rejects incomplete records. Independent enumeration checked all 58,212 allowed exterior colorings and the 84 adaptive choices on the six singles. We made the role of the root lists explicit. We clarified that the score ceiling concerns final scores, since a temporary score of four can occur between a red move and a blue reply. Another reviewer obtained the same twenty outcomes on the second branch by minimax using the original fourteen-vertex degrees.
+
+### Publication of the three-profile analysis
+
+The public [submitted revision](https://github.com/srfahd/erdos-778/tree/79cf1ac7f9b1e80536be65f46e2e359b01ec7d9b) matched all 83 tracked files, and all six verification commands above passed on that download. The five manuscripts and the README were checked against GitHub's rendered math and MathJax. Erdős Problem a Day acknowledged the [partial follow-up](SUBMISSION7.md) on 22 December 2026 under **5gn5he**. The external verdict is pending. The general winner, including the unrestricted game on fourteen vertices, remains undetermined in this work.
