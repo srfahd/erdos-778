@@ -1167,3 +1167,9 @@ The adversarial reviewer found a timing failure at eleven. After `2, (0,1), 6, (
 ### One more move after the four links
 
 Answer [04 by 56](fourlinks.md#the-move-04), then split both links and withdraw 56. This gives unequal degree requirements. Splitting two edges at 3 first was inconclusive in both variants tried. The unsplit game succeeded. The reviewer checked the reduction, the code and the distinction between the cumulative exploratory count and the isolated one. A new run of `last04.cpp` from the empty cache verified 280,711,386 red moves. The remaining cases are 03 and 13 up to symmetry. The tempting idea of reducing 03 to a diamond of five holes fails by the two-target attack below.
+
+### Two attacks from tight vertices
+
+[Distinct representatives](tight.md) give necessary conditions for simultaneous blue demands on any simple graph. This proves that the diamond among the five-hole cases fails. In review we separated blue replies joining two ordinary vertices, which leave four tight corners but may leave only four untouched ordinary vertices. In this case even the first inequality fails. The attack also gives exact thresholds for a missing triangle on nine and a missing four-clique on ten when demands are three except at some prescribed corners of demand two.
+
+The constructive part uses [the weak corner test](weakmark.md), which also proves a twelve-vertex game with three scores of two and a missing triangle. Independently checked were the 52 direct moves, all 671 second moves after other openings and 1,651 orientations of individual exceptional split lists. Our direct K9 run and the two independent runs agreed on 2,745,469 replies and 154,022 misses. A next target is the analogous position with two free links to the sum of an earlier pair.
