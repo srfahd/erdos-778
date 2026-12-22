@@ -917,3 +917,20 @@ c++ -O3 -std=c++17 -Wall -Wextra three_odd.cpp -o /tmp/three_odd
 ```
 
 There are 3,380,403 stored positions in this run. Both parities now have proofs for three interruptions. The essential obstacle to removing the bound is the number of active leaves, since their graph of occupied edges is retained in full. Next try to discard entire components before the final exchange.
+
+### Probing W10 and D10
+
+The [ten-vertex probe](probe18.cpp) applies the joint search to the four first-move types of each game, trying every individual blue reply. This is exploratory. A question mark means the search did not supply a strategy under its pruning rules. The fixed search gave question marks for all four first moves of D and at least 03, 12 and 13 of W. No game value follows. The [variable-threshold checker](switchT.cpp) now also accepts those two initial boards. Its original T default still verified 07 with 05. Short endgame tests passed for both additional boards.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 probe18.cpp -o "$work/probe"
+"$work/probe" D
+"$work/probe" W
+c++ -O3 -std=c++17 -DCHOOSE_REPLY -DFLEX_BLUE -DWEDGE10 switchT.cpp -o "$work/w"
+c++ -O3 -std=c++17 -DCHOOSE_REPLY -DFLEX_BLUE -DDISJOINT10 switchT.cpp -o "$work/d"
+"$work/w" 03 12 13 34
+"$work/d" 01 03 13 34
+```
+
+The variable search can take hours per branch and has a growing positive cache. An instrumented version of W 03 reached seventeen billion search calls with no verified result. A promising alternative is to change the reduction to seek a common lower bound on blue degrees in a twelve-vertex game.

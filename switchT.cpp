@@ -306,13 +306,32 @@ int main(int argc, char **argv) {
   maxCalls = 10000;
 #endif
   Board h(10);
+#if defined(WEDGE10) && defined(DISJOINT10)
+#error Choose only one initial game
+#elif defined(WEDGE10)
+  // Two preplayed red edges 01 and 02.
+  h.s[0] = 2;
+  h.s[1] = h.s[2] = 1;
+  h.flip(1, 2);
+#elif defined(DISJOINT10)
+  // A mark of two at 0 and red 12.
+  h.s[0] = 2;
+  h.s[1] = h.s[2] = 1;
+  h.flip(0, 1);
+  h.flip(0, 2);
+#else
   h.s[0] = h.s[1] = 2;
+#endif
   for (int i = 3; i < 10; ++i)
     for (int j = 0; j < i; ++j)
       h.flip(i, j);
   // Optionally replace the default Alice-to-move prefix by a quoted
   // sequence of complete rounds in T. The remaining arguments are red edges.
+#if defined(WEDGE10) || defined(DISJOINT10)
+  string prefix;
+#else
   string prefix = "34 56 35 68 36 69 89 67 06 37 16 23";
+#endif
   int first = 1;
   if (string(argv[1]) == "--after") {
     assert(argc >= 4);
