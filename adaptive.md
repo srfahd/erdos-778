@@ -101,4 +101,47 @@ degree-example/check P8 degree-example/new
 
 Replace `P8` by the desired row code. The generator scores candidate moves by the imbalances of their endpoints, tries both players' single-vertex bounds and memoizes the outcome of exact minimax searches. It then writes the blue choices in a second traversal. Equal-weight choices may be ordered differently by different C++ libraries, so new valid certificates need not be identical. The addressing scheme in both programs is limited to nine vertices.
 
+The optional command `python3 -B adaptive_examples.py` checks the exterior edge partitions through core size 32 and tests the exact target lemma below on 3,108 small multisets. These are illustrations. The arguments in Sections 1, 2 and 6 hold without these tests.
+
 The implication of Section 1 goes in one direction. For example, the generator finds a red win for `P6` even though the `K6` strategy above verifies. The transfer leaves open how to establish a sufficient set of marked wins for all larger orders.
+
+## 6. A limit of the transfer
+
+Here is an obstruction to repeating the construction with six extra vertices. More generally let $r\ge3$ be odd and $n=m+2r\ge4r+1$. Consider this restricted plan.
+
+1. After an adaptive opening of whole rounds, choose an untouched induced $K_m$ as core. Partition the remaining vertices into $r$ pairs.
+2. On the remaining exterior edges (including crossing edges), play a separate alternating game starting with Alice. Bob may respond adaptively. Require him to guarantee a nonpositive signed sum at each exterior vertex pair and a nonpositive exterior contribution at each core vertex except one fixed vertex $x$, where up to two is allowed. These requirements include the opening contributions.
+
+Alice can prevent such a reduction. This leaves other adaptive strategies open.
+
+**Exact target lemma.** Let two players alternate taking vectors from a finite multiset in real coordinate space, of odd cardinality, until it is exhausted. The second player can force the sum taken by the first minus the sum taken by the second to equal a prescribed vector $T$ if and only if exactly one vector type has odd multiplicity and it is $T$.
+
+For sufficiency, pair equal vectors and leave one copy of $T$ unpaired. The second player takes the mate of the first player's choice. When the first player takes the unpaired vector, the second takes any remaining vector and designates its mate as unpaired. The new unpaired vector equals the one just taken by the second player, so the target for the remaining game is the new unpaired vector. If there are no remaining vectors the game is over.
+
+For necessity, induct on the odd cardinality. The singleton case is immediate. After the first two choices, induction requires just one type of odd multiplicity. Initially there must therefore be one or three such types. With three, $u,v,w$, the first two choices must be distinct members of this triple. If the second choice is $f$, the residual target equals the third member, whence
+
+```math
+  T=u+v+w-2f.
+```
+
+This fixes the second choice independently of the first. The first player can choose that type first, a contradiction. With just one odd type $g$, let the first player take $g$. After any reply $f$ the sole odd type is now $f$, so $T=g-f+f=g$. This proves the lemma.
+
+**Application.** Have Alice play her first two moves on fresh vertices, each time avoiding all earlier endpoints. Call a vertex blue-only if touched by blue and untouched by red. After two rounds there is at least one such vertex, since the first blue reply must have introduced a new vertex. Reserve two blue-only vertices if possible and otherwise reserve the only one.
+
+Alice extends her red matching to $2r-1$ edges without using a reserved vertex. To see availability, consider the unreserved vertices not yet touched by red. Just after round two, at most two of them have been touched by blue, so there is at most one blue edge among them. If such an edge exists Alice matches one of its endpoints to a third available vertex. Otherwise she matches any two available vertices. Bob can add at most one edge among the remaining vertices, preserving the invariant. Even just before her last matching move at least $4r+1-2(2r-2)-2=3$ vertices are available.
+
+We first rule out commitment while Alice is playing the matching.
+
+Use one coordinate for each exterior vertex pair and one for each core vertex. The vector of an edge counts how many endpoints it has in each coordinate. Every such vector has coordinate sum two. All played edges are exterior to the core, so the sum of the signed contributions over the coordinates is zero after any opening of whole rounds. There are $2rm+r(2r-1)$ edges outside the core before play, an odd number. The number remaining after whole rounds is also odd. Thus the final exterior coordinate sum must equal two, exactly the sum of the allowances. Every coordinate must attain its allowance. After subtracting the opening contributions this specifies a single target for the remaining game.
+
+The lemma implies that the unused exterior edges can be partitioned into pairs of identical vectors and one singleton whose vector gives that target. For the following count, split the pairs and give the singleton to Alice. In particular $x$ must have one red opening edge $qx$ and the singleton $px$, with no incident opening blue edge. This follows because the opening red edges are disjoint. The vertices $p,q$ belong to the same exterior pair, since the free edges from each exterior pair to $x$ other than the singleton must match in twos. The internal edge of each exterior pair must have been played, because its vector occurs only once.
+
+Commitment before round two is impossible since all $r$ internal edges must have been played. Any blue-only vertex at commitment cannot be in the core because its coordinate would be negative. It cannot be in an exterior pair other than $p,q$ either. Its internal edge would be blue, and the two vertices together would then have at most one red incidence against at least two blue incidences. So $p$ is the only blue-only vertex. Hence only one vertex was reserved after round two, and it is $p$. Edge $pq$ is blue, and no other blue edge can touch $p$ or $q$ because their sum including $qx$ and the singleton is zero.
+
+At least one endpoint of the first blue reply was blue-only after two rounds, so that reply met $p$ and was $pq$. Its other endpoint $q$ must have appeared on the first red move, since the second red move uses fresh vertices and only $p$ was blue-only after two rounds. Thus the first red move was $qx$. Bob cannot answer the next fresh red edge without touching $p,q,x$ or introducing a second blue-only vertex in round two. In the latter case both would have been reserved.
+
+**After the matching.** Pick any three vertices untouched by red, releasing the reservations. Alice takes the remaining free edges of their triangle on successive turns. A fully played triangle of any colors together with the matching needs at least $(2r-1)+2$ vertices to meet all its edges. From then on no untouched core is possible.
+
+Suppose Bob can commit at an intermediate stage after Alice has played at least one triangle edge. The exterior vertices must include one endpoint of each matching edge and one triangle vertex, using all $2r$ places. Thus every red edge goes between the exterior and the core, with distinct core endpoints. The same vector argument applies because each core vertex has at most one red incidence. In particular the singleton meets $x$, and all $r$ internal edges of the exterior pairs must have been played, necessarily in blue. If there are $k$ red edges, at least $k-1$ further blue edges are needed at their distinct nonexceptional core endpoints. No edge lies inside the core, so one blue edge cannot serve two of them. This requires at least $r+k-1>k$ blue moves, a contradiction.
+
+For $r=3$ this excludes the stated reduction from 14 to 8. It does not decide the winner at 14.
