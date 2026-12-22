@@ -1057,3 +1057,9 @@ The unit-margin conclusion also holds for the original pair 03. The [example wit
 ### Twenty exclusions in B and seventeen in D
 
 [Red 18 after 37](extra34.md) passed the checking traversal with 1,577,239,885 further blue moves. The reviewer confirmed that the same reply works after 47 by the symmetry exchanging 3 and 4. In D after 03/89, the new wins after 07 and 28 account for another 313,611,713 and 2,955,153,098 blue choices. Exchanging 8 and 9 gives red 19 after 29 as well. The next representatives are 38 in B and 08 in D.
+
+### Removing the odd-order restriction
+
+The [last-pair modification](last_matching.md) gives a win against any matching of interruptions from order five in odd order, completing the [even-order proof](matching_star.md). Bob can switch from a center target of zero to two and keep the first move on the leaves. With two fixed points the sign defects are plus two and minus two, still allowing the comparison. The reviewer checked the count of promised red spokes and the special assignments, and extended the ordinary comparison to five. In cases 1 and 2 exactly two leaves in all remain in the pool and both are undecided. The check `python3 -B last_matching.py` exhausts the continuations through the comparison on five and seven and samples larger orders. The reviewer also exhausted the 2,014,704 continuations on nine in a separate check of the invariants and timing.
+
+This does not cover arbitrary repeated endpoints. Next test an extra interruption sharing an endpoint with an earlier one, particularly a move which is its own image.
