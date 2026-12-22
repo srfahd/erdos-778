@@ -293,6 +293,7 @@ struct T : Q {
   }
 };
 
+#ifndef RED_GENERATOR
 int main(int argc, char **argv) {
   if (argc > 1 && string(argv[argc - 1]).find("except=") == 0) {
     string edges = string(argv[--argc]).substr(7);
@@ -360,3 +361,4 @@ int main(int argc, char **argv) {
   printf("bytes %llu, open %zu, fixed %zu t %.3lf\n", nbytes, qproved.size(),
          cproved.size(), clock() / 1e6);
 }
+#endif
