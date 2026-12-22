@@ -1133,3 +1133,7 @@ All 459 tracked files in the anonymous archive at [42f331d](https://github.com/s
 ### Three red edges on twelve without a shape restriction
 
 The [fourth red spoke](star12.md) is the exception to the four-hole proof. A blue spoke and three splits give an eleven-vertex game on the leaves. Withdrawing a fresh pair there reduces to two checks on nine. The independent audit checked both orbits and the role of the weak demand at the blue leaf. The production replay on nine verified 7,780,216 replies. Thus all C cases in the two-round opening of a marked fourteen are covered. This has a different use from W10, which requires the full comparison even without any earlier negative pair. Tests of the nine with two holes and the weaker demand at a vertex outside both holes were successful for disjoint holes only.
+
+### Another exclusion in D
+
+[Red 26 after blue 24](extra34.md) passed the independent traversal, adding 1,367,552,074 legal blue choices to the earlier count. Both reviewers checked the update. The two groups together now verify 17,392,530,346 blue choices. This brings the number ruled out to 22 in D after 03/89. Keep testing the other representatives, including 38. We have no conclusion from a candidate without the final verification line.
