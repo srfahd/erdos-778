@@ -16,6 +16,18 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
+### Part (iii) at order 16
+
+**The winner is open here.** A [two-round opening](sixteen.md) reduces the remaining question for this strategy to one position on ten vertices with a preplayed triangle. Bob can force any loss to be 9–8 with at most three vertices of red degree nine. In the triangle game he can force each of the two extremes separately. A [deadline obstruction](delay16.md) rules out committing to a single or joint target by round ten for any positive odd threshold.
+
+```sh
+sh check16.sh
+sh check16.sh extra
+python3 -B six_attack.py
+```
+
+See the [deadline verification](delay16.md#3-finite-verification) for the separate red counterstrategy. The sixteen-vertex programs generate fresh certificates locally and take several minutes. No result at order sixteen is required to verify order fifteen.
+
 ### Part (iii) at order 15
 
 **Bob wins against every legal play by Alice.** The [proof](fifteen.md) gives Bob a win in the marked game on eleven vertices. It covers the full split star and all 23 types of interruption. The [opening check](transfer.md) connects 8,295 transitions to that one root. The [standalone reader](replay15.cpp) verifies 24,405,021 open replies. The first order still unclassified here is 16.
