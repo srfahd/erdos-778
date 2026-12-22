@@ -12,7 +12,7 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 | --- | --- | --- |
 | (i) Clique number, one edge each | Partial | [Fixed replies](pairing.md) cannot guarantee Bob a tie on sufficiently large boards, even after a short adaptive opening. |
 | (ii) Clique number, one against two | All orders in the question | [Proof by ranges](#proof-by-ranges) that Bob wins for every $n>3$. |
-| (iii) Maximum degree, one edge each | Partial | Bob wins for orders [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md) and [16](win16.md), and [on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
+| (iii) Maximum degree, one edge each | Partial | Bob wins for orders [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md) [16](win16.md) and [17](win17.md), and [on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
@@ -20,33 +20,27 @@ Two general results delimit possible strategies in (iii). In some [legal positio
 
 ### Part (iii) at order 17
 
-A win for Bob after **`01/02 13/14 03/23 15/45 16/12 06`** would settle order seventeen. The [withdrawal tables](after15.md) cover all other moves up to relabeling when combined with the [new response in the 46 branch](reply46.md). It is enough to prove a win in [one marked eleven with a red edge](common11.md). Neither of these two positions is settled here. A further attempt on nine ran into a [strict win for Alice with two marked vertices](double9.md).
-
-One [sufficient position for order seventeen](close17.md) is `01/02 13/14 03/23 15`, with Bob to move. The opening tables cover 120 of 134 second red moves. A single type remains at the second, third and fourth turns in succession, with 14, one and twelve choices respectively.
-
-A different [single remaining position](single17.md) would suffice for order seventeen. After `01/02 13/12 03/23` and a red edge avoiding these four vertices Bob has the next move on 129 free edges. This strategy uses the [two auxiliary wins on thirteen and fifteen vertices](q13.md).
-
-In this position Bob [has to allow a red majority in some row](cross17.md) of four crossing edges. The proof holds with any core of order at least thirteen in place of the thirteen here. At order seventeen, [even nine guaranteed rows suffice for Alice](nine17.md). On larger boards in this family, a winning Bob strategy can protect only [a sublinear number of rows](fraction.md).
-
-The [new reply 68 following the 16 branch](after16.md) reduces the [earlier five-game sufficient condition](seventeen.md) to just **two** interruptions with a high center on eleven vertices. The original five games are described below. They include a triangle, path and star of three red edges with Bob to move, plus two interruptions when the [center has score four](high17.md). In the last two of these games [an immediate pair withdrawal fails under two stated guarantees](withdraw17.md), whatever move Bob chooses. We do not yet have a general win for this order.
-
-As part of this reduction, Bob wins on [nine vertices even when Alice plays the first three edges consecutively](preload.md). He also wins from a [completed split star on the marked thirteen](split17.md).
+**[Bob wins against every legal play by Alice](win17.md).** Bob holds off on withdrawals in the critical branch. He plays [16 after 46](reply46.md) and [19 after 78](final17.md) on two different lines. In the latter he reserves an edge inside the final group of nine. This lets him use the W strategy, which gives Alice two preplayed red edges with a common endpoint. The first unclassified order here is 18.
 
 ```sh
-python3 -B q13.py
-python3 -B single17.py
-python3 -B close17.py
-python3 -B after15.py
-python3 -B reply46.py
-python3 -B after16.py
-sh check17.sh
+sh check17.sh win
 ```
 
-The [submission of the new reductions and related results](SUBMISSION16.md) was acknowledged under **adx9bq** and is awaiting review.
+This checks all opening tables, the partition into 43 splits and the nine-vertex game on the last line, and the five underlying finite certificates. For details see [the proof](win17.md#4-checking-the-proof).
+
+### Earlier approaches at order 17
+
+The [reduction to a fourth red move of 15](close17.md) now leads to the full proof through [the fifth move](after15.md) and [the following tables](after16.md) with the two updated replies. The underlying [wins on thirteen and fifteen vertices](q13.md) include a game with a choice between taking one pending move and splitting two. An [alternative game on eleven](common11.md) and [a loss with two marks on nine](double9.md) explain two intermediate attempts.
+
+A different [sufficient position](single17.md) follows `01/02 13/12 03/23` and a red edge avoiding these four vertices. In this position Bob [has to allow a red majority in some row](cross17.md) of four crossing edges. The proof holds with any core of order at least thirteen. At order seventeen, [even nine guaranteed rows suffice for Alice](nine17.md). On larger boards in this family, a winning Bob strategy can protect only [a sublinear number of rows](fraction.md).
+
+The [older five-game reduction](seventeen.md) includes two interruptions when the [center has score four](high17.md). In these games [an immediate pair withdrawal fails under two stated guarantees](withdraw17.md). Bob wins on [nine vertices even when Alice plays the first three edges consecutively](preload.md) and from a [completed split star on the marked thirteen](split17.md).
+
+The [submission of the earlier reductions and related results](SUBMISSION16.md) was acknowledged under **adx9bq**.
 
 ### Part (iii) at order 16
 
-**[Bob wins against every legal play by Alice](win16.md).** After a red edge joins a red and a blue neighbor of the marked vertex, Bob plays at the blue neighbor before deciding which two vertices to withdraw. The proof checks 36,025 paths to the solved tasks, including seven new ten-vertex games. It avoids the earlier triangle entirely. The first unclassified order here is 17.
+**[Bob wins against every legal play by Alice](win16.md).** After a red edge joins a red and a blue neighbor of the marked vertex, Bob plays at the blue neighbor before deciding which two vertices to withdraw. The proof checks 36,025 paths to the solved tasks, including seven new ten-vertex games. It avoids the earlier triangle entirely.
 
 ```sh
 sh check16.sh win

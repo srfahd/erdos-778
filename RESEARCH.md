@@ -1,6 +1,6 @@
 # Erdős 778 · Research log
 
-**Current status.** The [proof index](README.md) covers the second question for every integer greater than three. For (iii), Bob wins for [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md), [16](win16.md) and on a [set of lower density at least three quarters](degree.md). The first unclassified order here is 17. There is now a [single sufficient position](single17.md) and an alternative [five-game reduction](seventeen.md) for this order. The new strategy for order sixteen avoids the triangle entirely. The earlier [triangle reduction](sixteen.md) has three [first-move types](triangle.md). Bob wins 23, while 03 and 34 remain open here. [Position A](responses.md) under the 34/56 policy is a win for Alice. [Bob wins E](responses.md#the-last-branch-after-37) with variable thresholds. The [opening checker](transfer.md) connects labeled openings to the earlier certificates and the new [standalone proof reader](replay15.cpp). The general questions (i) and (iii) remain open here. The entries below are chronological.
+**Current status.** The [proof index](README.md) covers the second question for every integer greater than three. For (iii), Bob wins for [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md), [16](win16.md), [17](win17.md) and on a [set of lower density at least three quarters](degree.md). The first unclassified order here is 18. The new strategy for order sixteen avoids the triangle entirely. The earlier [triangle reduction](sixteen.md) has three [first-move types](triangle.md). Bob wins 23, while 03 and 34 remain open here. [Position A](responses.md) under the 34/56 policy is a win for Alice. [Bob wins E](responses.md#the-last-branch-after-37) with variable thresholds. The [opening checker](transfer.md) connects labeled openings to the earlier certificates and the new [standalone proof reader](replay15.cpp). The general questions (i) and (iii) remain open here. The entries below are chronological.
 
 ## 2026-12-21
 
@@ -789,3 +789,17 @@ sh check17.sh
 ```
 
 The next target is now the two AA games of [high17.md](high17.md), or an earlier change of policy that avoids them.
+
+### Closing order seventeen
+
+The [complete proof](win17.md) replaces 46/12 with 46/16, then on a separate line replaces 78/68 with **78/19**. The second choice was found by allowing a split between a crossing edge and a core edge. The two mixed splits use 27 with 7t and 34 with 35. All other reserved moves have equal incidences on the relevant coordinates. The [last step](final17.md) leaves exactly W for the simulated game on the nine. There is no dependence on any high-center interruption. The tables count all legal red moves from 01/02 onward up to the stated renamings.
+
+Two adversarial reviews independently reconstructed the exterior incidence bounds on physical edges and the continuation tables. They checked the pending game, the spoke continuations and the link from the marked eleven to T9. All five required certificates passed using direct verification in place of the matching shortcut. One reviewer also used the alternate fixed-leaf reader on W, M, D and J. The final script checks 110,880 assignments of names and all four mixed orientations. The integrated check passed locally.
+
+```sh
+sh check17.sh win
+```
+
+A further search for K17 against the [formal statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/), [working report](https://erdosproblemaday.com/report/778) and recent indexed literature located no separate proof. This does not establish priority.
+
+Next try lifting each opening by one vertex. The type tables concern only a few occupied edges, so a new fresh vertex introduces no new type where at least two fresh labels remain. The terminal games would need new strategies. In particular T10 is the old order-sixteen triangle whose winner is still undetermined here. Seek other withdrawals before reaching it.
