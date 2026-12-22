@@ -1181,3 +1181,7 @@ The [additional interruption](hubextra.md) raises the proven bound for a single 
 ### The first corner in the four-link strategy
 
 [Answer 03 with 13](reply03.md). The two possible intervening rounds commute and the forty terminal rows use two new tests D1 and D2 on ten. The reviewer expanded all terminal choices including 58 after each ordering of the two rounds. The fresh production run verified the same 57,512,733 replies. This resolves original 08 and leaves the equivalent 18 and 38. Try interchanging the two remaining corners on the next blue move.
+
+### The last two corners
+
+[Answer 13 with 23](reply13.md) or reverse these moves. The two exchanges bring the game to previously proved positions. In two other cases the extra edge of the hole graph changes and E1 or E2 suffices. The adversarial reader checked the transpositions, 51 direct choices and all 60 in R. The fresh production run verified the same 96,812,131 replies. This resolves the entire branch 17/57 28/12, replacing ten of the 24 lines of the 46 table that used W10.
