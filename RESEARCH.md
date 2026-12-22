@@ -744,3 +744,16 @@ The next step is to try 45 against 15 and delay the choice of pairs. Another rou
 Erdős Problem a Day placed [the order-seventeen reductions and related results](SUBMISSION16.md) in the queue under **adx9bq**. This was submitted as partial. All 347 tracked files matched the public archive at [85cf716](https://github.com/srfahd/erdos-778/tree/85cf716cc27ab324f92079dc2e6dde94b3d17faf). From that archive we reran `sh check17.sh`, the Q13 and both new seventeen-vertex openings, the crossing-row search, the three immediate-withdrawal checks, both path experiments, the independent witness verification, the four-vertex patterns and `sh check_d89.sh`. The longer supplementary red searches were verified in groups before submission. A further combined run of the C driver is in progress.
 
 The first open order here is still seventeen. The remaining type in the new strategy is `01/02 13/14 03/23 15`. Nothing in the submission requires an outcome for that case.
+
+### One remaining position after the sixth red edge
+
+After 15 Bob plays 45. The [new tables](after15.md) use the option of splitting a free internal edge with an exceptional crossing edge at a cost of one, improving on the cost of three from conceding both. They first leave two positions. The [separate answer 16 against 46](reply46.md) closes the second. The sole remaining position in this line is `01/02 13/14 03/23 15/45 16/12 06`. At the fifth red turn 11 choices of type 16 survive, each with two sixth red choices 06 and 36 out of 126 after 12. The two are equivalent. All other fifth red choices are covered against every later move.
+
+The independent reviewer rebuilt each actual split and checked the upper bound on the final sum and scores. The branch 46/16 covers 1,391 red decisions in the 15 nodes of the table, with 227 terminal lines. The earlier red 46 followed by 12 has ten unhandled moves. We do not need to decide them for the revised strategy.
+
+```sh
+python3 -B after15.py
+python3 -B reply46.py
+```
+
+Next investigate play at 06, especially 67 with simultaneous withdrawals and 46 with a delayed choice of pairs.

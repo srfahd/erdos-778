@@ -20,6 +20,8 @@ Two general results delimit possible strategies in (iii). In some [legal positio
 
 ### Part (iii) at order 17
 
+A win for Bob after **`01/02 13/14 03/23 15/45 16/12 06`** would settle order seventeen. The [withdrawal tables](after15.md) cover all other moves up to relabeling when combined with the [new response in the 46 branch](reply46.md). This last position remains unresolved here.
+
 One [sufficient position for order seventeen](close17.md) is `01/02 13/14 03/23 15`, with Bob to move. The opening tables cover 120 of 134 second red moves. A single type remains at the second, third and fourth turns in succession, with 14, one and twelve choices respectively.
 
 A different [single remaining position](single17.md) would suffice for order seventeen. After `01/02 13/12 03/23` and a red edge avoiding these four vertices Bob has the next move on 129 free edges. This strategy uses the [two auxiliary wins on thirteen and fifteen vertices](q13.md).
@@ -34,6 +36,8 @@ As part of this reduction, Bob wins on [nine vertices even when Alice plays the 
 python3 -B q13.py
 python3 -B single17.py
 python3 -B close17.py
+python3 -B after15.py
+python3 -B reply46.py
 sh check17.sh
 ```
 
