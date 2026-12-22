@@ -500,3 +500,9 @@ done
 The next test in E is to allow a change of threshold or prove a direct comparison without naming any vertex, starting with the same three representative blue moves. In the 03 branch, try changing 45/46 at the second round. The existing proof of the five positions is conditional on the moves that lead there.
 
 [Submission 6d928h](SUBMISSION13.md) was acknowledged on 22 December 2026 as queued for review of a partial result. The public archive at [1b51555](https://github.com/srfahd/erdos-778/tree/1b515559768741628d46dcc04850844d75fda630) matched all 208 tracked files. The alternative five-position check also passed from that archive. The general question and order sixteen are still open here.
+
+## 2026-12-22 · Return to the five positions
+
+We checked the [formal statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/) and searched for later work on the [maximum-degree question](https://www.erdosproblems.com/778). We found no answer for all orders. We are testing variable thresholds, different choices before the residual positions, and the dual red attacks. A red proof would have to survive all of Bob's choices, including sacrifices allowing a high red score in exchange for an even lower minimum. A loss in one of A through E does not decide the auxiliary game.
+
+The first exploratory model required both a ceiling of three for Bob and a floor of minus one for Alice on their respective turns. This is too restrictive for Alice. In particular the separate attack in [five.md](five.md) ends that contest immediately on some lines. A new search lets Alice leave a low score to build a five instead, and lets Bob try the global ceiling one as well as a witness at three. A proof must allow the opponent to play unrestricted moves regardless of the conditions used for ordering.
