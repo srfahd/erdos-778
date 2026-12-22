@@ -1,6 +1,6 @@
 # Erdős 778 · Research log
 
-**Current status.** A computer-assisted proof for review now covers the entire second question of Erdős 778, for every integer greater than three. The [proof index](README.md) lists all ranges. The other two games have partial results on density and restrictions on fixed replies. The final sections below record the remaining obstacles. The following entries are chronological.
+**Current status.** A computer-assisted proof for review now covers the entire second question of Erdős 778, for every integer greater than three. The [proof index](README.md) lists all ranges. In (iii), [adaptive play](adaptive.md) now gives Bob every order from 4 through 13. The first unclassified order in this work is 14. There are also partial results on density and restrictions on fixed replies for the one-edge-each games. The final sections below record the remaining obstacles. The following entries are chronological.
 
 ## 2026-12-21
 
@@ -143,3 +143,25 @@ Independent AI reviewers checked the transfer, the exceptional parity and the de
 ### Publication of the one-edge-each results
 
 Erdős Problem a Day acknowledged the [partial submission](SUBMISSION4.md) on (i) and (iii) with reference **ue68sd** on 22 December 2026. All 34 files in the [public archive](https://github.com/srfahd/erdos-778/tree/8ac2617069a4521ec25b9758167e47300a26943b) matched the working copy. All three checks ran again from that archive. The submission is in the queue. Record the verdict when available. The next mathematical steps are the marked-vertex game for (iii) and a transfer that copes with early use of the replacement vertex for (i).
+
+## 2026-12-22 · Adaptive play in 778(iii)
+
+The [problem](https://www.erdosproblems.com/778) and the [formal statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/) use a strict comparison for Alice. [Cambie and Provoost](https://arxiv.org/abs/2505.03497) conjecture the answer 2 and 3. The [tracker](https://erdosproblemaday.com/problem/778) reports JVMAI's certificates and a separate search through eight on 16 December. Searches by title, problem number, maximum degree, star game and order nine did not locate a published classification beyond this range. This is a report of what was found, with no claim of priority.
+
+The [new note](adaptive.md) proves that Bob wins from 4 through 13. It gives one strategy on each of six small boards. A signed bonus of two for Alice at one vertex of a core of order $m$ makes it possible to play the same strategy on ordinary boards of orders $m,m+2,m+4$. The last step depends on the first move Alice makes outside some protected edge pairs. It is compatible with the earlier negative theorem on fixed pairings because Bob also plays adaptively on the core.
+
+### Route to the transfer and rejected approaches
+
+We began by trying to cap Alice's maximum degree at a fixed number. A threshold alone misses wins in which Bob also gets a high degree. In a separate search we removed a pair of vertices after the first round and kept a single outstanding move worth one at the marked vertex. A minimax search in this larger auxiliary game worked through core size eight. Keeping that move as a choice reduced the next two rounds to a list of six weighted games. The present opening replaces that list with a single bonus by pairing the outstanding move with a crossing edge. The bonus can also be used from the start by conceding the outstanding move. The supplied proof and certificates only need the resulting simpler game.
+
+A naive induction through consecutive marked boards already fails at size six. The command `degree-example/make P6 degree-example/trial` after building the example in the note reports a red win. That observation concerns the auxiliary game only. The ordinary order six certificate gives Bob the win.
+
+Another attempt was to repeat the transfer with three exterior pairs. Section 6 rules out even adaptive responses on an independent exterior under the same coordinate bounds, for every odd number $r\ge3$ of pairs and $n\ge4r+1$. The sum of the allowances is exactly the total that has to be distributed. A prescribed vector in an odd alternating game forces a parity condition that Alice can violate with a matching followed by a triangle. This includes the tempting direct reduction from 14 to 8. The argument does not rule out a changed core, moving the exceptional vertex during play, or using the actual core scores when choosing exterior replies.
+
+### Reproduction and review
+
+Run `sh check_degree.sh` to check all six compressed certificates. Two implementations agreed on every row. The independent reviewer used red and blue degrees and a packed key. The replay for the marked order-nine board stored 50,535,471 positions and checked 36,863,930 blue choices and 45,761,282 leaves, with additional cache hits. Section 4 records the other counts. The generator is dispensable for verification. Running `python3 -B adaptive_examples.py` checks all residual first moves through core order 32 and 3,108 vector multisets. These tests are separate from the proofs of the two general arguments.
+
+An adversarial reviewer checked the simulations and the verifier, reran the small games with address and undefined-behavior sanitizers, and tested rejection of malformed files. We made the hash return type explicitly 64 bits, included the standard header defining EOF and documented the effect of move ordering on fresh certificates. Further reviewers examined the obstruction, including the availability of the matching moves and the triangle endgame.
+
+The next concrete target is $P_{10}$. First branch on whether the opening red edge meets the marked vertex. Look for an adaptive reduction to **partly played** eight-vertex cores, keeping the already colored internal edges and scores in the state. If a red strategy is found in this stronger game, return to order 14 with the outstanding crossing edge still playable. A red win in a stronger game cannot refute the ordinary conjecture.
