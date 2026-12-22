@@ -1007,3 +1007,15 @@ python3 -B matching_odd.py
 ```
 
 The unresolved odd-order case occurs if Alice's interruption takes the two last unassigned leaves together. Their edge is fixed by the desired involution. Try keeping this edge in the comparison with a score correction instead of insisting on an immediate image.
+
+### Sharp limits of the independent comparison
+
+With [immediate replies on the spokes](earlysharp.md) and at least five leaves the threshold for defeating the comparison is two when the core has odd size and three otherwise. The [first proof](earlylimit.md) used at least twelve leaves. If Bob can answer each early move with [any free edge](earlypasses.md), [three are necessary and sufficient from five leaves](earlypasses_extension.md). These are obstructions based on **some** favorable completion, under alternation on the core after the early block. A strategy for Bob could make such completions unavailable. A reviewer corrected the sum at the centers to include two per extra blue core move. Another checked 4,576 positive witnesses in the small unrestricted cases with a separate minimax.
+
+```sh
+python3 -B earlylimit.py
+python3 -B earlysharp.py
+python3 -B earlypasses_small.py
+```
+
+An extension to arbitrary interleavings needs more than the terminal comparison. Test a strategy that forces particular score inequalities at the leaves touched before the core fills.
