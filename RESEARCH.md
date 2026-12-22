@@ -1,6 +1,6 @@
 # Erdős 778 · Research log
 
-**Current status.** The [proof index](README.md) covers the full second question for every integer greater than three. In (iii), Bob wins for [4 through 13](adaptive.md) and [14](joint.md), and on a [set of lower density at least three quarters](degree.md). The first unclassified order here is 15. The [general reduction](deficiency.md) applies to blue degree demands in any order. We have no proof of the complete classification in (iii). The other results on one-edge play include restrictions on fixed replies. The entries below are chronological.
+**Current status.** The [proof index](README.md) covers the full second question for every integer greater than three. In (iii), Bob wins for [4 through 13](adaptive.md) and [14](joint.md), and on a [set of lower density at least three quarters](degree.md). The first unclassified order here is 15. The [new score bound](strategy15.md) allows only a 9–8 loss with one red nine. Against the strategy given, Alice can realize all five remaining loss branches. The [latest submission](SUBMISSION10.md) is in the queue. The [general reduction](deficiency.md) applies to blue degree demands in any order. We have no proof of the complete classification in (iii). The other results on one-edge play include restrictions on fixed replies. The entries below are chronological.
 
 ## 2026-12-21
 
@@ -350,3 +350,36 @@ done
 This code only screens potential targets. It applies heuristic exclusions and stops after contraction at a local slack test. A positive answer would still require solving the resulting demand games. A zero only records failure of this search. Exit status 3 means the call budget ran out. The original programs and the consolidated version gave identical call counts in the three short trials.
 
 At deadlines ten, eleven and eleven respectively the three screens returned zero. At deadlines eleven, twelve and twelve we stopped the next trials after at least 1,200,000,000, 860,000,000 and 1,060,000,000 calls respectively, including repetitions. The separate variable-threshold trial at deadline ten was stopped after at least 80 million opening calls and 482 million demand calls. These larger trials were incomplete. Extending a deadline costs substantial computation while still imposing the irreversible choice of a target. The missing argument concerns how to change the target after a tentative commitment. In particular retain the two original vertices and their mutual edge when investigating the split star, since their contraction forgets the individual scores.
+
+## 2026-12-22 · Moving the target on fifteen vertices
+
+We checked the [problem](https://www.erdosproblems.com/778), [tracker](https://erdosproblemaday.com/problem/778), [formal statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/) and searches for the maximum-degree game and order fifteen. For background see [Malekshahian and Spiro](https://arxiv.org/abs/2410.18304) and [Cambie and Provoost](https://arxiv.org/abs/2505.03497), Conjecture 7. We found no prior resolution of the fifteen-vertex case in these searches. No priority determination is claimed.
+
+**Results.** The [main proof](strategy15.md) establishes the score restriction on the whole board. Bob can delay specifying a single vertex or pair, discard balanced pairs permanently and continue with new candidates. In the auxiliary game, a [fully split star](split.md) is a win, with sharp deadline five for the stated commitments. For an earlier interruption the 23 types split into 18 wins and five cases with a sharp 9–8 loss against this policy. The two AA cases require respectively three and four residual rounds before Bob can guarantee a named exception. Alice can force the defeat after the prescribed removals in those two regardless of the later play. In both AB cases and the AC case the counterplay allows the blue exception to change among the initially feasible ones while at least one such plan stays viable. The actual policy takes the immediate commitment in these three cases.
+
+A second result classifies [665 ways of leaving the star before Alice](early15.md) while splitting the prescribed pairs and using the stated sum criterion. Alice wins 635 and Bob wins 30. There are no winning choices in the first three rounds of this family. The sole six winning options in the fourth round are equivalent. The new compressed reply tree covers the difficult subcase where either of two edges can be charged as red. It checks 5,694,118 distinct states within the three cache groups, including 3,891,864 stops and 20,649,466 verified replies. A separate [family of repeated openings](repeated.md) fails in infinitely many orders, including three repetitions on fifteen vertices.
+
+The [delay check](delay15.md) establishes an obstruction for twelve rounds to committing to threshold four. Its opening in fact lies in one of Bob's winning branches. This explains why a single threshold is particularly expensive in the early search. The run at twelve took 573,506,741 recursive calls and 15,844,991 expanded states. A second implementation variant also enumerated singles alongside ordinary incident moves. It confirmed the result. This check is separate from the main script.
+
+### Failed approaches and reproduction
+
+In the marked game, answering a spoke with a leaf edge and immediately removing its endpoints loses in all 225 cases. After interruptions, keeping the score ceilings feasible forever also fails in the remaining five cases. Lengthening a search after the fatal AA removals cannot help. In AB and AC one must allow the initial ceilings to become infeasible or replace the earlier choices.
+
+The [optional experiment](explore_cases.cpp) searches for a win with additional changes of target after the initial removal in each of these five cases. It can stop at an all-two cap because the pair already supplies a score at most minus two. This option is separate from committing to a single exceptional vertex. Partial runs on the two distinct AB and AC boards at horizon 13 exceeded 2.2 billion calls each before being stopped. The two AA runs ended without a certificate after 128,092,886 and 136,816,949 calls. Failure of this search alone would not prove impossibility. The direct red searches are what establish the AA obstruction.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 explore_cases.cpp -o "$work/probe"
+for i in 0 1 2 3 4
+do
+    "$work/probe" "$i" 6
+done
+```
+
+At horizon six the five counts were 168,021, 168,021, 171,890, 141,051 and 421,105. The first two boards coincide after relabeling. Unrestricted red counterplay searches in `counter15.cpp` with arguments 1 and 4 were stopped after over 2.1 billion open calls each. We changed the question to the exact restriction imposed by the proposed blue policy, obtaining the two positive conditional checks in `conditional15.cpp`. Neither interrupted run enters a proof.
+
+### Review and next step
+
+Separate adversarial reviews checked the opening, the lower bounds, pair removal and contraction, the counterplays and the exact fourth-round certificate. In particular the alternate deadline computation for the AA cases uses direct minimax in both phases. The conditional AB and AC counterplays were also reproduced with the direct demand solver. The [submitted revision](https://github.com/srfahd/erdos-778/tree/7e13df749c1ae0c9959722ad4377a254e25fa8f7) matched all 120 files when downloaded anonymously. The main and audit checks were run by component from public snapshots with the same sources and certificate. GitHub rendering and a MathJax check passed for the new notes. [Submission 32hx9v](SUBMISSION10.md) was acknowledged on 22 December 2026 as partial and awaits external review.
+
+**Next step.** Start with the first AB interruption, red `ab`, blue `ac`, red `bc`. The mark and the first red neighbor have identical free neighborhoods and score two. Try blue `cd` with `d` fresh, keeping both asymmetric crossings `ad` and `bd` live. Search on the full eleven vertices, with separate tests for Alice's attack at four and for Bob's ability to force a negative extreme. Do not equate loss of feasibility of the initial caps with loss of the comparison. A second necessary repair is to replace the AA response `ce` or retain control over the common crossing edges. No transfer from these results gives an unrestricted win at fifteen or a classification for all orders.
