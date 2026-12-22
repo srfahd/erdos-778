@@ -37,6 +37,8 @@ python3 -B close17.py
 sh check17.sh
 ```
 
+The [submission of the new reductions and related results](SUBMISSION16.md) was acknowledged under **adx9bq** and is awaiting review.
+
 ### Part (iii) at order 16
 
 **[Bob wins against every legal play by Alice](win16.md).** After a red edge joins a red and a blue neighbor of the marked vertex, Bob plays at the blue neighbor before deciding which two vertices to withdraw. The proof checks 36,025 paths to the solved tasks, including seven new ten-vertex games. It avoids the earlier triangle entirely. The first unclassified order here is 17.

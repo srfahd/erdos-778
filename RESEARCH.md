@@ -738,3 +738,9 @@ python3 -B close17.py
 ```
 
 The next step is to try 45 against 15 and delay the choice of pairs. Another route is to treat the two unclaimed edges 04 and 34 as pending moves after setting aside 1,4. The interruption at 2 then needs a new response.
+
+### Submitted for review
+
+Erdős Problem a Day placed [the order-seventeen reductions and related results](SUBMISSION16.md) in the queue under **adx9bq**. This was submitted as partial. All 347 tracked files matched the public archive at [85cf716](https://github.com/srfahd/erdos-778/tree/85cf716cc27ab324f92079dc2e6dde94b3d17faf). From that archive we reran `sh check17.sh`, the Q13 and both new seventeen-vertex openings, the crossing-row search, the three immediate-withdrawal checks, both path experiments, the independent witness verification, the four-vertex patterns and `sh check_d89.sh`. The longer supplementary red searches were verified in groups before submission. A further combined run of the C driver is in progress.
+
+The first open order here is still seventeen. The remaining type in the new strategy is `01/02 13/14 03/23 15`. Nothing in the submission requires an outcome for that case.
