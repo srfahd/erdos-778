@@ -410,7 +410,7 @@ struct Q : C {
     EACH(i, act) {
       C x = *this;
       EACH(j, act) if (i != j) ++x.D[j];
-      if (x.staticCheck() && x.win())
+      if (x.win())
         return true;
     }
     return false;
@@ -482,7 +482,7 @@ struct Q : C {
     if (fast || (depth >= LIMIT && pc(act) > 6))
       return false;
     ++nodes;
-    if (!staticCheck()) {
+    if (!fallback && !staticCheck()) {
       ref.set(a, b, 0);
       return false;
     }
@@ -563,7 +563,7 @@ bool check(Case root) {
   }
   bool ok = h.solve();
   printf("k%d %s %s drop %s %s calls %llu fixed %llu drops %llu\n",
-         root.k, root.red, root.blue, root.drop, ok ? "OK" : "FAIL",
+         root.k, root.red, root.blue, root.drop, ok ? "YES" : "NO",
          calls, cc, drops);
   fflush(stdout);
   return ok;
@@ -625,6 +625,22 @@ int main(int argc, char **argv) {
   char mode = argv[1][0];
   if (mode == 'c')
     return !capcheck();
+  // A separate run for each negative deadline test. The cache for open
+  // positions is valid only for a fixed choice of objective and deadline.
+  if (mode == 'z') {
+    fallback = true;
+    LIMIT = 3;
+    return !check({2,"bd","ce","ce",true});
+  }
+  if (mode == 'x' || mode == 'y') {
+    fallback = true;
+    LIMIT = mode == 'x' ? 2 : 3;
+    int k = LIMIT;
+    bool res = check({k,"bd","ce","ce",true});
+    printf("k%d, commitment by round %d %s\n", k, LIMIT,
+           res ? "unexpectedly possible" : "excluded");
+    return res ? 1 : 0;
+  }
   fallback = mode == 'f';
   int k = mode - '0';
   if (!fallback && (k < 0 || k > 4))
@@ -633,4 +649,5 @@ int main(int argc, char **argv) {
   for (Case r : cases)
     if (r.limited == fallback && (fallback || k == r.k) && !check(r))
       return 1;
+  return 0;
 }
