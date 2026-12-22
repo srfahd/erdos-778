@@ -18,7 +18,11 @@ struct Entry {
 #endif
 // Keep the full sorted key and the red edge in one cache entry.
 // A miss in the reader regenerates the move.
+#ifdef DEEP16
+constexpr int w = 24;
+#else
 constexpr int w = 27;
+#endif
 Entry *cache = new Entry[1u << w]();
 #else
 constexpr int w = 24;
@@ -31,6 +35,11 @@ struct Mv {
   int i, j, w;
   bool operator<(const Mv &x) const { return w > x.w; }
 };
+#ifdef DEEP16
+constexpr int scoreShift = 3;
+#else
+constexpr int scoreShift = 2;
+#endif
 struct G {
   int s[10] = {2, 2};
   m g[10];
@@ -88,6 +97,35 @@ struct G {
       }
     }
 
+#ifdef DEEP16
+    // Also try to disprove an immediate commitment if the minimum
+    // reaches -3. Grant success to Bob for any lower minimum, or for
+    // a pair with sum strictly below -4.
+    if (*min_element(s, s + 10) < -3)
+      return true;
+    for (int i = 0; i < 10; ++i)
+      if (s[i] <= -2) {
+        Q q;
+        q.act = 1023;
+        for (int k = 0; k < 10; ++k) {
+          q.g[k] = g[k];
+          q.D[k] = (pc(g[k]) + s[k] - 3) / 2;
+        }
+        if (s[i] == -3) {
+          C x = q;
+          x.D[i] += 3;
+          if (x.staticCheck())
+            return true;
+        }
+        for (int j = 0; j < 10; j++)
+          if (i != j && s[i] + s[j] <= -4) {
+            if (s[i] + s[j] < -4)
+              return true;
+            if (!(g[i] >> j & 1) && q.merge(i, j).staticCheck())
+              return true;
+          }
+      }
+#else
     for (int i = 0; i < 10; i++)
       if (s[i] <= -2) {
         if (s[i] <= -3)
@@ -96,6 +134,7 @@ struct G {
           if (s[j] == -2 && !(g[i] >> j & 1) && canMerge(i, j))
             return true;
       }
+#endif
     return false;
   }
   int moves(Mv *a, bool blue) {
@@ -112,9 +151,15 @@ struct G {
                      : d == 0 ? 4400 + f
                               : 1200 + f;
       else
+#ifdef DEEP16
+        weights[i] = d < 0    ? 3000 - d * 7500 + f
+                     : d == 3 ? 47000 + f
+                     : d == 2 ? 14500 + f
+#else
         weights[i] = d < 0    ? 10500 - d * 3000 + f
                      : d == 3 ? 14000 + f
                      : d == 2 ? 8500 + f
+#endif
                      : d == 0 ? 2400 + f
                               : 4000 + f;
     }
@@ -194,7 +239,7 @@ struct G {
          [&](int i, int j) { return z[i] < z[j] || (z[i] == z[j] && i < j); });
     ll a = 1, b = 0;
     for (int i = 0; i < 10; i++) {
-      a = 8 * a + (s[p[i]] + 2);
+      a = 8 * a + (s[p[i]] + scoreShift);
       r[p[i]] = i;
     }
     for (int i = 1; i < 10; i++) {
@@ -217,6 +262,10 @@ struct G {
       ++reds;
       G h = *this;
       h.play(x[i].i, x[i].j, 1);
+#ifdef DEEP16
+      if (*min_element(h.s, h.s + 10) < -2)
+        continue;
+#endif
       int k = h.moves(y, true);
       bool ok = false;
       for (int l = 0; l < k; l++) {

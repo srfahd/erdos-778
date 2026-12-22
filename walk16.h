@@ -5,7 +5,12 @@
 #error Assertions required
 #endif
 #ifdef PACKED16
-Entry *seen = new Entry[1u << 26]();
+#ifdef DEEP16
+constexpr int seenBits = 24;
+#else
+constexpr int seenBits = 26;
+#endif
+Entry *seen = new Entry[1u << seenBits]();
 size_t visits;
 #else
 unordered_set<Key, Hash> seen;
@@ -14,8 +19,65 @@ unsigned long long blue, breaches;
 struct Tree {
   int score[10]{};
   bool free[10][10]{};
+#ifdef DEEP16
+  // Necessary conditions for a single (i == j) or a pair at threshold
+  // three. A pair has no internal edge here. Cancel two identical
+  // incidences by crediting one of the moves to each player.
+  bool viable(int i, int j) const {
+    int slack[10];
+    for (int u = 0; u < 10; u++)
+      slack[u] = 3 - score[u];
+    if (i == j)
+      slack[i] -= 6;
+    else {
+      assert(!free[i][j]);
+      slack[i] = -4 - score[i] - score[j];
+      slack[j] = 99; // Isolate the superseded vertex.
+    }
+    auto edge = [&](int a, int b) {
+      if (i == j)
+        return free[a][b];
+      if (a == b || a == j || b == j)
+        return false;
+      if (a == i)
+        return free[i][b] != free[j][b];
+      if (b == i)
+        return free[a][i] != free[a][j];
+      return free[a][b];
+    };
+    int zeros[10] = {};
+    for (int a = 0; a < 10; a++) {
+      if (slack[a] < 0)
+        return false;
+      for (int b = 0; b < 10; b++)
+        if (!slack[b] && edge(a, b))
+          zeros[a] |= 1 << b;
+      if (__builtin_popcount(zeros[a]) > slack[a])
+        return false;
+      if (slack[a] > 0 && __builtin_popcount(zeros[a]) == slack[a])
+        for (int b = 0; b < a; b++)
+          if (slack[b] > 0 && __builtin_popcount(zeros[b]) == slack[b] &&
+              edge(a, b) && !(zeros[a] & zeros[b]))
+            return false;
+    }
+    return true;
+  }
+#endif
   void check(int turn) {
     // At every Alice turn, ensure no admissible joint or single target.
+#ifdef DEEP16
+    for (int i = 0; i < 10; i++) {
+      assert(-3 <= score[i] && score[i] <= 3);
+      if (score[i] == -3)
+        assert(!viable(i, i));
+      for (int j = 0; j < i; j++) {
+        int sum = score[i] + score[j];
+        assert(sum >= -4);
+        if (sum == -4 && !free[i][j])
+          assert(!viable(i, j));
+      }
+    }
+#else
     int idx[10], num = 0;
     for (int i = 0; i < 10; i++) {
       assert(-2 <= score[i] && score[i] <= 3);
@@ -31,6 +93,7 @@ struct Tree {
         assert(blocks);
       }
 
+#endif
     // At threshold one even a pure ceiling must fail. If there is a
     // high score it must be in a pair, otherwise an exposed edge of
     // two ones must meet the pair. Enumerate all viable partners.
@@ -83,7 +146,7 @@ struct Tree {
     stable_sort(p, p + 10, [&](int i, int j) { return z[i] < z[j]; });
     Key key{1, 0};
     for (int i = 0; i < 10; i++) {
-      key.a = key.a * 8 + score[p[i]] + 2;
+      key.a = key.a * 8 + score[p[i]] + scoreShift;
       for (int j = i - 1; j >= 0; j--)
         key.b = 2 * key.b + free[p[i]][p[j]];
     }
@@ -91,7 +154,7 @@ struct Tree {
     // Retrieve only a red move. Legality, all conditions and every reply
     // are still checked here, even when the generator returns a cache hit.
     ll a = key.a, b = key.b;
-    auto &prior = seen[hashkey(a, b) >> (64 - 26)];
+    auto &prior = seen[hashkey(a, b) >> (64 - seenBits)];
     if (prior.a == a && prior.b == b)
       return;
     Entry &adv = cache[hashkey(a, b) >> (64 - ::w)];
@@ -134,6 +197,9 @@ struct Tree {
     red.free[u][v] = red.free[v][u] = false;
     red.score[u]++;
     red.score[v]++;
+#ifdef DEEP16
+    assert(*min_element(red.score, red.score + 10) >= -2);
+#endif
     for (int a = 1; a < 10; a++)
       for (int b = 0; b < a; b++)
         if (red.free[a][b]) {
@@ -154,6 +220,10 @@ struct Tree {
               for (int i = 0; i < 10 && !ok; i++)
                 if (x.score[i] == 4) {
 #ifdef ALTERNATE16
+#ifdef DEEP16
+                  if (solved.size() > 3000000)
+                    solved.clear();
+#endif
                   Board state(10);
                   for (int j = 0; j < 10; ++j) {
                     state.s[j] = x.score[j] + (j == i ? -5 : 3);

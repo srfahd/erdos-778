@@ -1,12 +1,23 @@
 // The last five lines after 34/56. Run without arguments for the local
 // comparison. Run with one letter for a separate deadline verification.
+// DEEP16 also tests commitments at minimum -3. Use -DDEEP16 for
+// deadline 12, or set it to a specific round for other experiments.
+#ifdef DEEP16
+#ifndef PACKED16
+#define PACKED16
+#endif
+#ifndef ALTERNATE16
+#define ALTERNATE16
+#endif
+#endif
 #define TRIANGLE_PREFIX
 #include "delay16.cpp"
 #include <sstream>
 
-const string lines[] = {"34 56 05 06 67 68 69 26 16", "34 56 57 68 69 26 16",
-                        "34 56 35 68 06 69 16", "34 56 35 68 06 69 36",
-                        "34 56 35 68 36 69 89 67 06"};
+const string prefixesFive[] = {"34 56 05 06 67 68 69 26 16",
+                               "34 56 57 68 69 26 16", "34 56 35 68 06 69 16",
+                               "34 56 35 68 06 69 36",
+                               "34 56 35 68 36 69 89 67 06"};
 
 Q game(const G &h, bool red) {
   Q x;
@@ -78,16 +89,25 @@ void punish(G h, int k) {
 int main(int argc, char **argv) {
   assert(argc == 1 || (argc == 2 && string(argv[1]).size() == 1 &&
                        argv[1][0] >= 'A' && argv[1][0] <= 'E'));
+#ifdef DEEP16
+  constexpr int deadline = DEEP16 == 1 ? 12 : DEEP16;
+  static_assert(5 <= deadline && deadline <= 21);
+#else
   int deadlines[] = {12, 11, 10, 11, 11};
+#endif
   int counts[] = {33, 35, 17, 11, 11};
   for (int k = 0; k < 5; ++k) {
     if (argc == 2 && argv[1][0] != 'A' + k)
       continue;
+#ifdef DEEP16
+    limit = deadline;
+#else
     limit = deadlines[k];
+#endif
     G h;
     for (int i = 0; i < 10; ++i)
       h.g[i] = i < 3 ? 1016 : 1023 ^ (1u << i);
-    istringstream in(lines[k]);
+    istringstream in(prefixesFive[k]);
     string e;
     int n = 0;
     while (in >> e) {
@@ -111,11 +131,13 @@ int main(int argc, char **argv) {
         assert(game(x, false).win());
         assert(allRed(x, 2));
       } else {
+#ifndef DEEP16
         if (k == 4 && ((i == 7 && j == 3) ||
                        ((i == 8 || i == 9) && (j == 0 || j == 3)))) {
           ++skip;
           continue;
         }
+#endif
         assert(!x.solve((n + 1) / 2));
         Tree t;
         for (int a = 0; a < 10; ++a) {
@@ -129,7 +151,11 @@ int main(int argc, char **argv) {
     assert(total == 42 - n && kept == counts[k]);
     printf("%c: %d of %d pass the move filter\n", 'A' + k, kept, total);
     if (argc == 2) {
+#ifdef DEEP16
+      assert(skip == 0);
+#else
       assert(skip == (k == 4 ? 5 : 0));
+#endif
       printf("Excluded through %d for %d retained replies, checked %llu blue "
              "edges\n",
              limit, kept - skip, blue);
