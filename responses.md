@@ -58,7 +58,7 @@ The [red verifier](redT.cpp) checks the descendants by induction on the free edg
 
 Open checking uses a leading one, six bits per score shifted by 32 and all free-edge bits in one ordering. At most 106 bits are used. Verification compares the full key and records success only after the subtree passes. The number of free edges fixes the turn. Scores in the fixed phase are instead slacks. The [margin solver](replay15.cpp) verifies simultaneous demands by the [fixed-game procedure](fifteen.md), with the player roles exchanged. It uses no outcomes from the demand solver in the search. An open score need not have slack parity, so only edges with **distinct** endpoints are permitted until the change to slacks.
 
-In particular, in X if Bob chooses 26, Alice must answer 16 to win. This gives A. The other 33 legal red answers lose by [the earlier certificate](certificates/triangle/d056769.xz). In X after blue 16 only 26 can work for Alice, and after blue 28 only 18 can work. Each exclusion is checked in the same way, using the new streams x16 and x28.
+In particular, in X if Bob chooses 26, Alice must answer 16 to win. This gives A. The other 33 legal red answers lose by [the earlier certificate](certificates/triangle/d056769.xz). In X after blue 16, Alice wins uniquely with 26. The red check starts one round earlier than the checks for A and verifies **all** of Bob's remaining choices. After blue 28 only red 18 can work. The new streams x16 and x28 exclude all the alternative red moves in each case.
 
 There is a further restriction in X. Suppose Bob opens one of the pairs 16 and 26, or 18 and 28, and Alice immediately takes the mate. Then Bob loses if he opens the remaining pair. Indeed Alice takes that mate too. Only the scores at 1 and 2 can depend on the orientations. They are $(4,-2)$, $(2,0)$ or $(0,2)$. The first two cases are A followed by blue 28 and red 18, or by blue 18 and red 28. The third is the second after exchanging 1 and 2, which now have identical free neighborhoods.
 
@@ -85,7 +85,7 @@ There are $5+3+4+4+4=20$ remaining histories. In D start with blue 03. There are
 | 78 or 79 | 16 | 26 |
 | 89 | 67 | 16, 26, 46 |
 
-In the last row the resulting state is exactly E followed by blue 03. Only the order of moves of each color differs. The total is $2+3=5$. In E itself choose blue **37** instead. The only exceptions are 07 and 16.
+In the last row the resulting state is exactly E followed by blue 03. Only the order of moves of each color differs. **Alice wins after E followed by blue 03**, by taking 26. The check with `redT.cpp` covered 805,115,187 subsequent blue edges. We do not claim uniqueness. Consequently the particular reply 67 after D followed by blue 03 and red 89 loses. The total outside the blue proof is $2+3=5$. In E itself choose blue **37** instead. The only exceptions are 07 and 16.
 
 Two subsequent positions admit a sharper conclusion. In E after blue 37 and **16/17**, the unique winning red move among 30 is **07**. After that move and blue **03**, the unique winning red move among 28 is **27**. At the second position we can equally well use the move order 07/03 16/17. A red proof on the indicated move and a blue proof on every alternative establish each uniqueness statement. After 16 the exchange of 0 and 1 also excludes blue 07. These are local statements about specific choices by Bob.
 
@@ -99,6 +99,34 @@ c++ -O3 -std=c++17 -DLOW_RED redT.cpp -o "$work/low"
 "$work/low" E371624 E371625 E371626 E371628 E371638 E371645 E371646 E371648 E371658 E371627 E371647 E371657 E371678
 "$work/low" E371603 E371604 E371605 E371608
 ```
+
+### Letting Bob change his target after 23
+
+In E after blue 37, red 16 and blue 23, Bob has a winning continuation against **25 of the 30** next red moves. We leave 27, 47, 57, 78 and 79 open. Here are the first replies in one run. The same two exchanges of labels still apply. In particular 78 represents 79.
+
+| Red representatives | Blue reply |
+| --- | --- |
+| 17 | 15 |
+| 03, 04, 05, 08 | 07 |
+| 24, 25 | 46 |
+| 26, 28 | 57 |
+| 38, 45, 48 | 17 |
+| 46 | 24 |
+| 58 | 27 |
+
+The [search and checker](switchT.cpp) allow Bob to postpone the decision until after any blue move. Let $t$ be positive and odd. A global ceiling of one is sufficient since the ten odd scores sum to four. Otherwise take a [single or joint target](delay16.md) using the chosen $t$. Outside the target hold $D_v\le t$. At a single vertex hold $D_i\le -t$, or at a pair hold $D_i+D_j\le 2-2t$. If the maximum is in the pair its partner covers it, and otherwise at least one of the two odd scores must be at most $-t$.
+
+The verifying traversal tries thresholds one through nine in steps of two, starting fresh after each blue move. The responding player's slacks are $t-d_v$ outside, $-t-d_i$ on a single target, and $2-2t-d_i-d_j$ on a pair. With an internal edge still free one can subtract two, or pair that edge with a free crossing to $k$. The latter costs at most one at the pair and one at $k$. Remove both edges and use the symmetric difference on the remaining crossings. Apply the fixed margin solver. The usual simulation handles passes.
+
+Whenever this test fails, the verifier requires at least one free edge and checks every legal red move followed by one legal blue reply and a recursive verification. A separate cache can suggest a reply by matching a child, or the search may propose a new one. As in Section 2 only completed subtrees with matching scores and free edges are reused by the verifier. Limitations of the search, including pruning a high score and imposing a budget on fixed-game attempts, cannot justify a negative conclusion.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 switchT.cpp -o "$work/switch"
+"$work/switch" 17 03 04 05 08 24 25 26 28 38 45 46 48 58
+```
+
+Our run checked 2,381,074 subsequent red moves with repetitions. It used the pure ceiling 106 times, a joint target at one 317 times, targets at three 432,590 times on singles and 334,669 times on pairs, and targets at five 391 times on singles and 113 times on pairs. Thus a single verified strategy actually uses all three thresholds on different histories. We do not infer that switching thresholds is necessary.
 
 ### Combining the continuations
 
@@ -154,6 +182,8 @@ python3 -B branches.py
 work=$(mktemp -d)
 c++ -O3 -std=c++17 redT.cpp -o "$work/red"
 "$work/red" A07 A08 A25 A27 A28 A36 A79 A89 A03 A35 A38 A23 A37 A57 A58 A13 A17 A15 A18
+"$work/red" X16
+"$work/red" E03
 ```
 
 The [driver](branches.py) checks the orbits in Section 2, the two-edge reply, and the prescribed exceptions and transpositions in Section 3. The [manifest](five.txt) gives the name, maximum additional rounds, generator budget when specified, and the complete prefix before the first restricted red move. Each pair of digits following `except=` excludes only that next red move. The [two readers](triangle.md#5-proof-format-and-reproduction) check all other choices from the [stored files](certificates/five). The driver also verifies a fallback ceiling of three, with one at vertex 2, at the nodes where the above blue policy can still leave a gap.

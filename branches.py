@@ -138,7 +138,11 @@ def main(work):
     pos = e + ("16",)
     sizes(pos, ["01", "89"], checked + ["07"] + other)
     remaining = {relabel(edge, m) for edge in other for m in group(pos, ["01", "89"])}
-    assert remaining=={"23"}
+    assert remaining == {"23"}
+    replies = "17 03 04 05 08 24 25 26 28 38 45 46 48 58".split()
+    weights = sizes(pos + ("23",), ["01", "89"], replies + ["27", "47", "57", "78"])
+    assert sum(weights[r] for r in replies) == 25
+    print("After 23, orbit weights", weights)
     print("E 37 16 remaining blue candidates", *sorted(remaining))
     assert {relabel("17", m) for m in group(e + ("16",), ["01"])} == {"07", "17"}
     first = e + ("16", "17")
