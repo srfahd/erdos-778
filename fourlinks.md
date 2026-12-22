@@ -8,7 +8,7 @@ Use the [signed comparison and interleaving](win16.md#1-a-marked-game-on-twelve-
 01/02 13/14 03/23 15/45 46/16 17/57 28/12
 ```
 
-**Proposition.** This entire branch on eighteen reduces to four moves in one position. Withdraw 46 and 57 as in the [original table](reply46.txt). If Alice plays 89 or 9A, with 9 and A fresh, take 2B with B fresh. After the splits below, Bob wins against **65 of the 66** first moves on each reduced board. After 8B/0B a further table covers all 64 next moves for 9A and 53 of the 64 for 89. A second table covers another seven for 89. This result uses neither W10 nor D10.
+**Proposition.** This entire branch on eighteen reduces to three moves in one position. Withdraw 46 and 57 as in the [original table](reply46.txt). If Alice plays 89 or 9A, with 9 and A fresh, take 2B with B fresh. After the splits below, Bob wins against **65 of the 66** first moves on each reduced board. After 8B/0B a further table covers all 64 next moves for 9A and 53 of the 64 for 89. A second table covers another seven for 89 and a direct test handles one more. This result uses neither W10 nor D10.
 
 ## Arriving at four links
 
@@ -68,4 +68,24 @@ The eleven moves in A still outside this first table are all ten remaining cliqu
 
 In A answer **35 by 13** in the new labels, letting 5 be any of the seven ordinary vertices. Apply the C rows of the checker. The vertices 4 and 5 are now interchangeable. Corners 1 and 2 have different roles. Permute the other six ordinary vertices freely. All 62 further moves are covered by fourteen rows. This step keeps both free links until the next red move. For instance on 23 take 03 and withdraw 01. Use test 407 after splitting 24 with 26 and the link from 2 with the link from 1, now joining $X$ to $P$. Both links at $X$ are used in a split, so the sum there stays at minus four.
 
-The four remaining moves are 03, 13, 23 and 04 in the new labels, or **08, 18, 38 and 09** in the original labels. The proof makes no claim about the winner of these positions.
+## The move 04
+
+Take 56 blue and withdraw 56 with sum minus two. Split the two crossings to each other vertex. Split the links from 1 and 2 to $X$, keeping its score at minus four. The ten remaining vertices, closing the gaps in the labels, have the following bounds before the remaining game.
+
+| Vertex | 0 | 1 | 2 | 3 | 4 | Each other |
+| --- | --- | --- | --- | --- | --- | --- |
+| Score at most | 1 | 2 | 2 | 3 | 2 | 0 |
+| Free degree | 6 | 7 | 7 | 8 | 7 | 9 |
+| Required blue degree | 2 | 3 | 3 | 4 | 3 | 3 |
+
+The holes are 01, 02, 12, 04 and 34. Bob can obtain the indicated degrees as second player on the 40 remaining moves, giving score at most three throughout the ten. The [driver](last04.cpp) uses the [direct verification](tenof12.md#direct-verification) with [fixed storage](first18.md#verification). Run with assertions enabled.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 last04.cpp -o "$work/last04"
+"$work/last04"
+```
+
+The run beginning with an empty cache verified 280,711,386 replies with 13,099,990 cache misses.
+
+The three remaining moves are 03, 13 and 23 in the new labels, or **08, 18 and 38** in the original labels. The last two are interchangeable. The proof makes no claim about the winner of these positions.
