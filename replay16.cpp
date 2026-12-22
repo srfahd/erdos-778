@@ -25,7 +25,25 @@ int main(int argc, char **argv) {
   } else {
     Board b;
     b.b[0] = 3;
-    if (mode == "Q")
+    if (mode == "H01" || mode == "H02" || mode == "H12" || mode == "H23") {
+      b.b[0] = 4;
+      b.b[1] = 2;
+      b.take(mode[2] - '0', mode[1] - '0', false);
+    } else if (mode == "F") {
+      b.b[0] = 4;
+      b.b[1] = 2;
+      b.take(1, 0, false);
+      b.take(2, 0, true);
+      b.take(3, 0, false);
+    } else if (mode == "P" || mode == "R") {
+      b.take(1, 0, false);
+      b.take(2, 0, mode == "R");
+      b.take(3, 1, mode == "P");
+      if (mode == "R") {
+        b.b[0]++;
+        b.b[1]--;
+      }
+    } else if (mode == "Q")
       b.take(1, 0, false);
     else if (mode == "S") {
       b.take(8, 0, false);

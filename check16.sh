@@ -12,6 +12,8 @@ done
 case "${1:-base}" in
     base) set -- Q S C ;;
     extra) set -- U ;;
+    paths) set -- H01 H02 H12 H23 F P R ;;
+    Q|S|C|H01|H02|H12|H23|F|P|R) set -- "$1" ;;
     *) exit 2 ;;
 esac
 for mode in "$@"

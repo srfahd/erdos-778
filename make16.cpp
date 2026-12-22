@@ -31,7 +31,26 @@ int main(int argc, char **argv) {
     }
   } else {
     Q x = initial();
-    if (mode == "Q")
+    if (mode == "H01" || mode == "H02" || mode == "H12" || mode == "H23") {
+      // Transfer two points from 1 to 0, then apply one red edge.
+      ++x.D[0];
+      --x.D[1];
+      x.move(mode[1] - '0', mode[2] - '0', 0);
+    } else if (mode == "F") {
+      x.move(0, 1, 0);
+      x.move(0, 2, 1);
+      x.move(0, 3, 0);
+      ++x.D[0];
+      --x.D[1];
+    } else if (mode == "P" || mode == "R") {
+      x.move(0, 1, 0);
+      x.move(0, 2, 0);
+      x.move(1, 3, 1);
+      if (mode == "R") {
+        --x.D[2];
+        ++x.D[3];
+      }
+    } else if (mode == "Q")
       x.move(0, 1, 0);
     else if (mode == "S") {
       x.move(0, 8, 0);
