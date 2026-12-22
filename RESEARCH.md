@@ -1101,3 +1101,9 @@ The red verifier also confirmed [08 and hence 09 in D](extra34.md) after 03/89. 
 ### One repeated endpoint among the interruptions
 
 The [repair strategy](one_repeat.md) handles one repeated leaf at an arbitrary time within a linear bound on the number of interruptions. In particular Alice can take a proposed delayed reply. When a two-element orbit becomes entirely red, use the two crossed edges in blue instead. A fixed red interruption requires a different comparison with a one-edge redirection. The independent audit checked both signs of the discrepancy, 106,252 transitions, and 1,680 additional adversarial samples. Rerunning `python3 -B one_repeat.py` checked 12,060 continuations on seven and 36,498 on eight, then sampled ten further orders. The next step is to remove the numerical cap when the pool runs out before the first repetition.
+
+### One exceptional line covered at eighteen
+
+In the [new withdrawal](corner18.md) Bob can take a triangle corner with an ordinary vertex. This gives a small game on eight edges where the reply takes one of two links and the rest can be split. The checker verifies the isomorphism with the earlier successful game 12. A second audit from the original history covered both orientations of B06 and 2,688 choices per orientation. The 9A line is now covered. In A04 and A05 using a six-edge game instead leaves a common forty-edge test. The uniform search on this test returned no certificate after 95,338,549 replies. The next step is to isolate a vertex that no longer needs help on its other edges.
+
+The production run of `27` alone in [the first-move test](first18.md) verified 989,452,696 replies with 47,472,524 cache misses. The [D continuation](extra34.md) after 23 is also verified against all blue replies, giving twenty exclusions and 15,537,238,950 cumulative blue choices in the two runs. A separate reader checked the move and counts.
