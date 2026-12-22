@@ -289,15 +289,27 @@ int main(int argc, char **argv) {
   for (int i = 3; i < 10; ++i)
     for (int j = 0; j < i; ++j)
       h.flip(i, j);
-  istringstream moves("34 56 35 68 36 69 89 67 06 37 16 23");
+  // Optionally replace the default Alice-to-move prefix by a quoted
+  // sequence of complete rounds in T. The remaining arguments are red edges.
+  string prefix = "34 56 35 68 36 69 89 67 06 37 16 23";
+  int first = 1;
+  if (string(argv[1]) == "--after") {
+    assert(argc >= 4);
+    prefix = argv[2];
+    first = 3;
+  }
+  istringstream moves(prefix);
   string edge;
   int color = 1;
   while (moves >> edge) {
+    assert(edge.size() == 2 && edge[0] != edge[1] &&
+           edge.find_first_not_of("0123456789") == string::npos);
     h.play(edge[0] - '0', edge[1] - '0', color);
     color = -color;
   }
+  assert(color == 1);
   bool complete = true;
-  for (int arg = 1; arg < argc; arg++) {
+  for (int arg = first; arg < argc; arg++) {
     string red = argv[arg];
     assert(red.size() == 2 && red[0] != red[1] &&
            red.find_first_not_of("0123456789") == string::npos);
@@ -329,8 +341,9 @@ int main(int argc, char **argv) {
 #ifdef BLUE_ADVICE
     openCalls = calls;
 #endif
-    printf("%s blue %02d verified, cumulative red moves %lld calls %llu\n",
-           argv[arg], mv, tested, openCalls);
+    printf("%s blue %d%d verified, cumulative red moves %lld calls %llu\n",
+           argv[arg], min(mv / 10, mv % 10), max(mv / 10, mv % 10), tested,
+           openCalls);
     printf("cap1 %lld", singles[0]);
     for (int t = 1; t <= 9; t += 2)
       printf(" t%d %lld+%lld", t, singles[t], pairsAt[t]);

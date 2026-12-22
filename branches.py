@@ -72,6 +72,20 @@ def main(work):
         gaps[pos] = omit
     c = C + ("08",)
     assert gaps[c] == set("18 28 38 48 58 78 89 36".split())
+    # check_responses.sh continuations verifies precisely the extra
+    # subtrees in this file. Deduct them only from the stated root gaps.
+    extra = {}
+    for line in Path("continuations.txt").read_text().splitlines():
+        left, right = line.split("|")
+        kind, *prefix = left.split()
+        assert kind in ("proof", "direct")
+        prefix = tuple(prefix)
+        moves = right.split()
+        assert moves and set(moves) <= gaps[prefix]
+        proved = extra.setdefault(prefix, set())
+        assert not proved.intersection(moves)
+        proved.update(moves)
+    missing5 = 0
     missing = 0
     assert gaps[X + ("16",)] == {"26"} and gaps[X + ("26",)] == {"16"}
     assert gaps[X + ("28",)] == {"18"}
@@ -91,10 +105,13 @@ def main(work):
     for move in sorted(gaps[c]):
         reply = {"18": "19", "38": "36", "48": "46", "89": "67"}.get(move, "18")
         pos = c + (move, reply)
-        missing += len(gaps[pos])
+        holes = gaps[pos] - extra.pop(pos, set())
+        print("C", move, "remaining", *sorted(holes))
+        missing += len(holes)
+        missing5 += bool(holes)
         if gaps[pos]:
             cap.append(pos)
-    assert missing == 20
+    assert (missing5, missing) == (3, 11)
     print("C guaranteed wins", 34 * 32 - missing, "of", 34 * 32)
     d = D + ("03",)
     assert gaps[d] == set("38 39 78 79 89".split())
@@ -129,9 +146,10 @@ def main(work):
     assert board(D) == board(E[:6] + ("06",))
     assert wa + wb + wc + wd + second("35") == 52
     assert (wa, wb, wc, wd, we) == (12, 12, 8, 16, 8)
-    left5 = wa + wb + wc * 5 + wd * 3 + we
-    left6 = wa + wb * 32 + wc * missing + wd * 5 + we * len(gaps[e])
-    assert (left5, left6) == (120, 652)
+    assert not extra
+    left5 = wa + wb + wc * missing5 + wd * 3 + we
+    left6 = wa + wb * 32 + wc * missing + wd * 5 + we * (len(gaps[e]) - 1)
+    assert (left5, left6) == (104, 572)
     print("Gaps per 34 at moves five and six", left5, left6)
     checked = "03 04 05 08 24 25 26 27 28 38 45 46 47 48 57 58 78".split()
     other = ["23"]
@@ -142,6 +160,7 @@ def main(work):
     replies = "17 03 04 05 08 24 25 26 28 38 45 46 48 58".split()
     weights = sizes(pos + ("23",), ["01", "89"], replies + ["27", "47", "57", "78"])
     assert sum(weights[r] for r in replies) == 25
+    assert sum(weights[r] for r in ("27", "47", "57", "78")) == 5
     print("After 23, orbit weights", weights)
     print("E 37 16 remaining blue candidates", *sorted(remaining))
     assert {relabel("17", m) for m in group(e + ("16",), ["01"])} == {"07", "17"}

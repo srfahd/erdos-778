@@ -64,7 +64,7 @@ There is a further restriction in X. Suppose Bob opens one of the pairs 16 and 2
 
 ## 3. C, D and E
 
-A blue policy wins against at least **1,068 of 1,088** ordered red histories of length two from C and **1,083 of 1,088** from D. In E it wins against at least **30 of 32** next red moves. A covered history includes a win against all subsequent red moves. There is no assumption of random play.
+A blue policy wins against at least **1,077 of 1,088** ordered red histories of length two from C and **1,083 of 1,088** from D. In E it wins against at least **31 of 32** next red moves. A covered history includes a win against all subsequent red moves. There is no assumption of random play.
 
 In C start with blue 08. Of the 34 next red moves, 26 have full continuations in the root certificate. For the other eight use the following table.
 
@@ -72,12 +72,12 @@ In C start with blue 08. Of the 34 next red moves, 26 have full continuations in
 | --- | --- | --- |
 | 36, 58, 78 | 18 | None |
 | 18 | 19 | 09, 36, 39, 49, 89 |
-| 28 | 18 | 38, 48, 89 |
-| 38 | 36 | 18, 26, 46, 67 |
-| 48 | 46 | 18, 26, 36, 67 |
+| 28 | 18 | None |
+| 38 | 36 | None |
+| 48 | 46 | 36, 67 |
 | 89 | 67 | 18, 26, 36, 46 |
 
-There are $5+3+4+4+4=20$ remaining histories. In D start with blue 03. There are five exceptions to the root certificate, of which 39 and 79 follow from 38 and 78 by exchanging 8 and 9.
+The stored strategies initially leave twenty histories. Use the [additional continuations](continuations.txt) on the specified sixth moves. This leaves $5+2+4=11$ histories. In D start with blue 03. There are five exceptions to the root certificate, of which 39 and 79 follow from 38 and 78 by exchanging 8 and 9.
 
 | Fifth red | Blue | Sixth red outside the blue proof |
 | --- | --- | --- |
@@ -85,13 +85,13 @@ There are $5+3+4+4+4=20$ remaining histories. In D start with blue 03. There are
 | 78 or 79 | 16 | 26 |
 | 89 | 67 | 16, 26, 46 |
 
-In the last row the resulting state is exactly E followed by blue 03. Only the order of moves of each color differs. **Alice wins after E followed by blue 03**, by taking 26. The check with `redT.cpp` covered 805,115,187 subsequent blue edges. We do not claim uniqueness. Consequently the particular reply 67 after D followed by blue 03 and red 89 loses. The total outside the blue proof is $2+3=5$. In E itself choose blue **37** instead. The only exceptions are 07 and 16.
+In the last row the resulting state is exactly E followed by blue 03. Only the order of moves of each color differs. **Alice wins after E followed by blue 03**, by taking 26. The check with `redT.cpp` covered 805,115,187 subsequent blue edges. We do not claim uniqueness. Consequently the particular reply 67 after D followed by blue 03 and red 89 loses. The total outside the blue proof is $2+3=5$. In E itself choose blue **37** instead. The certificate at this root has two exceptions, 07 and 16. The following calculations settle 16.
 
 Two subsequent positions admit a sharper conclusion. In E after blue 37 and **16/17**, the unique winning red move among 30 is **07**. After that move and blue **03**, the unique winning red move among 28 is **27**. At the second position we can equally well use the move order 07/03 16/17. A red proof on the indicated move and a blue proof on every alternative establish each uniqueness statement. After 16 the exchange of 0 and 1 also excludes blue 07. These are local statements about specific choices by Bob.
 
 ### Restricting the reply after E, blue 37 and red 16
 
-There are 31 legal blue edges. The exchanges of 0 with 1 and 8 with 9 are now independent symmetries. The representatives 03, 04, 05, 08, 24, 25, 26, 27, 28, 38, 45, 46, 47, 48, 57, 58, 78 all give red wins. Together with 07 and 17 above they leave **23 as the only possible winning reply**. Whether it wins is a separate question. The program `branches.py` checks the orbit partition only for this step. The two commands below prove the red wins on the listed representatives. The `LOW_RED` switch lets the search continue at a current minimum of minus three. The second traversal has no such restriction.
+There are 31 legal blue edges. The exchanges of 0 with 1 and 8 with 9 are now independent symmetries. The representatives 03, 04, 05, 08, 24, 25, 26, 27, 28, 38, 45, 46, 47, 48, 57, 58, 78 all give red wins. Together with 07 and 17 above they leave **23 as the only possible winning reply**. We now show that it wins. The program `branches.py` checks the orbit partitions here and after 23. The two commands below prove the red wins on the listed representatives. The `LOW_RED` switch lets the search continue at a current minimum of minus three. The second traversal has no such restriction.
 
 ```sh
 work=$(mktemp -d)
@@ -102,7 +102,7 @@ c++ -O3 -std=c++17 -DLOW_RED redT.cpp -o "$work/low"
 
 ### Letting Bob change his target after 23
 
-In E after blue 37, red 16 and blue 23, Bob has a winning continuation against **25 of the 30** next red moves. We leave 27, 47, 57, 78 and 79 open. Here are the first replies in one run. The same two exchanges of labels still apply. In particular 78 represents 79.
+In E after blue 37, red 16 and blue 23, Bob has a winning continuation against **all 30** next red moves. Thus after blue 37 and red 16, **23 is uniquely winning for Bob**. Here are the first replies in one run. The same two exchanges of labels still apply. In particular 78 represents 79.
 
 | Red representatives | Blue reply |
 | --- | --- |
@@ -113,6 +113,9 @@ In E after blue 37, red 16 and blue 23, Bob has a winning continuation against *
 | 38, 45, 48 | 17 |
 | 46 | 24 |
 | 58 | 27 |
+| 27 | 25 |
+| 47 | 45 |
+| 57, 78 | 26 |
 
 The [search and checker](switchT.cpp) allow Bob to postpone the decision until after any blue move. Let $t$ be positive and odd. A global ceiling of one is sufficient since the ten odd scores sum to four. Otherwise take a [single or joint target](delay16.md) using the chosen $t$. Outside the target hold $D_v\le t$. At a single vertex hold $D_i\le -t$, or at a pair hold $D_i+D_j\le 2-2t$. If the maximum is in the pair its partner covers it, and otherwise at least one of the two odd scores must be at most $-t$.
 
@@ -126,7 +129,19 @@ c++ -O3 -std=c++17 switchT.cpp -o "$work/switch"
 "$work/switch" 17 03 04 05 08 24 25 26 28 38 45 46 48 58
 ```
 
-Our run checked 2,381,074 subsequent red moves with repetitions. It used the pure ceiling 106 times, a joint target at one 317 times, targets at three 432,590 times on singles and 334,669 times on pairs, and targets at five 391 times on singles and 113 times on pairs. Thus a single verified strategy actually uses all three thresholds on different histories. We do not infer that switching thresholds is necessary.
+This run on 14 representatives covering 25 moves checked 2,381,074 subsequent red moves with repetitions. It used the pure ceiling 106 times, a joint target at one 317 times, targets at three 432,590 times on singles and 334,669 times on pairs, and targets at five 391 times on singles and 113 times on pairs. Thus a single verified strategy actually uses all three thresholds on different histories. We do not infer that switching thresholds is necessary.
+
+The last four representatives in the table use a different way of proposing the blue reply. The [proof-number search](makeRed.cpp) records a move and a permutation when it reaches a successful blue choice. The replay inverts that permutation and checks the move. It still requires a verified closure or a reply on every incoming red edge, with the same independent verification of the slacks. Run each representative in a separate process.
+
+```sh
+c++ -O3 -std=c++17 -DBLUE_ADVICE switchT.cpp -o "$work/pn"
+"$work/pn" 27
+"$work/pn" 47
+"$work/pn" 57
+"$work/pn" 78
+```
+
+The four further runs covered 246,788, 359,096, 111,748 and 149,424 red moves respectively.
 
 ### Combining the continuations
 
@@ -136,11 +151,11 @@ Per initial red 34, follow the earlier strategy until [the five positions](trian
 | --- | ---: | ---: | ---: |
 | A | 12 | 1 | 1 |
 | B | 12 | 1 | 32 |
-| C | 8 | 5 | 20 |
+| C | 8 | 3 | 11 |
 | D | 16 | 3 | 5 |
-| E | 8 | 1 | 2 |
+| E | 8 | 1 | 1 |
 
-Here D has weight eight from 06 followed by 36 and another eight from the reverse order, including exchanges of 0 and 1. E comes from the two choices after 89/67, with weight four each. These are upper bounds of **120** gaps through the fifth red move and **652** through the sixth, out of 1,860,480 and 59,535,360 histories per initial 34. This improves the coverage bound while identifying a forced loss of this policy. For example, Alice can choose the moves leading to A and then use Section 2.
+Here D has weight eight from 06 followed by 36 and another eight from the reverse order, including exchanges of 0 and 1. E comes from the two choices after 89/67, with weight four each. These are upper bounds of **104** gaps through the fifth red move and **572** through the sixth, out of 1,860,480 and 59,535,360 histories per initial 34. This improves the coverage bound while identifying a forced loss of this policy. For example, Alice can choose the moves leading to A and then use Section 2.
 
 ## 4. A later adaptive deadline
 
@@ -175,7 +190,17 @@ c++ -O3 -std=c++17 -DDEEP16=14 fiveT.cpp -o "$work/deep14"
 
 ## 5. Reproduction
 
-Use a 64-bit C++17 compiler with unsigned 128-bit integers, assertions enabled, and Python 3. Allow several GB of memory and tens of minutes for the larger searches. The deadline runs are given above.
+Use a 64-bit C++17 compiler with unsigned 128-bit integers, assertions enabled, and Python 3. Allow several GB of memory and tens of minutes for the larger searches. The [complete driver](check_responses.sh) runs every group serially. The original enumeration of histories before the five positions is checked separately by `python3 -B triangle.py`.
+
+```sh
+sh check_responses.sh
+```
+
+For a shorter check, `sh check_responses.sh streams` replays the stored files, checks orbit counts, and computes coverage **conditional on the additional subtrees**. The group `sh check_responses.sh continuations` verifies every entry in [continuations.txt](continuations.txt) using the variable-threshold checker. The left side of each line specifies the proposal method and complete T prefix. On the right each edge is a red move from that same prefix. The methods `direct` and `proof` use the default and `BLUE_ADVICE` builds respectively. Each claimed positive must pass the verifying traversal. The remaining groups can be run separately as follows or by the individual commands throughout this note. The verification of A starts after each orbit representative of the first blue move.
+
+```sh
+sh check_responses.sh deadlines A E red blue more
+```
 
 ```sh
 python3 -B branches.py
