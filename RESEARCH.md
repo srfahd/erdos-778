@@ -139,3 +139,7 @@ A further rotation helps on one branch. Starting with red edges $aA,bB,cC,dD$ an
 ### Review
 
 Independent AI reviewers checked the transfer, the exceptional parity and the density count. They also reviewed the two fixed pairing results, including the overlap equality case at nine, the probabilistic estimates, and the reductions after an adaptive opening. A second review reproduced the numerical thresholds and all three Python checks. These are partial results, with no external verdict claimed.
+
+### Publication of the one-edge-each results
+
+Erdős Problem a Day acknowledged the [partial submission](SUBMISSION4.md) on (i) and (iii) with reference **ue68sd** on 22 December 2026. All 34 files in the [public archive](https://github.com/srfahd/erdos-778/tree/8ac2617069a4521ec25b9758167e47300a26943b) matched the working copy. All three checks ran again from that archive. The submission is in the queue. Record the verdict when available. The next mathematical steps are the marked-vertex game for (iii) and a transfer that copes with early use of the replacement vertex for (i).

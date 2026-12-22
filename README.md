@@ -24,7 +24,7 @@ python3 -B degreepair.py
 python3 -B pairing.py
 ```
 
-See the [research log](RESEARCH.md) for the limits of these approaches.
+See the [research log](RESEARCH.md) for the limits of these approaches. The [partial submission for (i) and (iii)](SUBMISSION4.md) is in the review queue under **ue68sd**.
 
 ## Part (ii) · Bob wins the one-against-two clique game
 
