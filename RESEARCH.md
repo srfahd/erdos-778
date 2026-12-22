@@ -435,3 +435,5 @@ work=$(mktemp -d)
 c++ -O3 -std=c++17 -DPROBE16=11 delay16.cpp -o "$work/probe"
 "$work/probe"
 ```
+
+The eleven-round probe was stopped after passing 500,000,000 calls and 268,652,282 red-move tests without a verdict. This was an exploratory run without a table of red advice. Saving full advice at this scale is a separate obstacle. The nine-round probe returned zero as expected, and the unchanged ten-round proof path was rerun with the full second traversal. No claim for round eleven follows from these runs. The next computational step is to split the search by the three first-red-edge types in T (from a two to an outside vertex, from the triangle zero to an outside vertex, and between two outside vertices). Reuse permutations within each class and store red advice only for the reachable proof tree.
