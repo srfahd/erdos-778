@@ -845,3 +845,20 @@ The [new 46/16 strategy](reply46two.md) leaves exactly two uses of D among 164 t
 python3 -B wedge.py
 python3 -B reply46two.py
 ```
+
+### Two interruptions of the opening star
+
+The [even](two_even.md) and [odd](two_odd.md) arguments cover any two interruptions in every order from eight onward. After the star fills, Alice may play arbitrarily. In even order the comparison tolerates one edge redirected by moving a single endpoint. In odd order the second interruption can be answered with a plan that uses two additional blue leaf edges and reserves two red spokes. The final exchange ensures a score of at most minus two. Neither proof presupposes a positive answer to the unrestricted game on the remaining leaves.
+
+The reviewer reconstructed the edge maps and checked 2,296 choices with 10,075 orientations. We clarified which reservation stays active if an already reserved positive is inside the four in even order. The odd strategy's decision at the last blue spoke does not require anticipating another interruption. Next test how a third interruption can destroy the signed symmetry.
+
+```sh
+python3 -B two_even.py
+python3 -B two_odd.py
+```
+
+### The equality case of strategy stealing
+
+The one-point score bound is [Cambie and Provoost, Proposition 1](https://arxiv.org/abs/2505.03497). The [location result](steal.md) identifies the extremal vertices. In particular every winning first-player strategy on a regular graph of order at least three with edges has to allow both endpoints of its opening edge as unique maximizers in different plays with the same winning degree. In a clique the second player may select either of the first two red edges after the first three moves and localize the extremes there in the event of a loss. The proof includes edge counts of both parities. The reviewer verified the equality property on all 192 labeled regular graphs with edges of orders three through six. The [finite check](steal.py) separately verifies the schedules and comparison on small cliques. Next try to preserve an additional restriction on which endpoint can be the unique maximizer when the omitted edge is chosen.
+
+Two more positive audits, [B27 and D038927](extra34.md), both give red 17. The checked counts are now twelve blue choices excluded in B and nine in D after 03/89.
