@@ -4,7 +4,7 @@ Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
 Use the marked game $P_{10}$ and the [eleven-round history](profiles.md#2-a-prefix-of-the-actual-score-bound-certificate) from the order-fourteen game. Alice plays red first. Bob plays blue and wins if the final signed scores, including the bonus of two at vertex zero, satisfy $\max D_i+\min D_i\le0$.
 
-**Theorem.** On that history, round ten is the earliest completed round at which Bob can pair the remaining edges so as to win **and** keep every score at most three. He can also do it at round eleven. Thus a change of pairs alone eliminates all three loss profiles on this branch. The theorem does not say that Bob can force this history.
+**Theorem.** On that history, round ten is the earliest completed round at which Bob can pair the remaining edges so as to win **and** guarantee that every final score is at most three. He can also do it at round eleven. Thus a change of pairs alone eliminates all three loss profiles on this branch. The theorem does not say that Bob can force this history.
 
 A pairing divides the remaining edges into pairs and one singleton. Bob takes the mate of Alice's choice. It suffices to check colorings with one edge of each color in every pair and the singleton red. Alice can realize each such coloring by leaving the singleton for last. If she takes the singleton earlier, Bob takes any other edge and makes its mate the new singleton. This gives the same splitting property.
 
@@ -57,7 +57,7 @@ Thus all degrees are at most four with at most one exception of degree five. The
 
 Alice can give $z$ indegree zero and every other vertex indegree at most two. To see this, give every vertex except $z$ two slots. Match each edge of $H$ to an endpoint slot and direct it there. By Hall's marriage theorem it is enough that each vertex subset $S$ span at most $2|S|-2[z\in S]$ edges, by taking $S$ to be the endpoints of any collection of edges.
 
-If $z$ is absent the degree sum on $S$ is at most $4|S|+1$, which suffices by integrality. If $z$ is present it is at most $4|S|-2$. To violate the desired bound there must be exactly $2|S|-1$ internal edges. This forces equality in the degree sum and no edges leaving $S$. In particular $S$ contains the degree-five vertex, $z$ has degree one and every other vertex in $S$ has degree four. Since $S$ is a union of components, the component of the degree-five vertex must contain a low-degree vertex for this to contradict the choice of $z$. If that component contains none, its degree sum would be odd, with one five and all other degrees four. Hence it contains $z$ as its only low-degree vertex, a contradiction.
+If $z$ is absent the degree sum on $S$ is at most $4|S|+1$, which suffices by integrality. If $z$ is present it is at most $4|S|-2$. To violate the desired bound there must be exactly $2|S|-1$ internal edges. This forces equality in the degree sum and no edges leaving $S$. In particular $S$ contains the degree-five vertex, $z$ has degree one and every other vertex in $S$ has degree four. The only odd-degree vertices in this union of components are $z$ and the degree-five vertex. By the handshake lemma they are in the same component, contradicting the choice of $z$.
 
 With these orientations Alice reaches three at $z$ and all scores are at least minus one. This proves a strict win against any pairing keeping the cap at round nine, and completes the proof.
 
