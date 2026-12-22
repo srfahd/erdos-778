@@ -1032,3 +1032,14 @@ c++ -O3 -std=c++17 tenof12.cpp -o /tmp/tenof12
 ```
 
 The second model omitting 1 and 2 is still under study. The unrestricted twelve-demand search reached three billion calls without a verdict. Neither computation is a proof of failure.
+
+### Transferring the ten bounds back to eighteen
+
+In each exceptional line, Bob can [confine the maximum](pairbounds.md) of any strict red victory to a prescribed pair within a specified set of twelve. It must be unique. For a pair of fresh vertices the other member must be a global minimum and the winning margin is one. The reviewer confirmed that the same strategy supplies both conclusions. Cancellation of common crossings is applied in the projected game **after** the injection. The two tests below check 66 abstract pairs, both actual prefixes and all choices of the fresh labels. The public revision of the nine-row reader again verified all 220 choices and the ten-row driver repeated AB with 236,949,513 replies.
+
+```sh
+python3 -B transfer18.py
+python3 -B pairbounds.py
+```
+
+A direct independent allocation of the 39 AB moves and 21 residual moves fails by a sweep at a vertex outside the embedding. Try having Bob take the internal edge of a fresh pair immediately after the next red move and then change the protected rows. The first fixed-target tests of this rule failed to yield certificates after red 04 and 05 in the twelve-vertex labels.
