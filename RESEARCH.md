@@ -165,3 +165,36 @@ Run `sh check_degree.sh` to check all six compressed certificates. Two implement
 An adversarial reviewer checked the simulations and the verifier, reran the small games with address and undefined-behavior sanitizers, and tested rejection of malformed files. We made the hash return type explicitly 64 bits, included the standard header defining EOF and documented the effect of move ordering on fresh certificates. Further reviewers examined the obstruction, including the availability of the matching moves and the triangle endgame.
 
 The next concrete target is $P_{10}$. First branch on whether the opening red edge meets the marked vertex. Look for an adaptive reduction to **partly played** eight-vertex cores, keeping the already colored internal edges and scores in the state. If a red strategy is found in this stronger game, return to order 14 with the outstanding crossing edge still playable. A red win in a stronger game cannot refute the ordinary conjecture.
+
+### Preliminary tests for order 14
+
+Consider $P_{10}$ with bonus at $a$. Suppose the first four moves are $ab,ac,ad,ae$ in that order. One might set $c,e$ aside and concede their common edge as red. Their current sum is $-2$, so this is allowed if the remaining common incidences are paired as usual. The resulting eight-vertex problem has scores $2,1,1$ at $a,b,d$, with $ab,ad$ unavailable and Alice to move. The search reports a red win here. Thus this attempt to answer repeated attacks on the marked vertex looks unpromising. We also tried three other residual boards. All four outputs are experimental, without red certificates, and do not enter any theorem.
+
+To reproduce, replace the `main` function in **a temporary copy** of `make_degree.cpp` with the following code and compile with `c++ -std=c++17 -O3`. Each input starts a new process. Pass one digit 1 through 4 as the only argument. Case 2 is the position just described after relabeling $d$ as vertex 2. The signed scores are set explicitly, so deletion of occupied edges must not add them a second time.
+
+```cpp
+int main(int argc, char** argv) {
+  if (argc != 2) return 2;
+  n = 8;
+  G x;
+  for (int i = 0; i < n; ++i) x.g[i] = 255u ^ (1u << i);
+  auto remove = [&](int j) {
+    x.g[0] ^= 1u << j;
+    x.g[j] ^= 1u;
+  };
+  switch (argv[1][0]) {
+    case '1': x.D[0] = x.D[1] = 1; remove(1); break;
+    case '2': x.D[0] = 2; x.D[1] = x.D[2] = 1; remove(1); remove(2); break;
+    case '3': x.D[0] = 3; x.D[1] = -1; remove(1); break;
+    case '4': x.D[0] = 4; break;
+    default: return 2;
+  }
+  cout << (x.solve() ? "red" : "blue") << endl;
+}
+```
+
+The next step on the repeated attack is to keep both $c,e$ live and test a different second reply, including responses away from $a$.
+
+### Publication of the adaptive results
+
+The [submission record](SUBMISSION5.md) gives the message and sources sent for review as a partial result on (iii). The site acknowledged receipt on 22 December 2026 under **q8p99j**. There is no verdict yet. All 46 files from the [submitted revision](https://github.com/srfahd/erdos-778/tree/e40579b28b769025e60abfec645e04a6e09b0bad) matched a fresh public download. From that archive the example script passed and the six certificate replays took 124 seconds altogether on the test machine. The peak reported resident size was about 5.7 GB. The later exploratory tests for order 14 do not form part of that submission.
