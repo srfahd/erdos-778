@@ -112,14 +112,14 @@ def outcomes(state, spec, generators=(), show=False):
                             show and vals == tuple(assigned) and not swap,
                         )
                     else:
-                        target = "later"
+                        target = red + "/" + blue
                     c[target] += 1
     check(seen == edges(d) - used)
     print(c, sum(c.values()))
     return c
 
 
-def cases():
+def cases(win=False):
     x = reach("0102 1314")
     r = outcomes(
         x,
@@ -138,7 +138,7 @@ def cases():
 24 03 01 24
 """,
     )
-    check(r["later"] == 13)
+    check(r["03/23"] == 1 and r["15/35"] == 12)
     d, used = reach("0102 1314 1535")
     check(d[3] + d[5] == 0)
     check(
@@ -171,10 +171,10 @@ def cases():
 45 24 12 45
 25 15 02 15
 24 04 23 14
-""",
+""".replace("15 ?", "15 45" if win else "15 ?"),
         ("03",),
     )
-    check(r["?"] == 12)
+    check(r["15/45" if win else "?"] == 12)
 
 
 if __name__ == "__main__":

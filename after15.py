@@ -105,7 +105,7 @@ def table(prefix, spec, trace=False):
                             print(line, goal, trail)
                         cls[goal] += 1
                     else:
-                        cls["later"] += 1
+                        cls[red + "/" + blue] += 1
     check(seen == edges(d) - used)
     print(prefix, cls, sum(cls.values()))
     return cls
@@ -114,7 +114,7 @@ def table(prefix, spec, trace=False):
 root = "0102 1314 0323 1545"
 
 
-def cases(trace=False):
+def cases(trace=False, win=False):
     a = table(
         root,
         """
@@ -128,10 +128,10 @@ def cases(trace=False):
 25 12 02 45
 26 12
 46 12
-24 12 02 45""",
+24 12 02 45""".replace("46 12\n", "46 16\n" if win else "46 12\n"),
         trace,
     )
-    check(a["later"] == 33)
+    check(a["16/12"] == a["26/12"] == a["46/16" if win else "46/12"] == 11)
     b = table(
         root + " 2612",
         """
@@ -170,10 +170,12 @@ def cases(trace=False):
 26 67 12 45 67
 28 06 23 14 06
 25 06 23 14 06
-24 06 23 45 06""",
+24 06 23 45 06""".replace("06 ?", "06 56" if win else "06 ?"),
         trace,
     )
-    check(c["?"] == 2)
+    check(c["06/56" if win else "?"] == 2)
+    if win:
+        return
     d = table(
         root + " 4612",
         """

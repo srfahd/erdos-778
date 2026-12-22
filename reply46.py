@@ -104,6 +104,7 @@ def verify(path, opening):
         d, used = state
         free = edges(d) - used
         fresh = d.keys() - {v for p in used for v in p} - {v for v in d if d[v]}
+        check(len(fresh) >= 2)  # Every red move type survives padding the board.
         seen = set()
         for moves, cuts, name in table.pop(prefix):
             r, b = decode(moves[:2]), decode(moves[2:])

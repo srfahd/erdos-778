@@ -158,14 +158,16 @@ def cycle():
     print("Cycle", count, sum(count.values()))
 
 
-def cases(trace=False):
+def cases(trace=False, win=False):
     c = table(OPENING, FIRST, trace)
     check(c["07/05"] == 10 and c["35/05"] == c["36/05"] == 1)
     table(OPENING + " 3505", AFTER35, trace)
     table(OPENING + " 3605", AFTER36, trace)
-    c = table(OPENING + " 0705", AFTER07, trace)
-    check(c["78/68"] == 9)
-    cycle()
+    rows = AFTER07.replace("78 68", "78 19") if win else AFTER07
+    c = table(OPENING + " 0705", rows, trace)
+    check(c["78/19" if win else "78/68"] == 9)
+    if not win:
+        cycle()
 
 
 if __name__ == "__main__":
