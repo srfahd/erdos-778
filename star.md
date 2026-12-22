@@ -138,9 +138,9 @@ For any feasible $t,h$, every integer $r$ in the interval $t-h\le r\le r_{\max}$
 
 Optimizing also over $h$ gives the maximum number of pairs for a fixed opening length. Write $A=N-1$. Then
 ```math
- r_*(t)=\min\left(t,\left\lfloor(A+t)/4\right\rfloor,A-t\right).
+ r_{\ast}(t)=\min\left(t,\left\lfloor(A+t)/4\right\rfloor,A-t\right).
 ```
-The three upper bounds follow from $2r\le t+h$, $2r\le A-h$ and $h\ge 2t-A$. Conversely for any $0\le r\le r_*(t)$ set $h=\min(t,A-2r)$. This gives $h\ge t-r$ since $t+r\le A$, $h\ge 2r-t$ since $4r\le A+t$ and $r\le t$, and $h\ge 2t-A$ by $t+r\le A$. Also $3h\ge t$ since $6r\le A+t+2(A-t)=3A-t$. Thus all the inequalities on $r,h$ hold, proving attainability.
+The three upper bounds follow from $2r\le t+h$, $2r\le A-h$ and $h\ge 2t-A$. Conversely for any $0\le r\le r_{\ast}(t)$ set $h=\min(t,A-2r)$. This gives $h\ge t-r$ since $t+r\le A$, $h\ge 2r-t$ since $4r\le A+t$ and $r\le t$, and $h\ge 2t-A$ by $t+r\le A$. Also $3h\ge t$ since $6r\le A+t+2(A-t)=3A-t$. Thus all the inequalities on $r,h$ hold, proving attainability.
 
 ## The last forced round
 
@@ -154,7 +154,7 @@ If Bob chooses when to declare his pairs within these $T$ rounds, including time
 ```math
  N-2\left\lfloor(3A+1)/8\right\rfloor.
 ```
-For $N=1,2$ this gives zero pairs as required. Otherwise the maximum of $r_*(t)$ over this range is attained at $`T=\lceil A/2\rceil`$. The first two bounds in the formula for $r_*$ are nondecreasing. For $A=2u$ the minimum at $T=u$ is $`\lfloor3u/4\rfloor`$, while for $A=2u-1$ it is $`\lfloor(3u-1)/4\rfloor\le u-1`$. In both cases the second bound attains the stated number of pairs. For example $N=6$ permits three forced rounds and two pairs, leaving just two vertices in the core.
+For $N=1,2$ this gives zero pairs as required. Otherwise the maximum of $r_{\ast}(t)$ over this range is attained at $`T=\lceil A/2\rceil`$. The first two bounds in the formula for $r_{\ast}$ are nondecreasing. For $A=2u$ the minimum at $T=u$ is $`\lfloor3u/4\rfloor`$, while for $A=2u-1$ it is $`\lfloor(3u-1)/4\rfloor\le u-1`$. In both cases the second bound attains the stated number of pairs. For example $N=6$ permits three forced rounds and two pairs, leaving just two vertices in the core.
 
 ## Scope
 
