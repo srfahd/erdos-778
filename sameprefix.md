@@ -120,7 +120,7 @@ least five free edges. Bob can exclude the prescribed all-zero leaf
 vector by the [last exchange](starinterrupt.md), taking the intended
 red edge in blue if that vector is possible with two or three moves left.
 Here excluding that vector alone is enough. Thus no fixed three-move
-prefix permits a strategy guaranteeing that a chosen vertex always
+prefix permits a winning strategy guaranteeing that a chosen vertex always
 maximizes red degree, even allowing ties at that vertex.
 
 Run `python3 -B sameprefix.py` for a [check of the relabelings](sameprefix.py).

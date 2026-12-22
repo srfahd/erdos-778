@@ -902,3 +902,7 @@ The public GitHub archive for [2393a04](https://github.com/srfahd/erdos-778/tree
 ### Two further audits in B and D
 
 The new [B29 and D038917 results](extra34.md) have passed the verifying traversal. The reviewer checked the differences in the cumulative counts, respectively 1,375,385,461 and 1,766,113,044 further blue choices. This brings the number excluded in B to 13 of 35 and in D after 03/89 to 10 of 33. The search for B18 produced a proposed red 28 but still has no completed audit.
+
+### Both directions of 18 and 28 in B
+
+The [last uniqueness claim](extra34.md) is now verified. After blue 18 in B, red 28 passed a separate traversal of 2,485,294,344 open visits and 9,957,967,548 blue choices. The review connected this result with the independently checked 33 off-path exclusions. The two B command groups in extra34.md now account for 16,227,127,546 checked blue choices. The number of excluded first blue moves in B is fourteen. Try the remaining orientation of this same pair in X.
