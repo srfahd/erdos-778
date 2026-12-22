@@ -1129,3 +1129,7 @@ The [D calculation](extra34.md) verified 37 with red 17. The two commands now ac
 ### Public snapshot and pending submission
 
 All 459 tracked files in the anonymous archive at [42f331d](https://github.com/srfahd/erdos-778/tree/42f331dc17ae493ce621855af72a43cd71c5e787) matched. The five Python checks and the independent A04 verifier were run again from that copy. The form declined [this draft](DRAFT20.md) at the daily intake cap on 22 December UTC, with no reference number. Retry the grouped submission after the cap resets, incorporating further reviewed results if available.
+
+### Three red edges on twelve without a shape restriction
+
+The [fourth red spoke](star12.md) is the exception to the four-hole proof. A blue spoke and three splits give an eleven-vertex game on the leaves. Withdrawing a fresh pair there reduces to two checks on nine. The independent audit checked both orbits and the role of the weak demand at the blue leaf. The production replay on nine verified 7,780,216 replies. Thus all C cases in the two-round opening of a marked fourteen are covered. This has a different use from W10, which requires the full comparison even without any earlier negative pair. Tests of the nine with two holes and the weaker demand at a vertex outside both holes were successful for disjoint holes only.
