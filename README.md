@@ -18,6 +18,8 @@ In a fixed pairing strategy Bob partitions the available edges into pairs and re
 
 Bob wins (iii) if Alice interrupts the initial star **at most three times** before it fills, for [even orders from ten onward](three_even.md) and [odd orders from seven onward](three_odd.md). Her later play is unrestricted. Smaller checks suffice for two interruptions in [even](two_even.md) and [odd](two_odd.md) orders from eight onward. See also the [one-interruption proof](starinterrupt.md) from order six. For $n\ge6$ Bob also wins when Alice may switch between the two centers of the first edge arbitrarily, with [at most one move off both centers](double.md) before their incident edges are exhausted.
 
+In [the other order of play](corefirst.md) Bob can start anywhere in the clique off the two centers and win if Alice does not enter the spokes before that clique fills. He compares the sorted lists of scores, including the multiplicities of the two extremes.
+
 A separate [strategy-stealing argument](steal.md) shows that any winning strategy for Alice would have to allow plays in which either endpoint of her opening edge is the unique vertex of maximum red degree. The [irregular-graph extension](irregular.md) identifies a possible exception and gives examples. Any winning strategy on a clique must allow at least $n-1$ [possible unique red maximizers](cover.md). It cannot guarantee that one vertex remains a maximizer [after any prescribed first reply](sameprefix.md).
 
 The [submission of the interruption theorems, structural results and reductions](SUBMISSION18.md) was acknowledged as [fnhuu5](https://erdosproblemaday.com/submission/fnhuu5).

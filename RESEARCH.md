@@ -961,3 +961,7 @@ c++ -O3 -std=c++17 -DDIRECT12 limit12.cpp -o /tmp/direct12
 ```
 
 The first two runs suggest a solution for the first nine requirements, with 1,334,276 and 4,391,169 calls respectively. They are searches only, with and without the Hall shortcut. The full search has passed 600 million calls without a result. Next subject any successful subset to a separate verification, and test whether the omitted vertices can be protected simultaneously.
+
+### Playing the clique of leaves first
+
+The [lexicographic strategy](corefirst.md) answers Alice's first move with any prescribed disjoint edge. It wins without any early red spoke and gives a criterion on the realized scores when the two kinds of play interleave. The reviewer checked the core objective for each opening with two through six leaves, the count of available rows and the obstruction. The obstruction is an example of a possible bad completion under a restricted criterion. It does not force that completion against an adaptive strategy. `python3 -B corefirst.py` also checked 1,185,414 orientations. Next control early spokes independently of the realized scores.
