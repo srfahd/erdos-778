@@ -60,6 +60,7 @@ void replay(const Board &b) {
   checked.insert(h);
 }
 
+#ifndef PRELOAD9
 int main() {
   for (Case r : deepCases) {
     Board b = opening(r);
@@ -75,3 +76,4 @@ int main() {
     fflush(stdout);
   }
 }
+#endif
