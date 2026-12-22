@@ -1043,3 +1043,7 @@ python3 -B pairbounds.py
 ```
 
 A direct independent allocation of the 39 AB moves and 21 residual moves fails by a sweep at a vertex outside the embedding. Try having Bob take the internal edge of a fresh pair immediately after the next red move and then change the protected rows. The first fixed-target tests of this rule failed to yield certificates after red 04 and 05 in the twelve-vertex labels.
+
+### One more direct attack in D
+
+[Red 13 after blue 05](extra34.md) passed 85,040,702 additional visits and 319,705,232 blue choices in the verifying traversal. The reviewer confirmed that the swap of 8 and 9 gives no further case here. The cumulative total of both D groups is 11,141,281,351 choices, with fourteen of 33 blue moves excluded after 03/89. Next check 07.

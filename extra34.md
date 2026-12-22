@@ -10,7 +10,7 @@ In B, after any of **03, 04, 05, 06, 07, 08, 09** Alice wins with 18. After **23
 
 **After blue 18 in B, red 28 is the unique winning reply.** The red verifier checked 9,957,967,548 subsequent blue choices. The [exclusion test](offAB.cpp) for the other 33 replies applies in both directions. After 35 and 36 the reply 18 wins, hence also after 45 and 46 by the same symmetry. Together with [the win after blue 28](responses.md#2-a-and-b) this excludes eighteen of the 35 choices for Bob.
 
-In D after blue 03 and red 89, [the four blue moves at vertex 6](d89.md) lose. Nine more choices lose against unrestricted play. Alice can answer 13 by 07, 14 by 23, 15 by 05, 17 by 07, 25 by 15 and 27 by 17. She meets 18 by 38 and 19 by 39 by interchanging 8 and 9. She can answer 04 by 13. This gives thirteen of 33 blue moves. We do not claim uniqueness of these last nine red replies.
+In D after blue 03 and red 89, [the four blue moves at vertex 6](d89.md) lose. Ten more choices lose against unrestricted play. Alice can answer 13 by 07, 14 by 23, 15 by 05, 17 by 07, 25 by 15 and 27 by 17. She meets 18 by 38 and 19 by 39 by interchanging 8 and 9. She can answer 04 or 05 by 13. This gives fourteen of 33 blue moves. We do not claim uniqueness of these last ten red replies.
 
 ## Reproduction
 
@@ -22,9 +22,9 @@ c++ -O3 -std=c++17 redT.cpp -o "$work/red"
 "$work/red" X28
 "$work/red" B18
 "$work/red" B03 B05 B06 B07 B08 B09 B23 B25 B27 B29 B35 B36
-"$work/red" D038913 D038914 D038915 D038917 D038918 D038904
+"$work/red" D038913 D038914 D038915 D038917 D038918 D038904 D038905
 "$work/red" D038925 D038927
 sh check_responses.sh streams
 ```
 
-Keep assertions enabled. These commands can take several hours. In our run the group of twelve B checks examined 7,296,349,986 blue choices, and the two D commands together examined 10,821,576,119. The stream check includes the earlier exclusion in X. For the antecedents in X, B and D see [the earlier commands](responses.md#5-reproduction) and [the four spokes](d89.md).
+Keep assertions enabled. These commands can take several hours. In our run the group of twelve B checks examined 7,296,349,986 blue choices, and the two D commands together examined 11,141,281,351. The stream check includes the earlier exclusion in X. For the antecedents in X, B and D see [the earlier commands](responses.md#5-reproduction) and [the four spokes](d89.md).
