@@ -2,6 +2,8 @@
 
 Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
+**Update.** A [different response before withdrawal](win16.md) now gives Bob a complete win on sixteen vertices without reaching T.
+
 **Partial result for [Erdős 778(iii)](https://www.erdosproblems.com/778).** Bob can force any loss on $K_{16}$ to have maximum degrees **9 for Alice and 8 for Bob**. In any such loss, at most three vertices have red degree nine. Under the strategy below a loss also requires one specific ten-vertex game $T$, arising from the same interruption after either one or two rounds. A win for Bob in $T$ would settle order sixteen in his favor. [The converse for a restricted class of exterior policies](lift.md) follows by forcing the removed scores to be unit scores.
 
 In $T$ Alice moves next on $K_{10}$ minus the three edges of a triangle $abc$. The scores start at two on $a,b$ and zero everywhere else. A red edge adds one at each endpoint and a blue edge subtracts one. Alice and Bob alternate, one edge per turn. Bob needs the maximum plus the minimum to be nonpositive at the end. He can force the maximum to be at most three. He can also force the minimum to be at most minus three by a separate elementary strategy. Achieving both at once remains unresolved. The [three openings](triangle.md) now give one complete win and extend the [deadline obstruction](delay16.md) through round eleven.

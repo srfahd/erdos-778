@@ -12,13 +12,23 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 | --- | --- | --- |
 | (i) Clique number, one edge each | Partial | [Fixed replies](pairing.md) cannot guarantee Bob a tie on sufficiently large boards, even after a short adaptive opening. |
 | (ii) Clique number, one against two | All orders in the question | [Proof by ranges](#proof-by-ranges) that Bob wins for every $n>3$. |
-| (iii) Maximum degree, one edge each | Partial | Bob wins for orders [4 through 13](adaptive.md), [14](joint.md) and [15](fifteen.md), and [on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
+| (iii) Maximum degree, one edge each | Partial | Bob wins for orders [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md) and [16](win16.md), and [on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
 ### Part (iii) at order 16
 
-**The winner is open here.** A [two-round opening](sixteen.md) reduces the remaining question for this strategy to one position on ten vertices with a preplayed triangle. Bob can force any loss to be 9–8 with at most three vertices of red degree nine. The [three openings of the triangle](triangle.md) have different bounds. After 23 Bob wins, and his optimal deadline for a single or joint commitment is nine. After 34 and 03 the same class of commitments is impossible through rounds ten and eleven respectively, even with adaptive choice of the odd threshold. Under one strategy Bob wins on at least 2,289,476 of 2,298,240 histories through four rounds. One uncovered history could still decide the game. After 34 the earlier policy led to [five residual positions](five.md).
+**[Bob wins against every legal play by Alice](win16.md).** After a red edge joins a red and a blue neighbor of the marked vertex, Bob plays at the blue neighbor before deciding which two vertices to withdraw. The proof checks 36,025 paths to the solved tasks, including seven new ten-vertex games. It avoids the earlier triangle entirely. The first unclassified order here is 17.
+
+```sh
+sh check16.sh win
+```
+
+The command checks all the required transitions, replays the marked eight-vertex certificate, and generates and checks every ten-vertex proof with two readers. See [the reproduction notes](win16.md#4-checking-the-remaining-tasks).
+
+### Earlier approaches at order 16
+
+A [two-round opening](sixteen.md) reduces the remaining question for this strategy to one position on ten vertices with a preplayed triangle. Bob can force any loss to be 9–8 with at most three vertices of red degree nine. The [three openings of the triangle](triangle.md) have different bounds. After 23 Bob wins, and his optimal deadline for a single or joint commitment is nine. After 34 and 03 the same class of commitments is impossible through rounds ten and eleven respectively, even with adaptive choice of the odd threshold. Under one strategy Bob wins on at least 2,289,476 of 2,298,240 histories through four rounds. One uncovered history could still decide the game. After 34 the earlier policy led to [five residual positions](five.md).
 
 The [two-round classification](exterior16.md) applies to all even orders from twelve onward. Under the stated exterior guarantees, a winning strategy exists exactly when Bob wins the marked game on four fewer vertices. Both possible first blue move types are included.
 
@@ -37,9 +47,11 @@ The [follow-up on the three openings](SUBMISSION13.md) was received as a partial
 
 The [new results on the five positions and the exterior strategies](SUBMISSION14.md) were received as a partial result under **rzs7rf** and are awaiting review.
 
+The [spoke classification after 34/56 and 05](spokes8.md) covers all 40,320 orders of the remaining eight edges at vertex 6. Alice can force a win if Bob never leaves that star before it is exhausted. Run `python3 -B spokes8.py`.
+
 ### Part (iii) at order 15
 
-**Bob wins against every legal play by Alice.** The [proof](fifteen.md) gives Bob a win in the marked game on eleven vertices. It covers the full split star and all 23 types of interruption. The [opening check](transfer.md) connects 8,295 transitions to that one root. The [standalone reader](replay15.cpp) verifies 24,405,021 open replies. The first order still unclassified here is 16.
+**Bob wins against every legal play by Alice.** The [proof](fifteen.md) gives Bob a win in the marked game on eleven vertices. It covers the full split star and all 23 types of interruption. The [opening check](transfer.md) connects 8,295 transitions to that one root. The [standalone reader](replay15.cpp) verifies 24,405,021 open replies.
 
 ```sh
 sh check15.sh

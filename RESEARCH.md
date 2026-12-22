@@ -1,6 +1,6 @@
 # Erdős 778 · Research log
 
-**Current status.** The [proof index](README.md) covers the second question for every integer greater than three. For (iii), Bob wins for [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md) and on a [set of lower density at least three quarters](degree.md). The first unclassified order here is 16. The [triangle reduction](sixteen.md) has three [first-move types](triangle.md). Bob wins 23, while 03 and 34 remain open here. [Position A](responses.md) under the 34/56 policy is a win for Alice. [Bob wins E](responses.md#the-last-branch-after-37) with variable thresholds. The [opening checker](transfer.md) connects labeled openings to the earlier certificates and the new [standalone proof reader](replay15.cpp). The general questions (i) and (iii) remain open here. The entries below are chronological.
+**Current status.** The [proof index](README.md) covers the second question for every integer greater than three. For (iii), Bob wins for [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md), [16](win16.md) and on a [set of lower density at least three quarters](degree.md). The first unclassified order here is 17. The new strategy for order sixteen avoids the triangle entirely. The earlier [triangle reduction](sixteen.md) has three [first-move types](triangle.md). Bob wins 23, while 03 and 34 remain open here. [Position A](responses.md) under the 34/56 policy is a win for Alice. [Bob wins E](responses.md#the-last-branch-after-37) with variable thresholds. The [opening checker](transfer.md) connects labeled openings to the earlier certificates and the new [standalone proof reader](replay15.cpp). The general questions (i) and (iii) remain open here. The entries below are chronological.
 
 ## 2026-12-21
 
@@ -598,3 +598,29 @@ The public archive at [9c67d86](https://github.com/srfahd/erdos-778/tree/9c67d86
 [Submission rzs7rf](SUBMISSION14.md) was acknowledged by the form and by email on 22 December 2026 as queued for review of a partial result. The public archive at [36ecaa2](https://github.com/srfahd/erdos-778/tree/36ecaa2d31b1025be1d07dcc71ed13c80f8e1b8c) matched all 262 tracked files and passed `sh check_responses.sh streams`. We ran the expensive checks in separate groups or individual commands. We did not repeat the entire serial driver from the final archive. A reviewer also reproduced the original B28 executable from the five-input version and rechecked the 33 excluded alternatives. The corrected weights, the wins in E and A, and the extra continuations leave at most **56** and **476** histories outside the blue guarantees through red moves five and six per initial 34. These totals use both orders for D.
 
 We stopped the exploratory searches without taking any negative conclusion. The proof-number searches reported at least 182 million calls for C after 18/19 and red 89, and 153, 116 and 34 million for C after 89/67 and red 18, 26 and 36 respectively. The unrestricted blue search after D03 and red 89 reported at least 177 million calls. The B18 trial that followed the successful B28 verification had no checked outcome. These are counts of search calls, not separately verified game positions. [The next step](#the-four-remaining-edges-at-6) remains to change the reply at X or earlier.
+
+## 22 December 2026 · Changing the opening before the triangle
+
+**The original problem.** In [the third game](https://www.erdosproblems.com/778), Alice and Bob alternate claiming one edge of the complete graph until it is full. Alice opens and needs a strictly larger maximum degree. Our goal is a blue win for every order greater than three, as in [Cambie and Provoost](https://arxiv.org/abs/2505.03497). The [tracker](https://erdosproblemaday.com/problem/778) and the [formal statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/) were consulted again. We found no published resolution at order sixteen or of the all-orders question in the references checked. This search does not establish priority.
+
+**Testing a change within 34.** We started from the five positions in [the previous submission](SUBMISSION14.md). A is lost for Bob whatever thresholds he uses. E is won by switching targets. In X and B we continued testing the exceptional replies 28/18 and 18/28 respectively with the red search. A run in progress gives no proof in either direction. A change to 16 instead of 68 after 34/56 05/06 67 avoids the previously identified route into A. Requiring all eight moves at 6 after 34/56 05 still fails.
+
+[The complete spoke classification](spokes8.md) shows that the winner with unrestricted subsequent play is Bob in 17 distributions and Alice in 53. Alice can force one of her 53 whenever Bob insists on staying at vertex 6. The proof checks all 384 sequences of Bob's choices against her priority rule, with no restriction on the terminal strategy. This identifies a genuine obstruction to that policy and makes changing the first answer to the interruption especially attractive.
+
+```sh
+python3 -B spokes8.py
+```
+
+**Changing the response to the interruption.** The old `de` response to `bc` in the marked game keeps a difficult triangle. We tried `cd` with another round on the whole board before a withdrawal. After one spoke round and red `ce` the candidate `cf` produces a further triangle with a pendant edge. We replaced it by `ae`, retaining the option to withdraw a different pair after Alice plays. After two spoke rounds we can use `bd` to answer `cf`. The resulting paths end at known roots or seven new ten-vertex games. In particular a single red edge with signed adjustments of plus and minus two admits the old joint target in every relative position. See [the new proof](win16.md) and [the labeled transition check](path16.py).
+
+One independent reviewer recalculated all 11,040 exterior transitions and 36,025 subsequent paths without using our case classifier. This review highlighted that `b,c` must be named independently among the red and blue leaves. Another compared all seven free graphs and demand vectors across the three C++ programs, checked the contractions, state keys and terminal rules and rejected 42 damaged streams. The prototype for F produced a different proof from the production generator. Both proofs passed both readers. The table records the production version.
+
+```sh
+sh check16.sh win
+```
+
+The public archive at [ab91032](https://github.com/srfahd/erdos-778/tree/ab91032) matched all 263 tracked files. We generated and replayed all ten streams with both readers in parallel groups from this archive. At [24c4cf1](https://github.com/srfahd/erdos-778/tree/24c4cf1) the new combined driver also reproduced the outer and inner counts and replayed the stored P8 proof. An independent final review checked the combined argument against the production files.
+
+**Conclusion.** Bob wins $P_{12}$ and hence $K_{16}$ against unrestricted play. This resolves the original order sixteen question even if Bob loses T. The results on 34, including the losses of specific blue policies, concern a different branch of the research.
+
+**Next step.** Try the opening on $P_{13}$ with eleven survivors. Check which of Q, S, H, F, P and R can be reduced again to ordered nine-vertex tasks. An odd residual order changes the parity of final scores and therefore the appropriate joint threshold. In parallel look for a structural strategy that avoids any bounded-size list of residual games.
