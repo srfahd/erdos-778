@@ -1177,3 +1177,7 @@ The constructive part uses [the weak corner test](weakmark.md), which also prove
 ### A five-leaf comparison in even order
 
 The [additional interruption](hubextra.md) raises the proven bound for a single repeated leaf of arbitrary degree to $2+\lfloor(n-2)/4\rfloor$. The hard case uses every available leaf in blocks of four except the final fixed point. Two different payments and a relabeling on five leaves suffice. The reviewer checked the signs, timing and integration with the triple rule. A replay of `hubextra.py` covered 2,200 sample plays, including 503 uses of the five-leaf comparison. Next try to preserve this local comparison if an earlier interruption already used the repeated leaf twice.
+
+### The first corner in the four-link strategy
+
+[Answer 03 with 13](reply03.md). The two possible intervening rounds commute and the forty terminal rows use two new tests D1 and D2 on ten. The reviewer expanded all terminal choices including 58 after each ordering of the two rounds. The fresh production run verified the same 57,512,733 replies. This resolves original 08 and leaves the equivalent 18 and 38. Try interchanging the two remaining corners on the next blue move.

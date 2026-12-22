@@ -8,7 +8,7 @@ Use the [signed comparison and interleaving](win16.md#1-a-marked-game-on-twelve-
 01/02 13/14 03/23 15/45 46/16 17/57 28/12
 ```
 
-**Proposition.** This entire branch on eighteen reduces to three moves in one position. Withdraw 46 and 57 as in the [original table](reply46.txt). If Alice plays 89 or 9A, with 9 and A fresh, take 2B with B fresh. After the splits below, Bob wins against **65 of the 66** first moves on each reduced board. After 8B/0B a further table covers all 64 next moves for 9A and 53 of the 64 for 89. A second table covers another seven for 89 and a direct test handles one more. This result uses neither W10 nor D10.
+**Proposition.** This entire branch on eighteen reduces to two symmetric moves in one position. Withdraw 46 and 57 as in the [original table](reply46.txt). If Alice plays 89 or 9A, with 9 and A fresh, take 2B with B fresh. After the splits below, Bob wins against **65 of the 66** first moves on each reduced board. After 8B/0B a further table covers all 64 next moves for 9A and 53 of the 64 for 89. A second table covers another seven for 89, a direct test handles one more and [the first corner](reply03.md) covers another. This result uses neither W10 nor D10.
 
 ## Arriving at four links
 
@@ -88,4 +88,4 @@ c++ -O3 -std=c++17 last04.cpp -o "$work/last04"
 
 The run beginning with an empty cache verified 280,711,386 replies with 13,099,990 cache misses.
 
-The three remaining moves are 03, 13 and 23 in the new labels, or **08, 18 and 38** in the original labels. The last two are interchangeable. The proof makes no claim about the winner of these positions.
+The three remaining moves are 03, 13 and 23 in the new labels, or **08, 18 and 38** in the original labels. The [additional table for 03](reply03.md) handles the first. The last two are interchangeable and remain outside these tables.
