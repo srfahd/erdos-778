@@ -1,5 +1,6 @@
 """Independent checks for degreepair.md. Python 3, standard library only."""
 from itertools import combinations, product
+from math import factorial
 
 
 def pairings(edges):
@@ -61,6 +62,19 @@ def check_bounds():
             raise ArithmeticError((profile, val))
 
 
+def check_opening():
+    n = 2**15
+    # (L-1)/2 - n/16 >= n/33 for L >= 3n/16.
+    if 33*(n-16) < 32*n:
+        raise ArithmeticError("Mean margin")
+    # e^(n/2178) > e^15 > sum_{i=0}^15 15^i/i! > 4n.
+    if n <= 15*2178 or sum(15**i*(factorial(15)//factorial(i))
+                           for i in range(16)) <= 4*n*factorial(15):
+        raise ArithmeticError("Tail bound")
+    print("Post-opening probability bound below 1/4 at n =", n)
+
+
 if __name__ == "__main__":
     check_small()
     check_bounds()
+    check_opening()

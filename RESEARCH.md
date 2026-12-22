@@ -1,6 +1,6 @@
-# Erdős 778 · Biased clique game
+# Erdős 778 · Research log
 
-**Current status.** A computer-assisted proof for review now covers the entire second question of Erdős 778, for every integer greater than three. The [proof index](README.md) lists all ranges. The two other games are outside this result. The following entries are chronological.
+**Current status.** A computer-assisted proof for review now covers the entire second question of Erdős 778, for every integer greater than three. The [proof index](README.md) lists all ranges. The other two games have partial results on density and restrictions on fixed replies. The final sections below record the remaining obstacles. The following entries are chronological.
 
 ## 2026-12-21
 
@@ -100,3 +100,42 @@ The search for prior results was repeated using the problem number, game, bias a
 All 27 tracked files in the [public archive](https://github.com/srfahd/erdos-778/tree/278f1725f9f77ba8e4ad1acf9042ff675a6461a3) matched the working copy. A fresh run from that archive passed the finite checks. The site acknowledged the [combined submission](SUBMISSION3.md) with reference **wnfcdu** and placed it in the queue. The claim concerns every order of game (ii). The two one-edge-each games remain outside its scope.
 
 Next step when a verdict arrives is to record it here, reproduce any objection against the submitted revision, and answer it with a checkable correction if needed. No external verdict has been received at submission time.
+
+## One edge per turn · 22 December 2026
+
+### Questions and prior work
+
+The [original statement](https://www.erdosproblems.com/778) and the [formal statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/) agree. Starting with Alice, each player takes one unclaimed edge per turn. Ties go to Bob in both questions.
+
+* In (i) Alice needs a strictly larger clique. Does Bob win for all $n\ge3$?
+* In (iii) Alice needs strictly larger maximum degree. Which orders does she win?
+
+[Malekshahian and Spiro](https://arxiv.org/abs/2410.18304) proved lower densities at least $3/4$ for the clique game and $2/3$ for the degree game. We checked their transfer arguments in Sections 2–3. [Cambie and Provoost](https://arxiv.org/abs/2505.03497) strengthened the range of the clique transfer by three, and conjectured in particular that Alice wins the degree game only at 2 and 3. The [tracker](https://erdosproblemaday.com/problem/778) reports both games through eight vertices. A search by author, problem number, maximum degree, game, density and pairing strategies found no earlier proof of the specific results below. The search cannot certify novelty.
+
+### Degree game
+
+[degree.md](degree.md) proves a lower density of at least $3/4$ for Bob wins. The new ingredient is a transfer by three except when the starting order is 3 modulo four. A strict winning strategy in the smaller game can be used by Bob in a core. A pairing outside the core keeps the additional red degree under control. Two gaps of length three must be separated by a gap of length at least five. Consequently the exception does not lower the resulting density estimate. [degree.py](degree.py) checks the finite openings and the exterior inequalities through core order 12.
+
+The difficult residue has a genuine obstruction to the numerical estimate. Write $m=2k+1$ with $k$ odd. A strict blue win with only one blue degree $k+1$ and all others $k$ is compatible with the total number of edges. For example, on the cyclic group of order $m$ take the edges at distances 1 through $(k-1)/2$ in blue. The unused edges of distance $k$ form a cycle, since $k$ and $2k+1$ are coprime. Take alternating edges of this odd cycle starting and ending at the same vertex $x$, so that $x$ is covered twice and all others once. This gives exactly the stated degrees.
+
+In case II of the transfer, let $x$ be one of the two vertices already joined to $v$ in red. Split the pairs from $p,q$ to the core and to $v$ evenly between the two centers, so each gains $k+1$ red edges. Give $v$ the singleton and one red edge per remaining pair. Then its red degree is $k+3$, and the largest blue degree is only $k+2$. This is a terminal coloring consistent with the local inequalities. Whether Alice can force that coloring against a suitable core strategy is a different question.
+
+[degreepair.md](degreepair.md) determines the fixed pairing case completely. For $n\ge2$ only $K_5$ admits such a winning strategy for Bob. For large orders even an initial adaptive opening confined to a sufficiently small set of vertices does not suffice. [degreepair.py](degreepair.py) verifies the finite profiles and enumerates through $K_6$ with a fixed singleton when needed.
+
+An attempted induction removed two vertices at a time and paired their incident edges to each remaining vertex. A red edge inside a removed pair leaves an excess of two in its signed degree sum. A blue edge can absorb this excess, but may leave a vertex in the core with two red incident edges and no compensating blue one. This breaks a direct induction from a tie. A concrete next step is to classify the smaller game with this extra degree at one marked vertex and a compensating blue first move.
+
+Another idea was to run two strict first-player strategies against each other. When their prescribed moves are different, each strategy gets the other's move as the reply. We hoped a unique common winning move would have to be isolated in the graph of unclaimed edges. A six-vertex position refutes that condition alone. Let the red edges be 14, 01, 45, 25, 02, 05, leave 23, 34, 35 free and color all others blue. The red minus blue degrees in label order are $(1,-1,0,-2,0,2)$. Whichever color moves first can force strict victory by taking 35. The other two moves then split, giving maximum and minimum signed degrees $(3,-1)$ for red first or $(1,-3)$ for blue first. If the first mover chooses 23 or 34 instead, the opponent takes 35 and forces equal maxima. An argument based on the simulation would need a further invariant excluding this type of position.
+
+### Clique game
+
+[pairing.md](pairing.md) rules out any fixed pairing strategy for Bob on sufficiently large boards, even allowing an initial segment of adaptive replies. The proof first extends triangles into larger sets containing no pair. If every such clique had a clique as its forced image, the map on edges would have to come from an involution on many vertices, forcing a fixed edge. The final random orientation proves existence for each proposed pairing. It does not supply a strategy against unrestricted play.
+
+A direct attempt at a transfer by four encounters a separate problem. Suppose Alice plays four disjoint edges and Bob wants four extra vertices whose removal leaves no red edge in the core. He must choose one endpoint per red edge. If he has made a blue first move in the core, at most three internal edges of those four vertices are blue. [pairing.py](pairing.py) checks all 42 such patterns. In each, with Alice next to move on those four vertices, Bob cannot guarantee the red edges on them form a matching. This rules out the immediate version of the construction. It leaves open more flexible uses of the same four vertices.
+
+We also tried switching the identity of a vertex in the smaller game. With blue path $a,b,c,d$ on the four extra vertices and an earlier red edge $dD$ into the core, Alice can take $ad$. After Bob takes $ac$ she can take $bd$. Bob would like to swap $d$ into the core in place of $D$ and join $D$ to two vertices of the triangle $abc$. Alice can delay $bd$ until the simulated game has used $D$. Moving a previously used vertex can destroy the guarantee of the simulated strategy. A next step is to find a way of preserving blue cliques through that substitution or to replace the red matching condition by bounds on common neighborhoods.
+
+A further rotation helps on one branch. Starting with red edges $aA,bB,cC,dD$ and blue path $a,b,c,d$ plus a disjoint blue opener, answer $ad,Dc,Cb$ by $aD,DC,aC$. The blue triangle on $a,C,D$ meets all these red edges except $bB$. On the vertices outside that triangle the blue path $b,c,d$ and the disjoint opener can represent several possible first responses to $bB$. They do not realize a disjoint opening followed by a response joining the opener to a fresh vertex. The construction also needs to account for deviations before this branch is reached.
+
+### Review
+
+Independent AI reviewers checked the transfer, the exceptional parity and the density count. They also reviewed the two fixed pairing results, including the overlap equality case at nine, the probabilistic estimates, and the reductions after an adaptive opening. A second review reproduced the numerical thresholds and all three Python checks. These are partial results, with no external verdict claimed.

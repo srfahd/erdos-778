@@ -1,6 +1,32 @@
-# Erdős 778(ii) · Bob wins the one-against-two clique game
+# Erdős 778 · Three edge-coloring games
 
-Fahd AfwAllah · Computer-assisted proof for review · 22 December 2026
+Fahd AfwAllah · Research notes for review · 22 December 2026
+
+## Results by question
+
+All three games are played on a complete graph. Alice opens in red and Bob plays in blue. In the first and third games each takes one free edge per turn and Bob wins ties. In the second he takes two and needs a strict win.
+
+| Question | Scope | Result |
+| --- | --- | --- |
+| (i) Clique number, one edge each | Partial | [Fixed replies](pairing.md) cannot guarantee Bob a tie on sufficiently large boards, even after a short adaptive opening. |
+| (ii) Clique number, one against two | All orders in the question | [Proof by ranges](#proof-by-ranges) that Bob wins for every $n>3$. |
+| (iii) Maximum degree, one edge each | Partial | [Bob wins on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
+
+In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
+
+### Checking the one-edge-each results
+
+The three proofs are mathematical arguments. The programs below check bounds and finite examples. They use only Python 3.10+ and the standard library.
+
+```sh
+python3 -B degree.py
+python3 -B degreepair.py
+python3 -B pairing.py
+```
+
+See the [research log](RESEARCH.md) for the limits of these approaches.
+
+## Part (ii) · Bob wins the one-against-two clique game
 
 **Theorem.** For every integer $n>3$, Bob can force his largest blue clique to be strictly larger than Alice's largest red clique.
 
@@ -31,7 +57,7 @@ For 8–56 Bob builds his clique first. The remaining risk is measured by a sum 
 
 The new seven-clique proof uses a further property of the small games. The local attack is faster when Alice plays elsewhere. This rules out a red seven-clique among the nonanchors before Bob switches to defense. The two-center proof uses the same local strategies to finish the attack on a smaller board. It also gives another win on 47–56.
 
-## Reproduce the checks
+## Reproduce the checks for part (ii)
 
 Use Python 3.10 or later and a C++17 compiler (Clang or GCC). No third-party libraries are required. From the repository directory run
 
@@ -45,7 +71,7 @@ For an independent check of the local games, run `python3 -B replay.py`. This [P
 
 [boundaries.py](boundaries.py) illustrates where the earlier sufficient conditions failed. It plays no role in the proof.
 
-## Prior results and review history
+## Prior results and review history for part (ii)
 
 The [July report](https://erdosproblemaday.com/report/778) covered 4–7. The [October report](https://erdosproblemaday.com/day/778-bob-wins-k8-and-the-large-n-claim-refereed) gave certificates for 8 and 9 and discussed [Didin and Pimenov](https://zenodo.org/records/21813052), who proved a win for sufficiently large orders. The proof here includes its own large-order argument. See the [research log](RESEARCH.md) for further references, unsuccessful approaches and checks.
 
