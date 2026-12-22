@@ -1,52 +1,54 @@
-# Erdős 778 · The one-against-two clique game
+# Erdős 778(ii) · Bob wins the one-against-two clique game
 
-Fahd AfwAllah · Partial results for review · 21 December 2026
+Fahd AfwAllah · Computer-assisted proof for review · 22 December 2026
 
-**Bob wins for every order from 8 through 41, from 57 through 71, and from 87 onwards.** Combining these results with the [known wins on 4 through 7](https://erdosproblemaday.com/report/778) leaves 30 orders outside the proofs here, namely **42–56 and 72–86**.
+**Theorem.** For every integer $n>3$, Bob can force his largest blue clique to be strictly larger than Alice's largest red clique.
 
-In the second game of [Erdős problem 778](https://www.erdosproblems.com/778), Alice colors one edge red, then Bob colors two edges blue. Bob needs a strictly larger final clique. These notes concern this question only. Neither of the other games is treated.
+The board is the edge set of $K_n$. Alice starts by coloring one free edge red. Bob then colors two free edges blue. They repeat until all edges are colored, taking only those available on a short final turn. A tie would be a loss for Bob.
 
-## Results and dependencies
+This is the **second question** of [Erdős problem 778](https://www.erdosproblems.com/778), also recorded as [`erdos_778.parts.ii`](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/). The two games with one edge per player are outside the claim.
 
-| Note | What it proves | Verification |
-| --- | --- | --- |
-| [Original opening](proof.md) | 8–20, extending the [certificates for 8 and 9](https://erdosproblemaday.com/day/778-bob-wins-k8-and-the-large-n-claim-refereed) | [check.py](check.py) |
-| [Six-clique opening](extension.md) | 21–40 by shifting with prescribed support, then 41 by an extra turn | [six.py](six.py), [extra.py](extra.py) |
-| [Nested blue stars](stars.md) | All orders from 136 onwards by a hand proof, plus two shorter intervals | [stars.py](stars.py) checks the arithmetic |
-| [Finite refinements](refine.md) | 57–71 and every order from 87 onwards, using the star argument | [refine.py](refine.py) |
+## Proof by ranges
 
-[Didin and Pimenov](https://zenodo.org/records/21813052) previously proved the result for sufficiently large orders. The star proof combines an explicit attack on shrinking boards with greedy defense elsewhere. The refinement keeps track of the first two vertices to leave each potential red clique. The six-clique opening is independent of the star argument.
+For each range Bob forces a blue clique of the indicated size and prevents a red clique of that size. The rows cover every order from four onwards. All interval endpoints are inclusive.
 
-See the [research log](RESEARCH.md) for prior work, restrictions of the methods and unresolved cases. The [first submission](SUBMISSION.md) covered 8–20. The [follow-up submission](SUBMISSION2.md) consists of the six-clique opening, the nested stars proof and the finite refinements.
+| Order $n$ | Blue clique size | Proof | Finite checks |
+| --- | ---: | --- | --- |
+| 4–7 | 3 | Direct argument below | [small.py](small.py) |
+| 8–10 | 4 | [Original opening](proof.md), Sections 2–3 | [check.py](check.py) |
+| 11–20 | 5 | [Original opening](proof.md), Sections 4–6 | [check.py](check.py) |
+| 21–41 | 6 | [Six-clique opening](extension.md) | [six.py](six.py), [extra.py](extra.py) |
+| 42–56 | 7 | [Seven-clique opening](seven.md) and [local lemma](centers.md) | [seven.py](seven.py), [verify.cpp](verify.cpp) |
+| 57–71 | 9 | [Nested stars](stars.md) with [finite refinements](refine.md) | [refine.py](refine.py) |
+| 72–86 | 10 | [Two centers](centers.md) with the defense of [nested stars](stars.md) | [centers.py](centers.py), [verify.cpp](verify.cpp) |
+| 87–130 | 10 | [Finite refinements](refine.md) | [refine.py](refine.py) |
+| 131–135 | 11 | [Finite refinements](refine.md) and [nested stars](stars.md) | [refine.py](refine.py), [stars.py](stars.py) |
+| 136 onwards | At least 11 | [Nested stars](stars.md), including the infinite range in Section 6 | [stars.py](stars.py) checks the arithmetic |
 
-## Reproduce the results
+For 4–7 the [direct check](small.py) reproduces a known stronger win. All first red edges are equivalent. After each red move reject a red triangle. At a full board also require a blue triangle. Otherwise try Bob's legal pairs, taking all remaining edges if fewer than two are free. Every red triangle with just one edge missing and no blue edge forces Bob to take that edge immediately. Among choices covering those threats, accept one if every possible next red move wins recursively for Bob, or if Bob fills the board with a blue triangle present. Move order affects only speed. Each recursion decreases the number of free edges, and the cache compares both colors exactly. All four initial states pass.
 
-Use Python 3.10 or later in this directory. The programs need only the standard library. They use exact arithmetic.
+For 8–56 Bob builds his clique first. The remaining risk is measured by a sum over sets containing no blue edge, whose weights triple for every internal red edge. Two successive choices of greatest load pay for the increase on Alice's next move. For larger orders Bob alternates attack and defense according to whether Alice plays inside a shrinking set of vertices. Retirement of vertices limits how many of her red edges can escape the potential calculation.
+
+The new seven-clique proof uses a further property of the small games. The local attack is faster when Alice plays elsewhere. This rules out a red seven-clique among the nonanchors before Bob switches to defense. The two-center proof uses the same local strategies to finish the attack on a smaller board. It also gives another win on 47–56.
+
+## Reproduce the checks
+
+Use Python 3.10 or later and a C++17 compiler (Clang or GCC). No third-party libraries are required. From the repository directory run
 
 ```sh
-python3 -B check.py
-python3 -B six.py
-python3 -B extra.py
-python3 -B stars.py
-python3 -B refine.py
-python3 -B boundaries.py
+python3 -B verify_all.py
 ```
 
-The first five scripts check the proof computations. The [last script](boundaries.py) illustrates where the sufficient conditions fail. A failed sufficient condition does not prove a win for Alice.
+[The driver](verify_all.py) compiles the checker in a temporary directory, verifies the three [strategy certificates](certificates) and runs the eight Python checks. These deterministic computations use exact integer or rational arithmetic. The arguments in the notes justify the reductions and the infinite range. The checker reads Bob's choices, reconstructs the targets and checks every necessary reply using full state equality. See [the certificate format](centers.md) for individual commands and counts.
 
-## Output of the original verifier
+[boundaries.py](boundaries.py) illustrates where the earlier sufficient conditions failed. It plays no role in the proof.
 
-```text
-Template 1: 16215 completions, maximum 707
-Template 2: 13244 completions, maximum 683
-Nine-edge cases: 57972 52432 52432
-t = 4: book obstruction needs 2, potential at most 51114
-t = 5: book obstruction needs 4, potential at most 57796
-t = 6: book obstruction needs 6, potential at most 57999
-```
+## Prior results and review history
 
-[The verifier](check.py) checks the finite inequalities used in the proof. Sections 3 and 5–6 justify the reductions to the enumerated configurations. The red thresholds are 729 for four vertices and 59,049 for five.
+The [July report](https://erdosproblemaday.com/report/778) covered 4–7. The [October report](https://erdosproblemaday.com/day/778-bob-wins-k8-and-the-large-n-claim-refereed) gave certificates for 8 and 9 and discussed [Didin and Pimenov](https://zenodo.org/records/21813052), who proved a win for sufficiently large orders. The proof here includes its own large-order argument. See the [research log](RESEARCH.md) for further references, unsuccessful approaches and checks.
+
+The [first submission](SUBMISSION.md) covered 8–20. The [second submission](SUBMISSION2.md) added 21–41, 57–71 and every order from 87 onwards. The present notes fill the remaining 30 orders, 42–56 and 72–86.
 
 ## Disclosure
 
-OpenAI Codex (GPT-6) and its research agents devised the arguments, searched for prior work and wrote the note and programs. Separate GPT-6 agents reviewed the strategies and bounds. No human mathematical review or formal verification is claimed.
+OpenAI Codex (GPT-6) and its research agents devised the arguments, searched for prior work and wrote the notes and programs. Separate GPT-6 agents reviewed the strategies and bounds and independently recomputed key steps. No human mathematical review, formal verification or priority determination is claimed.
