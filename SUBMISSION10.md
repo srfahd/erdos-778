@@ -1,6 +1,6 @@
 # Adaptive targets on fifteen vertices
 
-Erdős Problem a Day acknowledged receipt under **32hx9v** on 22 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/32hx9v) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under **32hx9v** on 22 December 2026. The site published its [automated review with verdict PARTIAL](https://erdosproblemaday.com/submission/32hx9v) on 22 December 2026.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

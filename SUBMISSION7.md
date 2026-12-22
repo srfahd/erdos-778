@@ -1,6 +1,6 @@
 # Three loss profiles, a replacement pairing and the deadline for changing replies
 
-Erdős Problem a Day acknowledged receipt under **5gn5he** on 22 December 2026. The submission is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/5gn5he) may remain unavailable until a verdict is published.
+Erdős Problem a Day acknowledged receipt under **5gn5he** on 22 December 2026. The site published its [automated review with verdict PARTIAL](https://erdosproblemaday.com/submission/5gn5he) on 22 December 2026.
 
 This is a partial result following [the order-fourteen bound](SUBMISSION6.md). The submitting name was Fahd AfwAllah. Consent to publish was given. The contact email is omitted here.
 

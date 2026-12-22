@@ -1,6 +1,6 @@
 # Adaptive strategies for Erdős 778(iii)
 
-Erdős Problem a Day acknowledged receipt under **q8p99j** on 22 December 2026. The submission is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/q8p99j) may remain unavailable until a verdict is published.
+Erdős Problem a Day acknowledged receipt under **q8p99j** on 22 December 2026. The site published its [automated review with verdict PARTIAL](https://erdosproblemaday.com/submission/q8p99j) on 22 December 2026.
 
 The form category was partial result. The submitting name was Fahd AfwAllah. Consent to publish was given. The contact email is omitted here. The earlier [submission on density and fixed pairings](SUBMISSION4.md) is separate.
 

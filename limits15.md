@@ -4,6 +4,8 @@ Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
 The [proof for fourteen vertices](joint.md) reduces the game to an untouched core with two added to the red-minus-blue score at a single vertex. At order fifteen the same opening leads to $P_{11}$. In this game Alice and Bob alternate claiming one edge of $K_{11}$, red first. Write $D_i$ for the final score including the bonus. Bob needs $\max_i D_i+\min_i D_i\le0$.
 
+**Update.** The [later proof](fifteen.md) establishes a Bob win on both the marked eleven and the full fifteen. This note records an earlier result and its limitations.
+
 **Result.** In $P_{11}$ Alice can force any winning play by Bob to end at the exact extremes $4,-4$. Among positive even thresholds for the [joint criterion](joint.md#1-the-two-vertices-can-share-a-target), only four could work as a fixed threshold. The attainability of four, the winner of $P_{11}$, and the winner on $K_{15}$ remain undetermined here.
 
 ## 1. Attacking the marked vertex

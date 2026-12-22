@@ -1,6 +1,6 @@
 # Partial results for Erdős 778(i) and (iii)
 
-Erdős Problem a Day acknowledged receipt under **ue68sd** on 22 December 2026. The submission is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/ue68sd) may remain unavailable until a verdict is published.
+Erdős Problem a Day acknowledged receipt under **ue68sd** on 22 December 2026. The site published its [automated review with verdict PARTIAL](https://erdosproblemaday.com/submission/ue68sd) on 22 December 2026.
 
 The form category was partial result. The submitting name was Fahd AfwAllah. Consent to publish was given. The contact email is omitted here. The [submission for part (ii)](SUBMISSION3.md) is separate.
 

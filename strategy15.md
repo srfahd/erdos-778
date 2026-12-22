@@ -2,6 +2,8 @@
 
 Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
+**Update.** The [later proof](fifteen.md) establishes a Bob win on both the marked eleven and the full fifteen. This note records an earlier result and its limitations.
+
 **Theorem.** In [Erdős 778(iii)](https://www.erdosproblems.com/778) on $K_{15}$ Bob can ensure that any strict defeat has maximum degrees **9 for Alice and 8 for Bob**, with **exactly one** red vertex of degree nine. Under the opening below Alice must also interrupt the marked star in one of just five ways to have any chance of winning. Alice can realize all five losses against this particular strategy, as shown in Section 6. The winner on $K_{15}$ with unrestricted play remains open here.
 
 Alice takes one edge in red, Bob takes one in blue, and they alternate until the complete board is colored. Bob wins ties. Write $D_i$ for red degree minus blue degree. The final red degree at a vertex of the full board is $7+D_i/2$, the blue degree $7-D_i/2$. Thus Bob wins precisely when

@@ -1,6 +1,6 @@
 # Which thresholds can survive the step to fifteen vertices?
 
-Erdős Problem a Day acknowledged receipt under **va9by5** on 22 December 2026. The submission is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/va9by5) may remain unavailable until a verdict is published.
+Erdős Problem a Day acknowledged receipt under **va9by5** on 22 December 2026. The site published its [automated review with verdict PARTIAL](https://erdosproblemaday.com/submission/va9by5) on 22 December 2026.
 
 This is a partial supplement to [the order-fourteen proof](SUBMISSION8.md). The submitting name was Fahd AfwAllah. Consent to publish was given. The contact email is omitted here.
 

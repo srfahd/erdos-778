@@ -1,6 +1,6 @@
 # Submission record
 
-Erdős Problem a Day acknowledged receipt of the [problem 778](https://erdosproblemaday.com/problem/778) submission on 21 December 2026 under reference **q7wmmw**. At the time of submission the item was in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/q7wmmw) may be unavailable until the site publishes a verdict.
+Erdős Problem a Day acknowledged receipt under **q7wmmw** on 21 December 2026. The site published its [automated review with verdict PARTIAL](https://erdosproblemaday.com/submission/q7wmmw) on 22 December 2026.
 
 The category was partial result. The submitting name was Fahd AfwAllah. Consent to publish was given. The contact email is omitted here.
 

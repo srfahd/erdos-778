@@ -4,19 +4,33 @@ Fahd AfwAllah · Research notes for review · 22 December 2026
 
 ## Results by question
 
+Erdős Problem a Day has posted automated partial reviews of the first ten submissions. These establish which computations the reviewer reproduced. For example, [the review of the second game](https://erdosproblemaday.com/submission/wnfcdu) reproduced the finite checks and left the potential arguments for independent review. The statements below describe the results claimed in this repository.
+
 All three games are played on a complete graph. Alice opens in red and Bob plays in blue. In the first and third games each takes one free edge per turn and Bob wins ties. In the second he takes two and needs a strict win.
 
 | Question | Scope | Result |
 | --- | --- | --- |
 | (i) Clique number, one edge each | Partial | [Fixed replies](pairing.md) cannot guarantee Bob a tie on sufficiently large boards, even after a short adaptive opening. |
 | (ii) Clique number, one against two | All orders in the question | [Proof by ranges](#proof-by-ranges) that Bob wins for every $n>3$. |
-| (iii) Maximum degree, one edge each | Partial | Bob wins for orders [4 through 13](adaptive.md) and [14](joint.md), and [on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
+| (iii) Maximum degree, one edge each | Partial | Bob wins for orders [4 through 13](adaptive.md), [14](joint.md) and [15](fifteen.md), and [on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
 ### Part (iii) at order 15
 
-**The winner is still open here.** Bob has an [adaptive strategy](strategy15.md) that can lose only 9–8 with a single vertex of red degree nine. In the marked eleven-vertex game it wins after a [complete split star](split.md) and in 18 of 23 types of earlier interruption. Alice can force that 9–8 loss in each of the five others against the specified strategy. In two of them she wins against any subsequent play once the indicated pairs are reserved.
+**Bob wins against every legal play by Alice.** The [proof](fifteen.md) gives Bob a win in the marked game on eleven vertices. It covers the full split star and all 23 types of interruption. The [opening check](transfer.md) connects 8,295 transitions to that one root. The [standalone reader](replay15.cpp) verifies 24,405,021 open replies. The first order still unclassified here is 16.
+
+```sh
+sh check15.sh
+sh check15.sh alternate
+sh check15.sh direct
+```
+
+The first command suffices. The second uses a separately written [reader](audit15.cpp) that tracks singles explicitly. The third bypasses the Hall shortcut. See [the reproduction notes](fifteen.md#4-checking-the-finite-proof) for rebuilding and corruption tests. For the earlier orders, `python3 -B transfer.py all` runs the opening checks and certificate readers through 14.
+
+### Earlier approaches at order 15
+
+Bob has an [adaptive strategy](strategy15.md) that can lose only 9–8 with a single vertex of red degree nine. In the marked eleven-vertex game it wins after a [complete split star](split.md) and in 18 of 23 types of earlier interruption. Alice can force that 9–8 loss in each of the five others against the specified strategy. In two of them she wins against any subsequent play once the indicated pairs are reserved.
 
 A [separate classification](early15.md) covers 665 ways to leave the star early while splitting the prescribed pairs. Alice wins 635 and Bob wins 30. The earliest winning departure in this family is round four. See also the [general obstruction to repeated openings](repeated.md) and [the delay of threshold four](delay15.md).
 
@@ -25,7 +39,7 @@ sh check_stars.sh
 sh check_stars.sh audit
 ```
 
-The [submission on adaptive targets](SUBMISSION10.md) is in the review queue under **32hx9v**.
+The [submission on adaptive targets](SUBMISSION10.md) was [reviewed as partial](https://erdosproblemaday.com/submission/32hx9v).
 
 ### Part (iii) at order 14
 
@@ -36,11 +50,11 @@ sh check_joint.sh
 sh check_joint.sh audit
 ```
 
-The [order-fourteen submission](SUBMISSION8.md) is in the review queue under **457kf8**. The first order still unclassified here is 15. The joint target criterion and demand reduction work in all orders. We do not know how to achieve the criterion in general. In the [eleven-vertex marked game for order fifteen](limits15.md), Alice has a strategy against which Bob can win only with exact score extremes four and minus four. The same note gives an obstruction to using the ten-vertex guarantee alone with any odd exterior. The [supplement](SUBMISSION9.md) is in the review queue under **va9by5**.
+The [order-fourteen submission](SUBMISSION8.md) was [reviewed as partial](https://erdosproblemaday.com/submission/457kf8). The joint target criterion and demand reduction work in all orders. We do not know how to achieve the criterion in general. In the [eleven-vertex marked game for order fifteen](limits15.md), Alice has a strategy against which Bob can win only with exact score extremes four and minus four. The same note gives an obstruction to using the ten-vertex guarantee alone with any odd exterior. The [supplement](SUBMISSION9.md) was [reviewed as partial](https://erdosproblemaday.com/submission/va9by5).
 
 ### Earlier approaches at order 14
 
-An earlier [certified strategy](cap.md) ensures that any loss by Bob has maximum degrees 8 and 7, and must have one of three red degree distributions. It uses a ten-vertex game with a two-unit bonus at one vertex. The certificate below checks a score bound. The [partial follow-up](SUBMISSION6.md) is in the review queue under **hdh8ca**.
+An earlier [certified strategy](cap.md) ensures that any loss by Bob has maximum degrees 8 and 7, and must have one of three red degree distributions. It uses a ten-vertex game with a two-unit bonus at one vertex. The certificate below checks a score bound. The [partial follow-up](SUBMISSION6.md) was [reviewed as partial](https://erdosproblemaday.com/submission/hdh8ca).
 
 ```sh
 sh check_cap.sh
@@ -49,7 +63,7 @@ python3 -B cap_examples.py
 
 **All three profiles occur against the specified implementation.** [The profile strategies](profiles.md) give Alice her choice and determine how long Bob can follow the old pairs on one branch. A [new pairing](repair.md) wins that branch for Bob from round ten, the earliest possible switch to a pairing that also maintains the cap. A [different branch](turn.md) shows that the last certified reply can already be too late to change strategy. We classify all twenty options at that decision.
 
-From the start of the ten-vertex game, [two certificates](threshold.md) force either a breach or three high scores and rule out committing to a threshold and a weighted average through round nine. A [third certificate](hall.md) rules out a pairing with a prescribed negative target and the stated bounds through round twelve. These are restrictions on particular approaches to finding a strategy. The [submission on the three profiles](SUBMISSION7.md) is in the review queue under **5gn5he**.
+From the start of the ten-vertex game, [two certificates](threshold.md) force either a breach or three high scores and rule out committing to a threshold and a weighted average through round nine. A [third certificate](hall.md) rules out a pairing with a prescribed negative target and the stated bounds through round twelve. These are restrictions on particular approaches to finding a strategy. The [submission on the three profiles](SUBMISSION7.md) was [reviewed as partial](https://erdosproblemaday.com/submission/5gn5he).
 
 ```sh
 python3 -B repair.py
@@ -77,7 +91,7 @@ python3 -B degreepair.py
 python3 -B pairing.py
 ```
 
-See the [research log](RESEARCH.md) for the limits of these approaches. The [partial submission for (i) and (iii)](SUBMISSION4.md) is in the review queue under **ue68sd**. The [adaptive degree submission](SUBMISSION5.md) is in the queue under **q8p99j**.
+See the [research log](RESEARCH.md) for the limits of these approaches. The [partial submission for (i) and (iii)](SUBMISSION4.md) was [reviewed as partial](https://erdosproblemaday.com/submission/ue68sd). The [adaptive degree submission](SUBMISSION5.md) was [reviewed as partial](https://erdosproblemaday.com/submission/q8p99j).
 
 ## Part (ii) · Bob wins the one-against-two clique game
 
@@ -128,7 +142,7 @@ For an independent check of the local games, run `python3 -B replay.py`. This [P
 
 The [July report](https://erdosproblemaday.com/report/778) covered 4–7. The [October report](https://erdosproblemaday.com/day/778-bob-wins-k8-and-the-large-n-claim-refereed) gave certificates for 8 and 9 and discussed [Didin and Pimenov](https://zenodo.org/records/21813052), who proved a win for sufficiently large orders. The proof here includes its own large-order argument. See the [research log](RESEARCH.md) for further references, unsuccessful approaches and checks.
 
-The [first submission](SUBMISSION.md) covered 8–20. The [second submission](SUBMISSION2.md) added 21–41, 57–71 and every order from 87 onwards. The present notes fill the remaining 30 orders, 42–56 and 72–86. The [combined submission](SUBMISSION3.md) is in the review queue under **wnfcdu**.
+The [first submission](SUBMISSION.md) covered 8–20. The [second submission](SUBMISSION2.md) added 21–41, 57–71 and every order from 87 onwards. The present notes fill the remaining 30 orders, 42–56 and 72–86. The [combined submission](SUBMISSION3.md) was [reviewed as partial](https://erdosproblemaday.com/submission/wnfcdu).
 
 ## Disclosure
 

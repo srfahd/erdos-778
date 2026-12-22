@@ -1,6 +1,6 @@
 # A score bound and limits on core strategies in Erdős 778(iii)
 
-Erdős Problem a Day acknowledged receipt under **hdh8ca** on 22 December 2026. The submission is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/hdh8ca) may remain unavailable until a verdict is published.
+Erdős Problem a Day acknowledged receipt under **hdh8ca** on 22 December 2026. The site published its [automated review with verdict PARTIAL](https://erdosproblemaday.com/submission/hdh8ca) on 22 December 2026.
 
 This is a partial result following [the submission through order 13](SUBMISSION5.md). The submitting name was Fahd AfwAllah. Consent to publish was given. The contact email is omitted here.
 

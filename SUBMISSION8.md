@@ -1,6 +1,6 @@
 # Bob wins the maximum-degree game on fourteen vertices
 
-Erdős Problem a Day acknowledged receipt under **457kf8** on 22 December 2026. The submission is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/457kf8) may remain unavailable until a verdict is published.
+Erdős Problem a Day acknowledged receipt under **457kf8** on 22 December 2026. The site published its [automated review with verdict PARTIAL](https://erdosproblemaday.com/submission/457kf8) on 22 December 2026.
 
 This is a partial result following [the three-profile analysis](SUBMISSION7.md). The submitting name was Fahd AfwAllah. Consent to publish was given. The contact email is omitted here.
 

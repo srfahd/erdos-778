@@ -1,6 +1,6 @@
 # Submission of the proof for all orders in Erdős 778(ii)
 
-Erdős Problem a Day acknowledged receipt under **wnfcdu** on 22 December 2026. The submission is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/wnfcdu) may remain unavailable until a verdict is published.
+Erdős Problem a Day acknowledged receipt under **wnfcdu** on 22 December 2026. The site published its [automated review with verdict PARTIAL](https://erdosproblemaday.com/submission/wnfcdu) on 22 December 2026.
 
 The claim covers all orders of the second game. The form category was partial result for the three-question catalogue entry. The submitting name was Fahd AfwAllah. Consent to publish was given. The contact email is omitted here.
 
