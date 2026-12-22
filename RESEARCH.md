@@ -828,3 +828,9 @@ Now [M is unnecessary](pad18.md#eliminating-m-for-every-order-in-the-theorem). T
 ### Further verification in the old 34 branch
 
 [The checked red wins](extra34.md) exclude three blue moves in X, eleven in B, and eight in D after 03/89, counting the earlier results. An independent reviewer compared the instrumented search and verification code with redT.cpp, reviewed the completed logs and reproduced the off-path exclusions for the uniqueness statements. Each positive has its own verifying traversal. The reviewer did not repeat the hours-long traversals. These conclusions count only cases with completed audits, even where an earlier search already suggested a first move. Next check the other direction of the 18/28 pair in B.
+
+### One interruption of the initial star in all orders
+
+The [signed symmetry argument](starinterrupt.md) gives a win for Bob for every order from six onward when Alice makes at most one interruption of the initial star before it fills. The leaf game is unrestricted. If the leaf game in odd order favors the first player, Bob starts it instead of taking the final spoke. He charges that spoke to Alice. An exchange at the last two or three moves rules out the all-zero score vector, supplying a negative score large enough to cover the center.
+
+An adversarial reviewer checked the sign cases, endgame exchange and the simulation with a conceded spoke. We have specified both possible colors of the last real spoke, and the two ways the partial involution can fail. The [checks](starinterrupt.py) illustrate the proof. They include 311,877 continuations and 691,793 simulations of the concession. The proof uses no bound on the number of vertices. Next handle a second interruption aimed at an edge joining partners, or change the symmetry before that edge is played.

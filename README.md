@@ -16,6 +16,8 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
+For all orders from six onward, Bob wins (iii) if [Alice interrupts the initial star at most once](starinterrupt.md) before it fills. Her later play is unrestricted. A signed symmetry of the game on the remaining vertices is sufficient for the argument.
+
 Two general results delimit possible strategies in (iii). In some [legal positions for every order from nine onward](witnesses.md), Bob wins but needs $`\lfloor(n-1)/2\rfloor`$ possible witnesses if he is to designate them immediately. A separate [conditional obstruction](four.md) applies to using a hypothetical first-player win on a smaller clique when adding four vertices.
 
 ### Part (iii) at order 18
