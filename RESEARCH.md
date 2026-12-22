@@ -298,3 +298,7 @@ The generator reproduced the same 54,865,342 uncompressed bytes. The first verif
 ### Generalization in progress
 
 The joint criterion holds with a parity-compatible threshold $t$ and $2t-1$ extra blue incidences in any order. The missing claim is that Bob can attain it, or a suitable alternative, in every order. Transferring a marked win gives ordinary wins, so the implication alone cannot be iterated. The [exterior obstruction](exterior.md) excludes a direct repetition keeping the same marked core and crossing bounds. A preliminary search with a smaller, nine-vertex core charged twice did not produce a win. The next test is the marked eleven-vertex game for order fifteen. Try thresholds two and four and allow the threshold as well as the pair to depend on the history. Failure of a restricted search gives no verdict on the original game.
+
+### Publication of the order-fourteen proof
+
+We downloaded the [public revision](https://github.com/srfahd/erdos-778/tree/126fc44f7c9325b45bcf58f30074c81989bf3631) without authentication. All 93 tracked files matched. Both strategy readers, the transfer enumeration and the small-board minimax tests passed on that copy. The mathematical notation in seven updated pages was checked with GitHub's rendered output and MathJax. Erdős Problem a Day acknowledged the [partial submission](SUBMISSION8.md) on 22 December 2026 under **457kf8**. An external verdict is pending.

@@ -23,7 +23,7 @@ sh check_joint.sh
 sh check_joint.sh audit
 ```
 
-The first order still unclassified here is 15. The joint target criterion and demand reduction work in all orders. We do not know how to achieve the criterion in general.
+The [order-fourteen submission](SUBMISSION8.md) is in the review queue under **457kf8**. The first order still unclassified here is 15. The joint target criterion and demand reduction work in all orders. We do not know how to achieve the criterion in general.
 
 ### Earlier approaches at order 14
 
