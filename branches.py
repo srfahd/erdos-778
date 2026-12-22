@@ -154,6 +154,13 @@ def main(work):
         assert board(p) == board(star + (k, "16", i))
         assert "13" not in spokes
         run(work / "auditRed", stream("alt" + i + k), *p, "13")
+    both = star + ("26", "16", "67")
+    assert board(both) == board(star + ("67", "16", "26"))
+    run(work / "auditRed", stream("alt2667"), *both, "17")
+    others = "04 05 07 08 13 14 15 18 23 24 25 27 28 37 38 45 47 48 57 58 78".split()
+    weights_d = sizes(both, ["89"], others + ["17", "46"])
+    assert weights_d["17"] == weights_d["46"] == 1
+    assert sum(weights_d[t] for t in others) == 28
     for i in ("16", "46"):
         assert board(star + (i, "26", "67")) == board(E + ("03", "26", i))
     print("D guaranteed wins", 34 * 32 - 3, "of", 34 * 32)

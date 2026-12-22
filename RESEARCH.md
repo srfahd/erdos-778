@@ -553,3 +553,34 @@ c++ -O3 -std=c++17 switchT.cpp -o "$work/direct"
 ```
 
 These two exploratory runs are expected to return a nonzero exit code. The [manifest of additional blue subtrees](continuations.txt) contains only verified results.
+
+### The four remaining edges at 6
+
+After D followed by 03 and 89, the defense 67 loses to 26 as in E03. The first alternative 16 left 26, 46 and 67 outside a short strategy. After any two more spokes leaving a single free edge at 6, the initial plan was to claim that edge on the next blue turn. This fails completely. The [six red streams](responses.md#when-bob-has-to-leave-vertex-6) cover all 24 orders. The fastest way to reproduce the positive proofs is through the public streams. To regenerate, for example, the largest isolated case, one can use the following commands.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 makeRed.cpp -o "$work/make"
+c++ -O3 -std=c++17 auditRed.cpp -o "$work/read"
+"$work/make" "$work/test" 34 56 35 68 06 69 36 03 89 26 16 67 46
+"$work/read" "$work/test" 34 56 35 68 06 69 36 03 89 26 16 67 46
+```
+
+For the three triples with 16 in the middle, a depth-five search with budget 30,000 failed to prove that all non-spokes lose. A second red move really does win in each case. With blue 26 and 67, 13 failed but searching without the last spoke gave 17. The opening byte 71 in that proposal represents red 17. We removed it and checked the rest starting after 17. The independent verification checked 842,025 blue responses. A second reviewer checked the transpositions, alternatives and orbit sizes. The last two prefixes have exactly two winning replies. The other four nonunique cases have at least two.
+
+The verifiers do not rely on the search budgets. In particular an unresolved answer to the unrestricted blue search after 89 gives no additional red claim. The following are reproducible exploratory searches at the remaining roots. They can require hours and substantial memory. No assertion relies on their termination.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 -DBLUE_ADVICE switchT.cpp -o "$work/pn"
+c++ -O3 -std=c++17 redT.cpp -o "$work/red"
+"$work/pn" --after "34 56 35 68 06 69 16 08 18 19" 89
+for edge in 18 26 36
+do
+  "$work/pn" --after "34 56 35 68 06 69 16 08 89 67" "$edge"
+done
+"$work/pn" --after "34 56 35 68 06 69 36 03" 89
+"$work/red" B28 B18
+```
+
+**Next step.** The previous plan to rescue A with extra time or by changing the target is impossible. In X try 28 and resolve the only red candidate 18, avoiding a second choice from the remaining pair 16,26. If this fails, move the change back to Bob's reply to 67 in the preceding round. In B, 18 followed by 28 remains the critical line for the policy used in the count. In C split the four remaining cases by blue responses before searching. In D try a move away from 6 after 16 and each of 26, 46 and 67. A win at 34 would still leave the opening 03. The full-game order 16 and the third question in general remain unresolved.

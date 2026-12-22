@@ -168,7 +168,11 @@ Only the set of two blue spokes matters once all four have been played. Here are
 | 26, 67 | 16, 46 | 46 |
 | 46, 67 | 16, 26 | 26 |
 
-The files `iso` followed by the two blue edge labels give the red strategies. The verifier checks them with Bob to move after the last spoke. The entries in [the manifest](five.txt) starting with `d` and six digits give blue strategies on the 29 alternative last red edges for the indicated triples. The [driver](branches.py) checks all transpositions of the red and blue orders and verifies the 18 uniqueness statements. For two blue pairs, 26 with 46 and 46 with 67, when the first red spoke is 16, Alice can win by playing **13** instead of completing the star. The `alt2646` and `alt4667` streams prove these four cases of nonuniqueness. This leaves two orders with no uniqueness conclusion.
+The files `iso` followed by the two blue edge labels give the red strategies. The verifier checks them with Bob to move after the last spoke. The entries in [the manifest](five.txt) starting with `d` and six digits give blue strategies on the 29 alternative last red edges for the indicated triples. The [driver](branches.py) checks all transpositions of the red and blue orders and verifies the 18 uniqueness statements. For two blue pairs, 26 with 46 and 46 with 67, when the first red spoke is 16, Alice can win by playing **13** instead of completing the star. The `alt2646` and `alt4667` streams prove these four cases of nonuniqueness. For the remaining two orders, 26 16 67 and 67 16 26, the winning red moves are **exactly 17 and 46**. The first is certified by `alt2667` and the second by `iso2667`. To exclude every other move, interchange 8 and 9 and verify the following 21 representatives for Bob. Thus there are 18 prefixes with a unique winning move and six with at least two.
+
+```sh
+"$work/pn" --after "34 56 35 68 06 69 36 03 89 26 16 67" 04 05 07 08 13 14 15 18 23 24 25 27 28 37 38 45 47 48 57 58 78
+```
 
 After a first blue 16 the blue stream `d8916` excludes all 29 red moves away from 6. We do not decide whether a red spoke wins against arbitrary play from there.
 
