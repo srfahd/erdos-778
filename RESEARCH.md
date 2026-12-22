@@ -1,6 +1,6 @@
 # Erdős 778 · Research log
 
-**Current status.** A computer-assisted proof for review now covers the entire second question of Erdős 778, for every integer greater than three. The [proof index](README.md) lists all ranges. In (iii), [adaptive play](adaptive.md) now gives Bob every order from 4 through 13. At order 14 a [score bound](cap.md) restricts losses by one strategy to three profiles. The winner there remains open. There are also partial results on density and restrictions on fixed replies for the one-edge-each games. The final sections below record the remaining obstacles. The following entries are chronological.
+**Current status.** A computer-assisted proof for review now covers the entire second question of Erdős 778, for every integer greater than three. The [proof index](README.md) lists all ranges. In (iii), [adaptive play](adaptive.md) now gives Bob every order from 4 through 13. At order 14 a [score bound](cap.md) restricts losses by one strategy to three profiles. All three [profiles can be forced](profiles.md) against the specified implementation. A [new pairing](repair.md) wins the first branch but [waiting to switch](turn.md) can lose on another. The winner there remains open. There are also partial results on density and restrictions on fixed replies for the one-edge-each games. The final sections below record the remaining obstacles. The following entries are chronological.
 
 ## 2026-12-21
 
@@ -234,3 +234,46 @@ The next concrete computational step is to preserve actual blue degrees at verti
 ### Publication of the order 14 bound and structural results
 
 The site acknowledged the [partial follow-up](SUBMISSION6.md) under **hdh8ca** on 22 December 2026. The external verdict is pending. All 56 files in the [submitted revision](https://github.com/srfahd/erdos-778/tree/6b149c0913869d0b98bec7ea0c5f2a78a76d87b4) matched a fresh public download. On that copy both Python example programs passed and the cap replay finished in 68.64 seconds with a peak resident size of about 632 MB. The order 14 calculation is a sufficient strategy for a conditional score bound only.
+
+## 2026-12-22 · The three profiles on fourteen vertices
+
+Checked the [statement](https://www.erdosproblems.com/778), [tracker](https://erdosproblemaday.com/problem/778), [formalization](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/) and searches on the maximum-degree game, stars and order fourteen. The tracker still describes one-edge-each computations through eight. [Malekshahian and Spiro](https://arxiv.org/abs/2410.18304) and [Cambie and Provoost](https://arxiv.org/abs/2505.03497) remain the starting references for (iii). No priority claim is made.
+
+### Recovering the actual play
+
+The external pairs can be exhausted first so that the ten-vertex comparison is exact. We retained the real scores and identities of the edges discarded by the cap reduction on its first descent. [All three profiles](profiles.md) can be forced under the stated replies, including when Bob chooses the mates at vertex six adaptively. Merely changing the allocation of these six singles cannot win. Replaying all legal continuations from selected roots distinguishes the six bijections from the other nine partitions. A trial rule choosing the smaller edge in a pair inside the complement of the three low-index edges failed. The verified priority for that pair is 86 before 65 before 96.
+
+### A different pairing
+
+The [repair](repair.md) counts the pairs that must have a common endpoint. It uses a last pair of disjoint edges to force one of two groups of vertices to have a sufficiently negative sum. Hall's marriage theorem supplies Alice's obstruction one round earlier. The exploratory code below enumerates assignments of mandatory pairs followed by arbitrary additional pairs. It tries the first nine and ten rounds of the recorded history respectively. All inputs are whole rounds of graph edges with the larger endpoint written first. The program accepts 9 through 22 rounds.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 search_repair.cpp -o "$work/search"
+"$work/search" 107020302140315132824161429243815052
+"$work/search" 1070203021403151328241614292438150525373
+python3 -B repair.py
+```
+
+The first search exhausted 2,552,958 assignments and the second found a repair on attempt 122,349. In general an assignment distinguishes reserved pairs from extra pairs. Several assignments can represent the same pairing. The theorem uses a direct argument.
+
+### Why these ideas have not settled the game
+
+The [second branch](turn.md) shows that the demand solver can select a losing move before it declares its job finished. The trace uses only actual graph edges and records the relevant byte positions. We must screen candidate blue replies before reducing away satisfied vertices. Keeping just the current demands would lose information needed to compare the extreme scores.
+
+We also tried requiring Bob to announce a vertex reaching minus three while preserving a ceiling of three. An unrestricted search for a suitable time to do this did not finish. An experimental two-stage search for a commitment by round ten exceeded 1.3 billion recursive calls to the demand solver including repetitions. The [weighted obstruction](threshold.md) now rules out even a specified convex average and variable threshold up to and including round nine. The [pairing obstruction](hall.md) extends through round twelve for the fixed bounds and a nominated vertex. These deadlines do not rule out more adaptive play. Preliminary attempts to use a smaller core with a preplayed red edge or to steal a strategy by setting aside two red edges did not establish a general transfer. In the latter approach, a unique maximum can coexist with several tied minima, so the two potential continuations cannot simply be identified.
+
+The next concrete step is to search for a blue strategy from the start of the marked game using the two groups in the repair as a stopping rule. Keep the scores and free graph. At candidate nodes, try two disjoint pairs of vertices and reserve their internal edges as one move pair, requiring a negative sum of at most minus four on whichever side receives blue. Where this fails, expand all red moves and seek other blue replies, including ones that can give up the cap if the signed comparison still holds. In particular use both concrete branches as regression tests. Even a negative answer for this marked game would leave the original game on fourteen vertices open.
+
+### Checks for this stage
+
+```sh
+sh check_cap.sh
+python3 -B repair.py
+sh check_switch.sh
+sh check_turn.sh
+sh check_threshold.sh
+sh check_hall.sh
+```
+
+Separate AI reviewers tested the reachability of the profiles, the strategy files and the mathematical leaf rules. The profile check now includes every tie-breaking choice, and the generator rejects incomplete records. Independent enumeration checked all 58,212 allowed exterior colorings and the 84 adaptive choices on the six singles. We made the role of the root lists explicit. We clarified that the score ceiling concerns final scores, since a temporary score of four can occur between a red move and a blue reply. Another reviewer obtained the same twenty outcomes on the second branch by minimax using the original fourteen-vertex degrees.

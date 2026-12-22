@@ -23,6 +23,18 @@ sh check_cap.sh
 python3 -B cap_examples.py
 ```
 
+**All three profiles occur against the specified implementation.** [The profile strategies](profiles.md) give Alice her choice and determine how long Bob can follow the old pairs on one branch. A [new pairing](repair.md) wins that branch for Bob from round ten, the earliest possible switch to a pairing that also maintains the cap. A [different branch](turn.md) shows that the last certified reply can already be too late to change strategy. We classify all twenty options at that decision.
+
+From the start of the ten-vertex game, [two certificates](threshold.md) force either a breach or three high scores and rule out committing to a threshold and a weighted average through round nine. A [third certificate](hall.md) rules out a pairing with a prescribed negative target and the stated bounds through round twelve. These are restrictions on particular approaches to finding a strategy.
+
+```sh
+python3 -B repair.py
+sh check_switch.sh
+sh check_turn.sh
+sh check_threshold.sh
+sh check_hall.sh
+```
+
 [An exterior game lemma](exterior.md) characterizes when adaptive exterior responses can meet fixed coordinate bounds. It also rules out a direct induction on the marked game with an untouched core. [An early commitment obstruction](rows.md) lets Alice defeat strategies that choose the core too early under the stated crossing guarantees. Both results have mathematical proofs. Run `python3 -B exterior_examples.py` for illustrative finite checks.
 
 ### Checking the one-edge-each results
