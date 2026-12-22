@@ -697,3 +697,15 @@ sh check_preload.sh stored
 ```
 
 The outstanding position is `01/02 13/12 03/23 45`. The question is whether Bob can handle the already completed four vertices and Q13 together. One candidate plan is to split every row of four crossing edges and play Q13 independently. Another is to play a crossing edge and delay withdrawals until after the next interruption. The alternative five-position reduction remains available.
+
+### Changing an answer in C
+
+The [complete refutation](c89.md) after `C 08 89 67 18` covers all 31 legal blue choices. This forces Bob to change the move 67 after C 08 89 if he is to win. Alice has a unique win with 36 after `C 08 89 67 18 17` and with 78 after `C 08 89 67 26 18`. After `C 08 89 67 36` nine blue moves still lie outside the refutation. No claim is made for all of C.
+
+Two search changes helped. A red joint objective can already be useful when both current scores are one short of the desired threshold. A blue continuation may succeed after a temporary failure of a fixed bound at three. Neither change alters the logical verification rules. The red searches and checking passes were run in groups. The independent reviewer checked coverage including the transpositions, regenerated both streams and replayed them with both readers, ran the direct cases and the four adaptive blue proofs, and reran six of the longer adaptive red checks. The new [combined driver](checkC.py) verifies coverage from fresh runs instead of depending on earlier logs. Its quick mode leaves out adaptive red checks.
+
+```sh
+python3 -B checkC.py
+```
+
+The next target for this separate line is a replacement for 67, or a proof that the position before that move is already lost. In particular swapping 15 and 17 in a later line does not avoid the red victory.

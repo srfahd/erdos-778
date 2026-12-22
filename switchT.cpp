@@ -73,7 +73,11 @@ struct S : T {
     m must = 0;
     EACH(i, act) {
       int d = 3 - slack(i), f = pc(g[i]);
+#ifdef FLEX_BLUE
+      if (blue && d > 5)
+#else
       if (blue && d > 4)
+#endif
         must |= 1u << i;
       if (blue)
         w[i] = d < 0    ? 15000 - d * 8000 - f
@@ -97,18 +101,35 @@ struct S : T {
   }
   bool search(bool quick = false) {
     ++openCalls;
-    if (!staticCheck()) {
-      if (!wide())
+    bool normal = staticCheck();
+    if (!normal) {
+      if (wide()) {
+        positive.insert(position());
+        return true;
+      }
+#ifdef FLEX_BLUE
+      // Continue through selected positions with no immediate cap at
+      // three. These bounds restrict the search alone.
+      int edges = 0, lo = 10, hi = -10;
+      EACH(i, act) {
+        edges += pc(g[i]);
+        lo = min(lo, 3 - slack(i));
+        hi = max(hi, 3 - slack(i));
+      }
+      edges /= 2;
+      if (quick || edges < 20 || lo > -3 ||
+          (lo > -4 && hi > 3 && edges < 24) || hi > 5)
         return false;
-      positive.insert(position());
-      return true;
+#else
+      return false;
+#endif
     }
     Key k = position();
     auto &ref = table[hashkey(k.a, k.b) >> (64 - width)];
     int v = ref.get(k.a, k.b);
     if (v != -1)
       return v;
-    if (!narrow()) {
+    if (!normal || !narrow()) {
       if (quick)
         return false;
       Move red[45];
@@ -311,11 +332,15 @@ int main(int argc, char **argv) {
   bool complete = true;
   for (int arg = first; arg < argc; arg++) {
     string red = argv[arg];
-    assert(red.size() == 2 && red[0] != red[1] &&
+#ifndef CHOOSE_REPLY
+    assert(red.size() == 2);
+#endif
+    assert((red.size() == 2 || red.size() == 4) && red[0] != red[1] &&
            red.find_first_not_of("0123456789") == string::npos);
     Board r = h;
     r.play(red[0] - '0', red[1] - '0', 1);
 #ifdef BLUE_ADVICE
+    assert(red.size() == 2);
     int mv = proposed(r);
 #else
     S s;
@@ -324,7 +349,16 @@ int main(int argc, char **argv) {
       s.g[k] = r.a[k];
       s.D[k] = (countBits(r.a[k]) + r.s[k] - 3) / 2;
     }
-    int mv = s.choose();
+    int mv;
+    if (red.size() == 4) {
+      // Optionally prescribe the first blue answer along with the red edge.
+      int u = red[2] - '0', v = red[3] - '0';
+      assert(u != v && r.freeMove(u, v));
+      s.move(u, v, 1);
+      mv = s.search() ? 10 * u + v : -1;
+    } else {
+      mv = s.choose();
+    }
 #endif
 #ifdef BLUE_ADVICE
     openCalls = calls;

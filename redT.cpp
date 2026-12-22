@@ -38,7 +38,13 @@ struct R : G {
   }
   bool redFixed(int *goal = nullptr) {
     int mx = *max_element(s, s + 10);
+#ifdef EQUAL_RED
+    // A joint objective can already work at (t-1,t-1) when the
+    // internal edge has gone. Neither endpoint has to reach t yet.
+    for (int t = 3; t <= min(mx + 1, 5); t += 2) {
+#else
     for (int t = 3; t <= min(mx, 5); t += 2) {
+#endif
       Q q;
       q.act = 1023;
       for (int i = 0; i < 10; i++) {
@@ -48,7 +54,11 @@ struct R : G {
       if (!q.staticCheck())
         continue;
       for (int i = 0; i < 10; i++)
+#ifdef EQUAL_RED
+        if (s[i] >= t - 1) {
+#else
         if (s[i] >= t) {
+#endif
           C h = q;
           h.D[i] += t - 1;
           if (h.staticCheck() && h.win()) {
@@ -79,7 +89,12 @@ struct R : G {
         must |= 1u << i;
       if (d >= 3)
         hi |= 1u << i;
+#ifdef EQUAL_RED
+      f[i] = d <= -4   ? 99000
+             : d <= -2 ? 12000
+#else
       f[i] = d <= -2   ? 12000
+#endif
              : d == -1 ? 6700
              : d == 3  ? 42000
              : d == 2  ? 9200
@@ -94,7 +109,11 @@ struct R : G {
     }
     EACH(i, 1023) EACH(j, g[i] & ((1u << i) - 1)) {
       unsigned pair = (1u << i) | (1u << j);
+#ifdef EQUAL_RED
+      if (red && must && !((must | hi) & pair))
+#else
       if (red && (must & ~pair) && !(hi & pair))
+#endif
         continue;
       ch[n++] = {f[i] + f[j] + pc(g[i]) + pc(g[j]), int(i), int(j)};
     }
@@ -127,7 +146,12 @@ struct R : G {
           return true;
     }
 #ifdef LOW_RED
+#ifdef EQUAL_RED
+    int lo = *min_element(s, s + 10);
+    if (lo < -4 || (lo == -4 && s[h] < 4))
+#else
     if (*min_element(s, s + 10) < -3)
+#endif
 #else
     if (*min_element(s, s + 10) < -2)
 #endif
