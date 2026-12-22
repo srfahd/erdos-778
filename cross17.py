@@ -1,4 +1,4 @@
-"""Independent finite attack for m=13 under the row guarantee in cross17.md."""
+"""Finite row attacks in cross17.md and nine17.md."""
 
 from functools import lru_cache
 from itertools import permutations
@@ -21,7 +21,7 @@ def add(a, b):
 
 
 def wins(d):
-    return max(d) >= 10 and max(d) + min(d) > 0
+    return max(d) >= TARGET and max(d) + min(d) > 0
 
 
 @lru_cache(None)
@@ -55,9 +55,11 @@ def attack(rows, scores, special):
 
 
 if __name__ == "__main__":
-    for special in (None, 0, 1, 2, 3):
-        if not attack(13 if special is None else 12, frozenset([START]), special):
-            raise ValueError(f"Attack failed with special column {special}")
-        print("Exterior maximum at least 10 and strict win, special column", special)
-        attack.cache_clear()
-        finish.cache_clear()
+    for n, TARGET in [(13, 10), (9, 8)]:
+        for special in (None, 0, 1, 2, 3):
+            attack.cache_clear()
+            finish.cache_clear()
+            rows = n if special is None else n - 1
+            if not attack(rows, frozenset([START]), special):
+                raise ValueError(f"Attack failed with special column {special}")
+            print(n, "rows, strict win, maximum at least", TARGET, "special column", special)

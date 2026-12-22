@@ -757,3 +757,22 @@ python3 -B reply46.py
 ```
 
 Next investigate play at 06, especially 67 with simultaneous withdrawals and 46 with a delayed choice of pairs.
+
+### One marked eleven and two restrictions
+
+The [simultaneous withdrawal](common11.md) after 06/67 assigns scores to groups instead of removing pairs in sequence. A win on eleven with the opening red 01, a bonus of two at 0 and Alice next would now suffice. The second earlier position under the 46/12 rule also reduces to that game, independently of the direct win after 46/16. The verification covered 220, 220 and 990 labelings. An initial finite-horizon search did not settle the marked eleven.
+
+A different route via 06/56 07/05 78/79 results in two marks on the nine if Bob uses the specified 42 splits. [Alice wins against that strategy](double9.md). Separately in the earlier completed four-vertex clique, Bob cannot guarantee two blue edges on even [nine specified rows](nine17.md). An independent reviewer enumerated the row outcomes by a second method, verified all 42 splits and the mixed splits, and ran both fixed-demand checks with undefined-behavior checks. The counters in the two nine-vertex programs count opposing moves for which a successful answer was found.
+
+```sh
+python3 -B common11.py
+python3 -B cross17.py
+work=$(mktemp -d)
+for name in floor9 double9
+do
+    c++ -O3 -std=c++17 "$name.cpp" -o "$work/$name"
+    "$work/$name"
+done
+```
+
+The next target is still 06 after `01/02 13/14 03/23 15/45 16/12`. Keep the 11-vertex game as an alternative while trying to avoid the two-mark game on the nine.

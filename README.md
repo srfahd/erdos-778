@@ -20,13 +20,13 @@ Two general results delimit possible strategies in (iii). In some [legal positio
 
 ### Part (iii) at order 17
 
-A win for Bob after **`01/02 13/14 03/23 15/45 16/12 06`** would settle order seventeen. The [withdrawal tables](after15.md) cover all other moves up to relabeling when combined with the [new response in the 46 branch](reply46.md). This last position remains unresolved here.
+A win for Bob after **`01/02 13/14 03/23 15/45 16/12 06`** would settle order seventeen. The [withdrawal tables](after15.md) cover all other moves up to relabeling when combined with the [new response in the 46 branch](reply46.md). It is enough to prove a win in [one marked eleven with a red edge](common11.md). Neither of these two positions is settled here. A further attempt on nine ran into a [strict win for Alice with two marked vertices](double9.md).
 
 One [sufficient position for order seventeen](close17.md) is `01/02 13/14 03/23 15`, with Bob to move. The opening tables cover 120 of 134 second red moves. A single type remains at the second, third and fourth turns in succession, with 14, one and twelve choices respectively.
 
 A different [single remaining position](single17.md) would suffice for order seventeen. After `01/02 13/12 03/23` and a red edge avoiding these four vertices Bob has the next move on 129 free edges. This strategy uses the [two auxiliary wins on thirteen and fifteen vertices](q13.md).
 
-In this position Bob [has to allow a red majority in some row](cross17.md) of four crossing edges. The proof holds with any core of order at least thirteen in place of the thirteen here.
+In this position Bob [has to allow a red majority in some row](cross17.md) of four crossing edges. The proof holds with any core of order at least thirteen in place of the thirteen here. At order seventeen, [even nine guaranteed rows suffice for Alice](nine17.md).
 
 An alternative [five-game reduction](seventeen.md) gives sufficient conditions on eleven vertices. They include a triangle, path and star of three red edges with Bob to move, plus two interruptions when the [center has score four](high17.md). In the last two of these games [an immediate pair withdrawal fails under two stated guarantees](withdraw17.md), whatever move Bob chooses. We do not yet have a general win for this order.
 
