@@ -89,7 +89,7 @@ The following table continues exactly the exceptional rows. At 05/06 use 67 as r
 
 At round four the bound is $12+8\cdot2+4\cdot3+6\cdot2=52$ out of 54,720. At round five it is $12+8\cdot2\cdot34+4(2\cdot34+2)+6\cdot2\cdot34=1244$ out of 1,860,480. For this last count the 34 possible fifth moves are all charged when we stop after the fourth red move.
 
-The third row followed by red 36 equals the fourth followed by red 06 by commuting two red moves. Using the listed symmetries and extending the first and fourth rows where indicated leaves at most **five positions with Bob to move**. Take the second row followed by 16, the third by 16 or 36, the fifth by 06 and the sixth by 06. This is a sufficient list, with no assertion of necessity. A [further calculation](five.md) proves that 64 of the 171 blue replies across these five positions lose to Alice. It also gives conditional deadline bounds for the others.
+The third row followed by red 36 equals the fourth followed by red 06 by commuting two red moves. Using the listed symmetries and extending the first and fourth rows where indicated leaves at most **five positions with Bob to move**. Take the second row followed by 16, the third by 16 or 36, the fifth by 06 and the sixth by 06. This is a sufficient list, with no assertion of necessity. A [further calculation](five.md) proves that 64 of the 171 blue replies across these five positions lose to Alice. It also gives conditional deadline bounds for the others. A [later result](responses.md) shows that the second row followed by 16 is a win for Alice and improves the coverage counts.
 
 ### After 03/04
 

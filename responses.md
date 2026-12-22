@@ -1,0 +1,159 @@
+# Changing the target after 34 in the triangle game
+
+Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
+
+This is a computer-assisted partial result on [Erdős 778(iii)](https://www.erdosproblems.com/778). We analyze [the five positions](five.md) left by one policy on the [34 opening](triangle.md#4-going-beyond-the-exceptions). The game here is **T**. The implication from T to the complete graph on sixteen vertices in [the reduction](sixteen.md) goes only in the direction of a blue win.
+
+In T, start with all edges on vertices 0 through 9 available except 01, 02 and 12. Scores start at two on 0 and 1, zero elsewhere. Alice takes one free edge in red and Bob one in blue, alternately. The score change is plus one at both red endpoints or minus one at both blue endpoints. Write $d$ for current and $D$ for final scores. There are 21 rounds. The final scores are odd. Alice wins if and only if $\max D+\min D>0$.
+
+Each row starts with **34/56**. A slash separates a red move from its blue answer. The last red edge leaves Bob to move.
+
+| Position | Continuation after 34/56 |
+| --- | --- |
+| X | 05/06 67/68 69 |
+| A | 05/06 67/68 69/26 16 |
+| B | 57/68 69/26 16 |
+| C | 35/68 06/69 16 |
+| D | 35/68 06/69 36 |
+| E | 35/68 36/69 89/67 06 |
+
+## 1. Adaptive red targets
+
+Alice can postpone her choice until after any of her moves. At that time, for an odd $t$ equal to three or five, either of these simultaneous guarantees suffices for victory.
+
+* One vertex finishes at least $t$, and each other vertex at least $2-t$.
+* Two named vertices have sum at least $2t-2$, and each other vertex finishes at least $2-t$.
+
+In the second case the two odd scores cannot both be at most $t-2$. If the minimum belongs to the pair, its partner gives a strictly positive sum. Otherwise the maximum plus the minimum is at least two. The first case follows directly.
+
+With $f_i$ incidences still free, the base number of further red incidences required is $(f_i-d_i+2-t)/2$. For a single target add $t-1$ there. For a pair add $2t-3$ to the sum of the two base demands. Equivalently, use the responding player's slack, the number of free incidences less twice the required number. This gives $d_i+t-2$ outside the target, $d_i-t$ on a single target, and $d_i+d_j-(2t-2)$ on the contracted pair. If the internal edge is free, grant it to Bob, subtracting two from that last slack. The simulation permitting this pessimistic reservation and the cancellation of doubled incidences are proved in [the fixed-game rules](joint.md#3-operations-used-in-the-certificate). These are sufficient conditions. No bound on intermediate scores or restriction on Bob's moves is used to infer a red win.
+
+## 2. A and B
+
+A and B have identical scores $(2,3,-1,1,1,0,-1,1,-1,1)$, with different free graphs. In either position let Bob take 18 or 28. Unless Alice takes the other immediately, Bob does so. He can then force
+
+```math
+D_2+D_8\le -4,\qquad D_i\le 3\quad (i\ne 2,8).
+```
+
+This wins by the blue [joint criterion](joint.md#1-the-two-vertices-can-share-a-target). The [two checks](offAB.cpp) test all 31 intervening moves in A and 33 in B. Holding the intervening edge fixed, exchanging the order of the blue moves gives exactly the same state.
+
+**Alice wins A against unrestricted play.** In particular neither of Bob's two choices above rescues the position. After 18 her unique winning reply is 28, and after 28 it is 18. The two separate strategies for Bob in [the earlier dichotomy](five.md) therefore cannot in general be combined even when he can change his mind about the threshold or the witness throughout play.
+
+Here is the complete first layer of the red strategy in one run. The exchanges of 3 with 4 and of 7 with 9 independently preserve both free edges and scores. Transport each answer by the permutation transporting the blue edge. The orbit sizes in the table sum to 33.
+
+| Blue representatives | Respective orbit sizes | Red answer |
+| --- | --- | --- |
+| 07, 08, 27, 28, 79, 89 | 2, 1, 2, 1, 1, 2 | 18 |
+| 03, 35, 38, 37, 57, 58, 17 | 2, 2, 2, 4, 2, 1, 2 | 18 |
+| 25 | 1 | 15 |
+| 36 | 2 | 46 |
+| 23 | 2 | 13 |
+| 13, 18 | 2, 1 | 28 |
+| 15 | 1 | 58 |
+
+The [red verifier](redT.cpp) checks the descendants by induction on the free edge count. Its search suggests one red edge and, optionally, one fixed objective. The checking procedure `audit` constructs its own board from the prefix, checks the edge with `Board::play`, then verifies a fixed objective using Section 1 or recursively checks **every** legal blue move. Without a verified objective it requires a nonempty reply set. This permits any blue strategy, even one that never selects a threshold. A failed search is inconclusive.
+
+Open checking uses a leading one, six bits per score shifted by 32 and all free-edge bits in one ordering. At most 106 bits are used. Verification compares the full key and records success only after the subtree passes. The number of free edges fixes the turn. Scores in the fixed phase are instead slacks. The [margin solver](replay15.cpp) verifies simultaneous demands by the [fixed-game procedure](fifteen.md), with the player roles exchanged. It uses no outcomes from the demand solver in the search. An open score need not have slack parity, so only edges with **distinct** endpoints are permitted until the change to slacks.
+
+In particular, in X if Bob chooses 26, Alice must answer 16 to win. This gives A. The other 33 legal red answers lose by [the earlier certificate](certificates/triangle/d056769.xz). In X after blue 16 only 26 can work for Alice, and after blue 28 only 18 can work. Each exclusion is checked in the same way, using the new streams x16 and x28.
+
+There is a further restriction in X. Suppose Bob opens one of the pairs 16 and 26, or 18 and 28, and Alice immediately takes the mate. Then Bob loses if he opens the remaining pair. Indeed Alice takes that mate too. Only the scores at 1 and 2 can depend on the orientations. They are $(4,-2)$, $(2,0)$ or $(0,2)$. The first two cases are A followed by blue 28 and red 18, or by blue 18 and red 28. The third is the second after exchanging 1 and 2, which now have identical free neighborhoods.
+
+## 3. C, D and E
+
+A blue policy wins against at least **1,068 of 1,088** ordered red histories of length two from C and **1,083 of 1,088** from D. In E it wins against at least **30 of 32** next red moves. A covered history includes a win against all subsequent red moves. There is no assumption of random play.
+
+In C start with blue 08. Of the 34 next red moves, 26 have full continuations in the root certificate. For the other eight use the following table.
+
+| Fifth red | Blue | Sixth red left open |
+| --- | --- | --- |
+| 36, 58, 78 | 18 | None |
+| 18 | 19 | 09, 36, 39, 49, 89 |
+| 28 | 18 | 38, 48, 89 |
+| 38 | 36 | 18, 26, 46, 67 |
+| 48 | 46 | 18, 26, 36, 67 |
+| 89 | 67 | 18, 26, 36, 46 |
+
+There are $5+3+4+4+4=20$ remaining histories. In D start with blue 03. There are five exceptions to the root certificate, of which 39 and 79 follow from 38 and 78 by exchanging 8 and 9.
+
+| Fifth red | Blue | Sixth red left open |
+| --- | --- | --- |
+| 38 or 39 | 67 | None |
+| 78 or 79 | 16 | 26 |
+| 89 | 67 | 16, 26, 46 |
+
+In the last row the resulting state is exactly E followed by blue 03. Only the order of moves of each color differs. The total is $2+3=5$. In E itself choose blue **37** instead. The only exceptions are 07 and 16.
+
+Two subsequent positions admit a sharper conclusion. In E after blue 37 and **16/17**, the unique winning red move among 30 is **07**. After that move and blue **03**, the unique winning red move among 28 is **27**. At the second position we can equally well use the move order 07/03 16/17. A red proof on the indicated move and a blue proof on every alternative establish each uniqueness statement. After 16 the exchange of 0 and 1 also excludes blue 07. These are local statements about specific choices by Bob.
+
+### Restricting the reply after E, blue 37 and red 16
+
+There are 31 legal blue edges. The exchanges of 0 with 1 and 8 with 9 are now independent symmetries. The representatives 03, 04, 05, 24, 25, 26, 27, 28, 38, 45, 46, 47, 48, 57, 58, 78 all give red wins. Together with 07 and 17 above they leave only **08, 09, 18, 19, 23** unclassified. The program `branches.py` checks the orbit partition only for this step. The two commands below prove the red wins on the listed representatives. The `LOW_RED` switch lets the search continue at a current minimum of minus three. The second traversal has no such restriction.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 -DLOW_RED redT.cpp -o "$work/low"
+"$work/low" E371624 E371625 E371626 E371628 E371638 E371645 E371646 E371648 E371658 E371627 E371647 E371657 E371678
+"$work/low" E371603 E371604 E371605
+```
+
+### Combining the continuations
+
+Per initial red 34, follow the earlier strategy until [the five positions](triangle.md#4-going-beyond-the-exceptions). Choose 18 in A and B, 08 in C, 03 in D and 37 in E. Use the indicated blue strategies wherever they apply. In B after the one exceptional fifth red edge use the fallback strategy from B followed by blue 18, charging all 32 sixth edges to the gap. In A the exceptional sixth edge already wins for Alice in T. Use the fallback from A followed by blue 18 to control the size of the loss. In the other gaps use the fallback from just before the sixth red edge. These fallback ceilings are verified separately, so a player need only choose between the fallback and a winning strategy after seeing the next red move.
+
+| Position | Weight | Gaps at fifth red per copy | Gaps at sixth red per copy |
+| --- | ---: | ---: | ---: |
+| A | 12 | 1 | 1 |
+| B | 12 | 1 | 32 |
+| C | 8 | 5 | 20 |
+| D | 16 | 3 | 5 |
+| E | 8 | 1 | 2 |
+
+Here D has weight eight from 06 followed by 36 and another eight from the reverse order, including exchanges of 0 and 1. E comes from the two choices after 89/67, with weight four each. These are upper bounds of **120** gaps through the fifth red move and **652** through the sixth, out of 1,860,480 and 59,535,360 histories per initial 34. This improves the coverage bound while identifying a forced loss of this policy. For example, Alice can choose the moves leading to A and then use Section 2.
+
+## 4. A later adaptive deadline
+
+Count rounds from the start of T. In each of A through E, no strategy can guarantee a [commitment](delay16.md) by the end of round twelve. The threshold, witness type and vertices may all depend on the play up to commitment. This excludes every positive odd threshold. For B through E this still leaves strategies that defer the choice longer or win without such a commitment. For A, Section 2 supersedes the deadline result.
+
+The 64 discarded replies already lose by [the five-position test](five.md). For the other 107 replies use the [earlier counterstrategy test](delay16.md#1-necessary-conditions), now allowing the minimum at Alice's turn to reach minus three. If she needs to play on, her recorded edge restores the minimum to at least minus two. Hence after each possible blue reply the minimum is again at least minus three. Scores of four are handled [as before](delay16.md#2-handling-a-score-of-four), with an independent check of the winning red demands at every early breach.
+
+For the other positions, the star and crossing sweeps still rule out all thresholds at least five. The old test at one applies unchanged. At three, the checker verifies that every pair has current sum at least minus four. Thus the only possible commitments use a single vertex at minus three or a pair with sum exactly minus four and no free internal edge. Use slack $3-d_v$ at each outside vertex. For a single target use $-3-d_i$. For a pair replace its two vertices by one vertex with slack $-4-d_i-d_j$. Two free crossings to a common neighbor become identical moves. Cancel them with one credit to each player, which preserves all slacks and is exact by the [split argument](split.md#why-the-lower-check-does-not-omit-any-blue-possibility). The remaining neighborhood is the symmetric difference. For each candidate the [necessary conditions on zero and tight vertices](five.md#2-denying-a-floor-of-minus-one) fail, with the two colors exchanged.
+
+The [search](delay16.cpp) proposes red edges. The [second traversal](walk16.h) works on a Boolean edge matrix, recomputes these conditions in slacks, visits every legal blue reply and uses [the separate slack solver](replay15.cpp) at early breaches. The packed keys now shift scores by three, keeping all seven values distinct in three bits. Each checked key includes all 45 free-edge bits. To reproduce, enable assertions.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 -DDEEP16 fiveT.cpp -o "$work/deep"
+for row in A B C D E
+do
+  "$work/deep" "$row" || exit 1
+done
+```
+
+At deadline twelve our five runs checked 14,369,761, 284,773,635, 5,525,895, 58,112,103 and 2,026,933 blue replies respectively after the first specified blue move.
+
+For C and D the exclusion holds through round thirteen, and for E through fourteen. The corresponding runs checked 59,096,354, 352,959,236 and 57,405,642 replies.
+
+```sh
+c++ -O3 -std=c++17 -DDEEP16=13 fiveT.cpp -o "$work/deep13"
+"$work/deep13" C
+"$work/deep13" D
+c++ -O3 -std=c++17 -DDEEP16=14 fiveT.cpp -o "$work/deep14"
+"$work/deep14" E
+```
+
+## 5. Reproduction
+
+Use a 64-bit C++17 compiler with unsigned 128-bit integers, assertions enabled, and Python 3. Allow several GB of memory and tens of minutes for the larger searches. The deadline runs are given above.
+
+```sh
+python3 -B branches.py
+work=$(mktemp -d)
+c++ -O3 -std=c++17 redT.cpp -o "$work/red"
+"$work/red" A07 A08 A25 A27 A28 A36 A79 A89 A03 A35 A38 A23 A37 A57 A58 A13 A17 A15 A18
+```
+
+The [driver](branches.py) checks the orbits in Section 2, the two-edge reply, and the prescribed exceptions and transpositions in Section 3. The [manifest](five.txt) gives the name, maximum additional rounds, generator budget when specified, and the complete prefix before the first restricted red move. Each pair of digits following `except=` excludes only that next red move. The [two readers](triangle.md#5-proof-format-and-reproduction) check all other choices from the [stored files](certificates/five). The driver also verifies a fallback ceiling of three, with one at vertex 2, at the nodes where the above blue policy can still leave a gap.
+
+For the two red continuations in E the [reader](auditRed.cpp) starts just after the proposed winning red move. The number of free edges gives the turn, with Bob to play on an odd count. On the first visit to a nonterminal state a byte of 255 asks the verifier to find and prove a sufficient red objective. Otherwise an optional 254 introduces ten bytes giving a permutation, checked for bijectivity and applied to scores and free edges together. Then a byte of zero instructs the reader to visit every blue edge, or a byte $10i+j$ supplies a legal red edge. Terminal states require a strict red win. Completed states are keyed by scores and adjacency under a common ordering. The two streams checked 3,410,552 and 398,269 blue moves respectively, counting repetitions. The guards in the reader require exhaustion of both streams. The optional generators are [makeT.cpp](makeT.cpp) and [makeRed.cpp](makeRed.cpp).

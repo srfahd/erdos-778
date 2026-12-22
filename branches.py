@@ -133,8 +133,8 @@ def main(work):
     left6 = wa + wb * 32 + wc * missing + wd * 5 + we * len(gaps[e])
     assert (left5, left6) == (120, 652)
     print("Gaps per 34 at moves five and six", left5, left6)
-    checked = "03 04 24 25 26 27 28 38 45 46 47 48 57 58 78".split()
-    other = "05 08 23".split()
+    checked = "03 04 05 24 25 26 27 28 38 45 46 47 48 57 58 78".split()
+    other = "08 23".split()
     pos = e + ("16",)
     sizes(pos, ["01", "89"], checked + ["07"] + other)
     remaining = {relabel(edge, m) for edge in other for m in group(pos, ["01", "89"])}

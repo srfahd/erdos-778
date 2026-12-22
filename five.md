@@ -12,7 +12,7 @@ Use game T and the notation of [the three openings](triangle.md). Each row begin
 | D | 35/68 06/69 36 | 35 | Touch 0 or 3 | 11 |
 | E | 35/68 36/69 89/67 06 | 33 | Touch 0 or 3 | 11 |
 
-**Dichotomy.** Each of the 64 omitted blue moves gives Alice a win in T. After any one of the 107 retained moves Bob can force a maximum of at most three. He can also, separately, force a minimum of at most minus three after that same move. In particular neither Alice's forcing a five nor her maintaining a floor of minus one can settle a retained continuation by itself. Whether Bob can win the comparison there remains open.
+**Dichotomy.** Each of the 64 omitted blue moves gives Alice a win in T. After any one of the 107 retained moves Bob can force a maximum of at most three. He can also, separately, force a minimum of at most minus three after that same move. In particular neither Alice's forcing a five nor her maintaining a floor of minus one can settle a retained continuation by itself. A [subsequent calculation](responses.md) resolves A for Alice and improves the bounds for B through E.
 
 ## 1. Why some blue moves lose
 
