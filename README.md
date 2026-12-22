@@ -16,6 +16,8 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
+Two general results delimit possible strategies in (iii). In some [legal positions for every order from nine onward](witnesses.md), Bob wins but needs $`\lfloor(n-1)/2\rfloor`$ possible witnesses if he is to designate them immediately. A separate [conditional obstruction](four.md) applies to using a hypothetical first-player win on a smaller clique when adding four vertices.
+
 ### Part (iii) at order 17
 
 The [five-game reduction](seventeen.md) gives sufficient conditions on eleven vertices. They include a triangle, path and star of three red edges with Bob to move, plus two interruptions when the [center has score four](high17.md). We do not yet have a general win for this order.
@@ -46,7 +48,7 @@ A [two-round opening](sixteen.md) reduces the remaining question for this strate
 
 The [two-round classification](exterior16.md) applies to all even orders from twelve onward. Under the stated exterior guarantees, a winning strategy exists exactly when Bob wins the marked game on four fewer vertices. Both possible first blue move types are included.
 
-**[Alice wins position A](responses.md)** against all 33 blue moves and all later choices. [Alice can reach A on move 87](lift.md) if Bob follows the indicated opening, even with adaptive exterior replies under its guarantees. Bob needs an earlier change of policy in this line. In B after blue 28 Alice wins uniquely with 18. After blue 18 only red 28 could win. In C and D at most 4 and 3 histories out of 1,088 remain outside the respective blue strategies. **[Bob wins E](responses.md#the-last-branch-after-37)** with 37, meeting 16 by the unique winning reply 23 and 07 by 05. The [commitment obstruction](responses.md#4-a-later-adaptive-deadline) holds through round twelve in B, thirteen in C and D, and fourteen in E.
+**[Alice wins position A](responses.md)** against all 33 blue moves and all later choices. [Alice can reach A on move 87](lift.md) if Bob follows the indicated opening, even with adaptive exterior replies under its guarantees. Bob needs an earlier change of policy in this line. In B after blue 28 Alice wins uniquely with 18. After blue 18 only red 28 could win. In C and D at most 4 and 3 histories out of 1,088 remain outside the respective blue strategies. **[Bob wins E](responses.md#the-last-branch-after-37)** with 37, meeting 16 by the unique winning reply 23 and 07 by 05. In D after 03 and 89 [all four blue moves at 6 lose](d89.md). The [commitment obstruction](responses.md#4-a-later-adaptive-deadline) holds through round twelve in B, thirteen in C and D, and fourteen in E.
 
 ```sh
 sh check16.sh

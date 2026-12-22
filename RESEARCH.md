@@ -664,3 +664,21 @@ The public archive at [ffe9bc4](https://github.com/srfahd/erdos-778/tree/ffe9bc4
 ### Why Bob might have to wait to name his candidates
 
 There is a family of legal positions for every order from nine onward where Bob wins and must keep as many as $`\lfloor(n-1)/2\rfloor`$ possible witnesses available. The [path theorem](witnesses.md) gives the exact number after each round. The construction came from late positions in D. The first example used roughly four vertices per candidate. The new one uses a bipartite graph on cyclically ordered vertices for the opening, bringing the required number down to about two per candidate. These are possible histories with both colors specified. They do not prove that Alice can force them from the start. A separate reviewer checked all four congruence classes. The [independent minimax](verify_witnesses.py) recovers the optimal number for every order from 9 to 16.
+
+### D after 03 and 89
+
+The [spoke classification](d89.md) rules out 16, 26, 46 and 67 for Bob. The adaptive red solver and its second verification pass give a winning response at 6 to each of the four choices. Both blue readers rule out all 116 off-spoke red replies. The independent review checked the reduction of the last case to E and the blue exclusions, and confirmed the proof rules and logs of the red searches. It did not rerun all the red searches. After any blue spoke and any other red spoke, there is a continuation to a five-witness path. A separate minimax confirmed the bounds for all twelve prefixes. Further searches are testing the 29 blue choices that avoid 6. These subgames are no longer required for the win on sixteen.
+
+### Can a first-player win be transferred by four?
+
+The [separate exterior plan](four.md) fails if Alice wins the smaller board of order at least six. A matching opening forces exactly two simultaneous bonuses of two as a possible outcome for any exterior strategy meeting the required sum bound. Alice can simulate a red opening between those vertices even if Bob moves first in the core. The finite examples and all three admissible patterns were independently reviewed. A strategy coupling the exterior play with the inside moves would avoid this particular restriction.
+
+```sh
+python3 -B witnesses.py
+python3 -B verify_witnesses.py
+python3 -B four.py
+python3 -B pathD.py
+sh check_d89.sh
+```
+
+The longer red commands are listed in [the D proof](d89.md). The next target in the unrestricted problem is a uniform treatment of two possible locations of a bonus on eleven vertices after a pair of disjoint red edges on thirteen.
