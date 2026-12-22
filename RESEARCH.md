@@ -516,3 +516,19 @@ For C and D, moving the closure point and changing the pair certifies 1,068 and 
 A reviewer found an error in the count of histories. D arises from 06 followed by 36 as well as 36 followed by 06, with the 0 and 1 interchange in **both** orders. The corrected weights for A through E are 12, 12, 8, 16 and 8. [The driver](branches.py) now derives them by orbit enumeration and tests conservation of the fourth-round count. The bounds on gaps through moves five and six per initial 34 are 120 and 652.
 
 The deadline check at minimum minus three uses the exact cancellation of two equal-incidence moves. It rejects commitments through twelve on all 107 retained first replies. The bounds increase to thirteen in C and D and fourteen in E. At fourteen in C, 08 and 05 survived the relaxed test. Their survival gives no winning strategy. The earlier conclusion that either separate fixed bound can be forced is compatible with a loss on the full comparison.
+
+### An unrestricted red win and an adaptive blue continuation
+
+Alice wins in A against arbitrary play. The final [margin-based verifier](redT.cpp) completed the 19 representatives with 261,033,288 visits and 1,010,894,268 blue choices including repetitions. A separate run with a smaller fixed cache reproduced all totals. The [first moves](responses.md#2-a-and-b) were identical. The blue strategies in `offAB.cpp` and `d056769` give the complementary exclusions needed for uniqueness. In X if Bob tries 16 instead of 26, the demand-based second walk after red 26 checked 916,578,939 blue replies. A third option, blue 28 in X, meets 33 of the 34 red choices. The remaining reply 18 was still unresolved after two billion exploratory calls. A fourth option is to change the reply to 67 in the preceding round.
+
+In E, blue 03 loses to red 26. The verification covered 805,115,187 subsequent blue edges. This rules out the exact same continuation in the D strategy after 03, 89 and 67. After E followed by blue 37 and red 16 the two first red checks excluded blue 07 and 17. Allowing a minimum of minus three in the red search excluded 28 more blue moves in two checking runs with 13,011,776 and 223,207,895 blue moves. Hence 23 is necessary.
+
+After this 23, a first trial with `makeT.cpp` at 15 rounds and budget 5,000 did not find a blue strategy in 191,265,007 calls. A variant with a ceiling of one and joint targets at one also failed. The new [switching experiment](switchT.cpp) makes a concession at a vertex of score four if an immediate larger target works for Bob. It tries a pure ceiling of one, single witnesses and pairs as the position changes. A first replay relying on stored child labels alone stopped on a missing move. Permuting a board can change the ordering of ties in its children. We now regenerate a missing proposal and recheck all replies from it. The program fails if any of the requested roots lacks a verified strategy.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 makeT.cpp -o "$work/base"
+"$work/base" "$work/trial" 15 5000 34 56 35 68 36 69 89 67 06 37 16 23
+```
+
+The preceding trial is expected to exit with a nonzero status. The positive and negative guarantees are in [the manuscript](responses.md). The archive at [36ffb44](https://github.com/srfahd/erdos-778/tree/36ffb44) matched all 236 tracked files, replayed the stored strategies and reproduced the round-fourteen obstruction for E. A reviewer tested the 14 positive representatives with the first blue replies fixed, an independent open board and the fixed solver in `split_win.cpp`. That traversal covered 2,815,068 red choices and checked 990,982 closures.

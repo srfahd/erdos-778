@@ -1,7 +1,11 @@
 // Branch search and verification for blue, using variable thresholds.
+#ifdef BLUE_ADVICE
+#include "makeRed.cpp"
+#else
 #define RED_GENERATOR
 #include "makeT.cpp"
 #undef RED_GENERATOR
+#endif
 #define main unused_fixed_reader
 #define Key SlackKey
 #define Hash SlackHash
@@ -10,6 +14,7 @@
 #undef Key
 #undef Hash
 #include <sstream>
+#ifndef BLUE_ADVICE
 unordered_set<Key, Hash> positive;
 struct S : T {
   bool narrow() {
@@ -136,6 +141,35 @@ struct S : T {
     return -1;
   }
 };
+#else
+int proposed(Board h) {
+  P p;
+  p.act = p.mask = 1023;
+  for (int x = 0; x < 10; ++x) {
+    p.g[x] = h.a[x];
+    p.D[x] = (countBits(h.a[x]) + h.s[x] - 3) / 2;
+  }
+  Key k;
+  int order[10];
+  p.key2(k.a, k.b, order);
+  if (!advice.count(k)) {
+    auto v = p.search(1, true);
+    if (v.p || !advice.count(k))
+      return -1;
+  }
+  ll code = advice.at(k);
+  int i = code / 10 % 10, j = code % 10, back[10];
+  code /= 100;
+  unsigned labels = 0;
+  for (int u = 0; u < 10; ++u) {
+    labels |= 1u << (code % 10);
+    back[code % 10] = order[u];
+    code /= 10;
+  }
+  assert(labels == 1023 && code == 0);
+  return 10 * back[i] + back[j];
+}
+#endif
 long long tested, singles[10], pairsAt[10];
 bool stop(Board h) {
   if (solved.size() > 3000000)
@@ -204,6 +238,12 @@ void verifyBlue(Board h) {
           ++tested;
           Board b = h;
           b.play(i, j, 1);
+#ifdef BLUE_ADVICE
+          int mv = proposed(b);
+          assert(mv >= 0 && mv / 10 != mv % 10);
+          b.play(mv / 10, mv % 10, -1);
+          verifyBlue(b);
+#else
           S g;
           g.act = g.mask = 1023;
           for (int k = 0; k < 10; ++k) {
@@ -231,6 +271,7 @@ void verifyBlue(Board h) {
             b.play(mv / 10, mv % 10, -1);
             verifyBlue(b);
           }
+#endif
         }
     assert(n);
   }
@@ -238,7 +279,11 @@ void verifyBlue(Board h) {
 }
 int main(int argc, char **argv) {
   assert(argc >= 2);
+#ifdef BLUE_ADVICE
+  maxCalls = 350;
+#else
   maxCalls = 10000;
+#endif
   Board h(10);
   h.s[0] = h.s[1] = 2;
   for (int i = 3; i < 10; ++i)
@@ -258,6 +303,9 @@ int main(int argc, char **argv) {
            red.find_first_not_of("0123456789") == string::npos);
     Board r = h;
     r.play(red[0] - '0', red[1] - '0', 1);
+#ifdef BLUE_ADVICE
+    int mv = proposed(r);
+#else
     S s;
     s.act = s.mask = 1023;
     for (int k = 0; k < 10; ++k) {
@@ -265,6 +313,10 @@ int main(int argc, char **argv) {
       s.D[k] = (countBits(r.a[k]) + r.s[k] - 3) / 2;
     }
     int mv = s.choose();
+#endif
+#ifdef BLUE_ADVICE
+    openCalls = calls;
+#endif
     if (mv < 0) {
       complete = false;
       printf("%s unresolved at %llu calls\n", argv[arg], openCalls);
@@ -274,6 +326,9 @@ int main(int argc, char **argv) {
     assert(mv / 10 != mv % 10);
     r.play(mv / 10, mv % 10, -1);
     verifyBlue(r);
+#ifdef BLUE_ADVICE
+    openCalls = calls;
+#endif
     printf("%s blue %02d verified, cumulative red moves %lld calls %llu\n",
            argv[arg], mv, tested, openCalls);
     printf("cap1 %lld", singles[0]);

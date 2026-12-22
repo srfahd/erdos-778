@@ -6,6 +6,12 @@
 #error Assertions required
 #endif
 
+#ifdef BLUE_ADVICE
+constexpr bool adviseBlue = true;
+#else
+constexpr bool adviseBlue = false;
+#endif
+
 constexpr unsigned INF = 1000000000;
 struct Value {
   unsigned p, d;
@@ -71,7 +77,7 @@ struct P : T {
     }
     return hi + lo > 0 ? 1 : -1;
   }
-  bool redMark(Move m) {
+  bool remember(Move m) {
     Key k;
     int o[10];
     key2(k.a, k.b, o);
@@ -121,7 +127,8 @@ struct P : T {
       if (hi)
         EACH(i, act)
       EACH(j, g[i] & ((1u << i) - 1))
-      if (hi & ~((1u << i) | (1u << j))) mv[n++] = {0, int(i), int(j)};
+      if (hi & ~((1u << i) | (1u << j)))
+        mv[n++] = {0, int(i), int(j)};
     }
     Value vs[50];
     for (int i = 0; i < n; ++i) {
@@ -135,8 +142,8 @@ struct P : T {
       }
       vs[i] = a.v;
       if (!vs[i].d) {
-        if (!blue)
-          redMark(mv[i]);
+        if (blue == adviseBlue)
+          remember(mv[i]);
         cur = {pk, pwin};
         return pwin;
       }
@@ -163,10 +170,10 @@ struct P : T {
         fprintf(stderr, "\n");
       }
       if (best >= pl || sum >= dl || !best || !sum || ix < 0) {
-        if (blue && !sum)
-          redMark({0, 0, 0});
-        if (!blue && !best)
-          redMark(mv[ix]);
+        if (!adviseBlue && blue && !sum)
+          remember({0, 0, 0});
+        if (blue == adviseBlue && !best)
+          remember(mv[ix]);
         Value result{best, sum};
         cur = {pk, result};
         return result;
@@ -180,6 +187,7 @@ struct P : T {
   }
 };
 
+#ifndef BLUE_ADVICE
 ll forks = 0, marks = 0;
 unordered_set<Key, Hash> checked;
 bool replay(P h, bool blue) {
@@ -204,7 +212,7 @@ bool replay(P h, bool blue) {
           P x = h;
           x.move(i, j, 0);
           if (x.rgoal()) {
-            h.redMark({0, int(i), int(j)});
+            h.remember({0, int(i), int(j)});
             break;
           }
         }
@@ -306,3 +314,4 @@ int main(int argc, char **argv) {
           v.p, v.d, clock() / 1e6, calls, expanded, attempts);
   return ok ? 0 : 1;
 }
+#endif
