@@ -437,3 +437,9 @@ c++ -O3 -std=c++17 -DPROBE16=11 delay16.cpp -o "$work/probe"
 ```
 
 The eleven-round probe was stopped after passing 500,000,000 calls and 268,652,282 red-move tests without a verdict. This was an exploratory run without a table of red advice. Saving full advice at this scale is a separate obstacle. The nine-round probe returned zero as expected, and the unchanged ten-round proof path was rerun with the full second traversal. No claim for round eleven follows from these runs. The next computational step is to split the search by the three first-red-edge types in T (from a two to an outside vertex, from the triangle zero to an outside vertex, and between two outside vertices). Reuse permutations within each class and store red advice only for the reachable proof tree.
+
+## 2026-12-22 · External reviews and the three openings
+
+The automated review of [u5z89m](https://erdosproblemaday.com/submission/u5z89m) is VERIFIED for the computer-assisted win at order fifteen. Two Claude reviewers checked it, one blind to the other. The [62n9us review](https://erdosproblemaday.com/submission/62n9us) is PARTIAL. The reviewer reran the order-sixteen computations and checked the opening table and local attack, leaving a line-by-line code audit and independent derivation of the deadline tests outside that review. Neither verdict decides order sixteen. A new search of the [tracker](https://erdosproblemaday.com/problem/778) and recent literature found no solution of the general maximum-degree game.
+
+For T label the triangle 0,1,2 with the twos at 0,1. The first-red-edge orbits are 03 (14 choices), 23 (7) and 34 (21). Pursue each separately. For a positive proof try first to impose the score bounds three and minus three after each blue response, limiting the effort spent on each candidate fixed target, then check only the successful branches independently with no time cutoff. A failed trial with such a limit gives no negative conclusion.

@@ -4,7 +4,7 @@ Fahd AfwAllah · Research notes for review · 22 December 2026
 
 ## Results by question
 
-Erdős Problem a Day has posted automated partial reviews of the first ten submissions. These establish which computations the reviewer reproduced. For example, [the review of the second game](https://erdosproblemaday.com/submission/wnfcdu) reproduced the finite checks and left the potential arguments for independent review. The statements below describe the results claimed in this repository.
+Erdős Problem a Day has posted automated reviews of the first twelve submissions. The site [verified the computer-assisted proof for order fifteen](https://erdosproblemaday.com/submission/u5z89m) and [rated the reduction for order sixteen partial](https://erdosproblemaday.com/submission/62n9us). These establish which computations the reviewer reproduced. For example, [the review of the second game](https://erdosproblemaday.com/submission/wnfcdu) reproduced the finite checks and left the potential arguments for independent review. The statements below describe the results claimed in this repository.
 
 All three games are played on a complete graph. Alice opens in red and Bob plays in blue. In the first and third games each takes one free edge per turn and Bob wins ties. In the second he takes two and needs a strict win.
 
