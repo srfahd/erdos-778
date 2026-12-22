@@ -405,3 +405,7 @@ An independent reviewer tested the transfer including all orientations of the 23
 The standalone reader checks the entire combined table, including the five replacements, against all leaf types. It also passed with undefined-behavior checks and with the Hall shortcut disabled. A preliminary concatenation made while group 2 was still being written failed as expected at the truncated group. The build script waits for each generator to finish and runs the reader before emitting a gzip file. There are eight negative tests including invalid targets and trailing data.
 
 **Next step.** Test the analogous two-round strategy on the marked twelve, starting with the AB interruption. After removing `de` it gives a ten-vertex game with a preplayed triangle of scores 2, 2, 0. No result in the present proof assumes this induction step.
+
+### Publication of the fifteen-vertex proof
+
+The anonymous archive at [88abe96](https://github.com/srfahd/erdos-778/tree/88abe967a6454560d3ca09057c00bb63c376420b) matched all 135 tracked files. We reran the primary, alternate, direct and negative checks from that copy and verified the GitHub math rendering. Regeneration with `sh make15.sh` reproduced the uncompressed 33,818,785 bytes. [Submission u5z89m](SUBMISSION11.md) was acknowledged as queued on 22 December. It claims the exact case of fifteen as a partial result for (iii).

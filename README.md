@@ -28,6 +28,8 @@ sh check15.sh direct
 
 The first command suffices. The second uses a separately written [reader](audit15.cpp) that tracks singles explicitly. The third bypasses the Hall shortcut. See [the reproduction notes](fifteen.md#4-checking-the-finite-proof) for rebuilding and corruption tests. For the earlier orders, `python3 -B transfer.py all` runs the opening checks and certificate readers through 14.
 
+The [submission of the proof for order fifteen](SUBMISSION11.md) was acknowledged under **u5z89m** and awaits review.
+
 ### Earlier approaches at order 15
 
 Bob has an [adaptive strategy](strategy15.md) that can lose only 9–8 with a single vertex of red degree nine. In the marked eleven-vertex game it wins after a [complete split star](split.md) and in 18 of 23 types of earlier interruption. Alice can force that 9–8 loss in each of the five others against the specified strategy. In two of them she wins against any subsequent play once the indicated pairs are reserved.
