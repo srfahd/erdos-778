@@ -302,3 +302,24 @@ The joint criterion holds with a parity-compatible threshold $t$ and $2t-1$ extr
 ### Publication of the order-fourteen proof
 
 We downloaded the [public revision](https://github.com/srfahd/erdos-778/tree/126fc44f7c9325b45bcf58f30074c81989bf3631) without authentication. All 93 tracked files matched. Both strategy readers, the transfer enumeration and the small-board minimax tests passed on that copy. The mathematical notation in seven updated pages was checked with GitHub's rendered output and MathJax. Erdős Problem a Day acknowledged the [partial submission](SUBMISSION8.md) on 22 December 2026 under **457kf8**. An external verdict is pending.
+
+## 2026-12-22 · What fails at fifteen vertices
+
+The [marked eleven-vertex game](limits15.md) is a sufficient route to a win at fifteen. Alice has a single strategy that forces a maximum of at least four and a minimum of at least minus four. Against this strategy Bob can only win with both bounds tight. This rules out the thresholds two and every even value above four for the joint criterion, even with no deadline on choosing the pair. It also forces a 9–9 tie if Bob wins after the stated 25 exterior rounds at order fifteen. All of these conclusions respect the difference between a conditional opening and unrestricted play.
+
+An independent implementation checked the red strategy with incidence vectors and explicit continuations at deficiency one. Another review repeated the search with the cycle shortcut disabled. In the published check we include all single moves, even at nonisolated vertices. We also verified the assignment of signs and mark in all 4,620 cases in the numerical obstruction for odd extensions, and the full colorings up to order 47.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 test_star.cpp -o "$work/star"
+"$work/star"
+python3 -B test_odd.py
+c++ -O3 -std=c++17 explore11.cpp -o "$work/search"
+"$work/search" 9
+```
+
+### Search limits and next step
+
+The variable-threshold search did not find a strategy committing by round nine. It makes extra restrictions, in particular on temporary scores. Separate searches for a pair at threshold four and for a defensive strategy keeping all scores at least minus two both grew beyond hundreds of millions of recursive calls without yielding a strategy. Trying an unmarked ten-vertex game with an extra unit of joint demand, or restricting both members to a smaller eligible set, also gave no certificate. These attempts do not decide the corresponding mathematical claims.
+
+There is a specific gap between the known red guarantee and the pair test. A minimum of minus four alone can yield a tie even when the second smallest score is zero. Then no pair sums to minus six. The next step is to solve the split-star ten-vertex game of Section 1 with five offsets of each sign and to retain the separate minimum witness as an option throughout. Keep branches with a current score above four when a compensating minimum is still possible. A win there would address one branch only. The other departures and interleavings are essential for a full strategy.
