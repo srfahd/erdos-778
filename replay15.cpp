@@ -331,4 +331,5 @@ int main(int argc, char **argv) {
   printf("P11 verified. Split star and %d interruptions, %lld open replies, "
          "%lld targets, %lld drops, %zu fixed states, %lld fixed replies\n",
          roots, responses, targets, drops, solved.size(), fixedResponses);
+  return 0;
 }

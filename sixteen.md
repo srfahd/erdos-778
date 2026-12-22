@@ -4,7 +4,7 @@ Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
 **Partial result for [Erdős 778(iii)](https://www.erdosproblems.com/778).** Bob can force any loss on $K_{16}$ to have maximum degrees **9 for Alice and 8 for Bob**. In any such loss, at most three vertices have red degree nine. Under the strategy below a loss also requires one specific ten-vertex game $T$, arising from the same interruption after either one or two rounds. A win for Bob in $T$ would settle order sixteen in his favor. The converse is not asserted.
 
-In $T$ Alice moves next on $K_{10}$ minus the three edges of a triangle $abc$. The scores start at two on $a,b$ and zero everywhere else. A red edge adds one at each endpoint and a blue edge subtracts one. Alice and Bob alternate, one edge per turn. Bob needs the maximum plus the minimum to be nonpositive at the end. He can force the maximum to be at most three. He can also force the minimum to be at most minus three by a separate elementary strategy. Achieving both at once remains unresolved.
+In $T$ Alice moves next on $K_{10}$ minus the three edges of a triangle $abc$. The scores start at two on $a,b$ and zero everywhere else. A red edge adds one at each endpoint and a blue edge subtracts one. Alice and Bob alternate, one edge per turn. Bob needs the maximum plus the minimum to be nonpositive at the end. He can force the maximum to be at most three. He can also force the minimum to be at most minus three by a separate elementary strategy. Achieving both at once remains unresolved. In particular, [ten rounds are too early](delay16.md) to guarantee a single or joint target of the kind used here.
 
 ## 1. The opening
 
@@ -52,13 +52,16 @@ From a score at most minus two at his turn, Bob takes edges incident to that ver
 
 In T, the vertices other than $a,b$ start at zero and span a free clique. After the first red edge at least six of them are untouched. This proves the claimed separate lower extreme. A red move spent repairing one of these vertices can also increase a high score elsewhere. The argument does not bound that increase.
 
-Four attacks are best possible for this local conclusion on an isolated $K_6$. Alice answers $uv$ with $vx$ for a third vertex $x$. If Bob then plays $up$, Alice takes a free edge at $u$. The only possible negative scores are minus ones at $u,p$, which are no longer adjacent in the free graph. If Bob avoids $u$, his second edge has an endpoint $w$ outside $u,v,x$ since $vx$ is taken. Alice takes $uw$, leaving at most one negative vertex. In either case Bob's third edge can create at most one score of minus two. At that vertex the first five moves have used at most four incidences, since it has exactly two more blue than red incidences. So Alice can repair it.
+Four attacks are best possible for this local conclusion on an isolated $K_6$. Alice answers $uv$ with $vx$ for a third vertex $x$. If Bob then plays $up$, Alice takes a free edge at $u$. The only possible negative scores are minus ones at $u,p$, which are no longer adjacent in the free graph. If Bob avoids $u$, his second edge has an endpoint $w$ outside $u,v,x$ since $vx$ is taken. Alice takes $uw$, leaving at most one negative vertex. In either case Bob's third edge can create at most one score of minus two. At that vertex the first five moves have used at most four incidences, since it has exactly two more blue than red incidences. So Alice can repair it. The [local minimax check](six_attack.py) verifies both statements, allowing Alice extra moves outside the clique in the positive test.
+
+As a consequence on a fresh $K_n$ with $n\ge8$, after the first red move Bob can force maximum blue degree at least $\lceil(n+1)/2\rceil$ by attacking six untouched vertices. For even orders the final score at the attacked vertex is at most minus three, and for odd orders it is at most minus two. This gives no upper bound on the red maximum.
 
 ## 4. Checking the finite claims
 
 ```sh
 sh check16.sh
 sh check16.sh extra
+python3 -B six_attack.py
 ```
 
 The first command suffices for the reduction and the 9–8 bound. The second checks a strengthening below. Use Python 3 and GCC or Clang with C++17 and assertions enabled. Both commands generate their own certificates in temporary storage and can take several minutes.
