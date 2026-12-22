@@ -84,7 +84,16 @@ def inner(interruption=None, size=12, escape=False):
     counts = Counter()
 
     def verify(moves, remove, expect):
-        D = scores(V, moves, a)
+        # At order 17 in C the last item is a reserved red singleton.
+        # It occupies the internal edge but does not spend Bob's turn.
+        if escape and expect == "C":
+            check(moves[-1] == edge(*remove) and len(set(moves)) == len(moves))
+            D = scores(V, moves[:-2], a)
+            for pair in moves[-2:]:
+                for v in pair:
+                    D[v] += 1
+        else:
+            D = scores(V, moves, a)
         free = set(clique(V)) - set(moves)
         i, j = remove
         check(i != j and edge(i, j) not in free)
@@ -110,7 +119,11 @@ def inner(interruption=None, size=12, escape=False):
         elif expect == "T":
             check(rem == -2 and profile == [(2, 0), (2, 2), (2, 2)])
         else:
-            check(expect == "C" and rem == -4 and all(k == v for k, v in profile))
+            check(
+                expect == "C"
+                and rem == (0 if escape else -4)
+                and all(k == v for k, v in profile)
+            )
             expect = (
                 "C-"
                 + {
