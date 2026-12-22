@@ -23,7 +23,7 @@ sh check_joint.sh
 sh check_joint.sh audit
 ```
 
-The [order-fourteen submission](SUBMISSION8.md) is in the review queue under **457kf8**. The first order still unclassified here is 15. The joint target criterion and demand reduction work in all orders. We do not know how to achieve the criterion in general. In the [eleven-vertex marked game for order fifteen](limits15.md), Alice has a strategy against which Bob can win only with exact score extremes four and minus four. The same note gives an obstruction to using the ten-vertex guarantee alone with any odd exterior.
+The [order-fourteen submission](SUBMISSION8.md) is in the review queue under **457kf8**. The first order still unclassified here is 15. The joint target criterion and demand reduction work in all orders. We do not know how to achieve the criterion in general. In the [eleven-vertex marked game for order fifteen](limits15.md), Alice has a strategy against which Bob can win only with exact score extremes four and minus four. The same note gives an obstruction to using the ten-vertex guarantee alone with any odd exterior. The [supplement](SUBMISSION9.md) is in the review queue under **va9by5**.
 
 ### Earlier approaches at order 14
 
