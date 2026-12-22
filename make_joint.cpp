@@ -10,7 +10,11 @@
 using namespace std;
 using m = unsigned;
 using ll = uint64_t;
+#ifdef LIMIT12_PROBE
+constexpr int W = 12;
+#else
 constexpr int W = 10;
+#endif
 constexpr int width = 25;
 struct Memo {
   ll key;
@@ -207,6 +211,14 @@ struct C {
     for (int i = 1; i < k; ++i) {
       int t = 0;
       EACH(j, g[p[i]]) t |= 1 << r[j];
+#ifdef LIMIT12_PROBE
+      // At twelve vertices the 66 graph bits spill into the other word.
+      // Keep at most 63 in b, since its memo entry also stores the result.
+      if (i == 11) {
+        a = (a << 3) | (b >> 52);
+        b &= (1ull << 52) - 1;
+      }
+#endif
       b = (b << i) | (t & ((1u << i) - 1));
     }
   }
@@ -241,19 +253,23 @@ struct C {
     if (v != -1)
       return v;
     ++cn;
+#if defined(LIMIT12_PROBE) && defined(DIRECT12)
+    int hv = 0;
+#else
     int hv = hall();
+#endif
     if (hv) {
       ref.set(a, b, hv > 0);
       return hv > 0;
     }
 
-    Move reds[60];
+    Move reds[W * (W + 1) / 2 + 5];
     int q = moves(reds, false);
     for (int l = 0; l < q; ++l) {
       C u = *this;
       u.move(reds[l].i, reds[l].j, 0);
       bool yes = false;
-      Move blues[60];
+      Move blues[W * (W + 1) / 2 + 5];
       int p = u.moves(blues, true);
       for (int k = 0; k < p; ++k) {
         C h = u;
@@ -273,6 +289,7 @@ struct C {
   }
 };
 
+#ifndef LIMIT12_PROBE
 constexpr int LIMIT = 10;
 // In the first phase try to contract a pair. Search mode zero only
 // screens candidates. Positive answers in mode two need fixed proofs.
@@ -615,3 +632,4 @@ int main(int argc, char **argv) {
          cproved.size());
   return 0;
 }
+#endif // LIMIT12_PROBE

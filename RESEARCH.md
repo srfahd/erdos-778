@@ -947,3 +947,17 @@ c++ -O3 -std=c++17 -Wall -Wextra deadline18.cpp -o /tmp/deadline18
 ```
 
 Next seek a simultaneous strategy on the twelve lower bounds or a smaller obstructing subset of those demands.
+
+### Probe of simultaneous blue lower bounds
+
+The [probe](limit12.cpp) for the [twelve-vertex bounds](outside18.md) allows a specified initial segment of the twelve requirements. All moves stay available outside the six missing edges. The twelve-vertex graph needs 66 bits. The first 3 are stored beside the requirements so the adjacency word plus its flag fits in 64 bits. The ordinary ten-vertex key and array sizes are unchanged.
+
+```sh
+c++ -O3 -std=c++17 limit12.cpp -o /tmp/limit12
+c++ -O3 -std=c++17 -DDIRECT12 limit12.cpp -o /tmp/direct12
+/tmp/limit12 9
+/tmp/direct12 9
+/tmp/limit12 12
+```
+
+The first two runs suggest a solution for the first nine requirements, with 1,334,276 and 4,391,169 calls respectively. They are searches only, with and without the Hall shortcut. The full search has passed 600 million calls without a result. Next subject any successful subset to a separate verification, and test whether the omitted vertices can be protected simultaneously.
