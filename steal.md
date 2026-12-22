@@ -26,14 +26,10 @@ When the real board fills, the simulation has exactly one move left. Write $R$ f
 For the real and simulated boards write $d$ and $s$ respectively for red degree minus blue degree. Use $F(t)=\max t+\min t$. On a full board this equals twice the difference between the maximum red and maximum blue degrees. The simulated strict win gives $F(s)\le-2$. Denote the endpoint indicator of an edge $a$ by $\mathbf 1_a$. The exact comparison is
 
 ```math
-d=s+2\mathbf 1_e-
-\begin{cases}
- 0 & N\text{ odd},\\
- 2\mathbf 1_h & N\text{ even}.
-\end{cases}
+d=s+2\mathbf 1_e-2\mathbf 1_{2\mid N}\mathbf 1_h.
 ```
 
-Every coordinate increases by at most two. Hence both the maximum and the minimum increase by at most two. If Alice wins in real play, $F(d)\ge2$, forcing $F(s)=-2$, $F(d)=2$ and equality in **both** increases.
+The scalar indicator is one for even $N$ and zero otherwise. Every coordinate increases by at most two. Hence both the maximum and the minimum increase by at most two. If Alice wins in real play, $F(d)\ge2$, forcing $F(s)=-2$, $F(d)=2$ and equality in **both** increases.
 
 Every real maximizer must therefore be a simulated maximizer whose score rose by two. Likewise every simulated minimizer must be a real minimizer whose score rose by two. The simulated scores are nonconstant, since their sum is zero for even $N$ and minus two for odd $N$, whereas a constant vector with $F(s)=-2$ would sum to $-n$. The two nonempty sets are consequently disjoint. Only the two endpoints of $e$ can have increased by two. Each set consists of one endpoint, proving the theorem. For even $N$ this also forces the final $h$ to be disjoint from $e$.
 
