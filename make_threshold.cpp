@@ -90,9 +90,14 @@ struct Position {
 
   bool candidate() const {
     if (possible(1)) return true;
-    for (int i = 0; i < n; ++i)
-      for (int k = 3; k <= -d[i]; k += 2)
-        if (possible(k, i)) return true;
+    for (int k = 3; k <= 9; k += 2) {
+      if (!possible(k)) continue;
+      int equal = 0;
+      for (int i = 0; i < n; ++i) {
+        if (d[i] < -k) return true;
+        if (d[i] == -k && (++equal > 1 || possible(k, i))) return true;
+      }
+    }
     return false;
   }
 

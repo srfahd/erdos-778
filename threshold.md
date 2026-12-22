@@ -4,7 +4,7 @@ Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
 In $P_{10}$ Alice and Bob alternate claiming one edge of $K_{10}$, Alice starting in red. Use the signed score $D_i$ equal to red degree minus blue degree plus a bonus of two at vertex zero. Alice wins if $\max D_i+\min D_i>0$ at the end. Bob wins ties. A round consists of a red and a blue move. Final scores are odd and sum to four.
 
-This is the exact remaining game after [one exterior opening on fourteen vertices](profiles.md#1-playing-the-exterior-first). A blue win in $P_{10}$ would also imply one on $K_{14}$ by the [adaptive transfer](adaptive.md). Neither implication in the opposite direction is needed. The two results below concern **all** defenses in $P_{10}$. They leave the winner open.
+This is the exact remaining game after [one exterior opening on fourteen vertices](profiles.md#1-playing-the-exterior-first). A blue win in $P_{10}$ would also imply one on $K_{14}$ by the [adaptive transfer](adaptive.md). The two results below concern **all** defenses in $P_{10}$. They leave the winner open.
 
 ## 1. Three high scores
 
@@ -23,16 +23,16 @@ Suppose two vertices are at three and a third is at two or more. It remains to c
 
 The remaining step is the [finite certificate](certificates/degree/P10.triple.gz). From the initial board it reaches one of these conditions against every blue defense. The [verifier](replay_triple.cpp) rejects an unresolved position after 22 rounds. It accepted 77,526 red choices, 1,692,276 blue replies, 303,157 leaves with a forced breach of three and 1,185,917 leaves using the three-vertex argument.
 
-## 2. Choosing a threshold and a vertex
+## 2. Choosing a threshold and a weighted average
 
 A completed blue win can always be justified by one of the following statements about its final scores.
 
 * Every score is at most one. Some score is then at most minus one since the sum is four.
-* For an odd $h$ from 3 through 9 and a vertex $v$, all scores are at most $h$ and $D_v\le-h$.
+* For an odd $h$ from 3 through 9 and nonnegative weights $p_0,\ldots,p_9$ of sum one, all scores are at most $h$ and $\sum_i p_iD_i\le-h$.
 
-Indeed in the second case one may use the red maximum and a minimizing vertex. A red maximum above nine would be a strict win for Alice since all scores are at least minus nine.
+Indeed in the second case one may use the red maximum and put all weight on a minimizing vertex. Conversely at least one score is no larger than the weighted average, so each statement suffices for a blue win. A red maximum above nine would be a strict win for Alice since all scores are at least minus nine.
 
-**Theorem 2.** Bob has no strategy that, by the end of round nine, can select one such statement and guarantee it against all subsequent play. The selection, including both $h$ and $v$ when applicable, may depend on the entire history so far.
+**Theorem 2.** Bob has no strategy that, by the end of round nine, can select one such statement and guarantee it against all subsequent play. The selection, including both $h$ and the weights when applicable, may depend on the entire history so far. Even allowing real thresholds in the second statement does not help. Round down to the largest odd integer at most the proposed threshold, weakening the weighted bound and preserving the upper bound on the odd final scores. A threshold below one is impossible by the sum of the scores.
 
 **Proof.** We first give a necessary condition at an Alice turn for enforcing final upper bounds $b_i$ on the scores. Set $s_i=b_i-D_i$. Let $Z$ consist of vertices with $s_i=0$, and $N(i)$ be the free neighbors of $i$. Necessarily
 
@@ -42,7 +42,9 @@ Indeed in the second case one may use the red maximum and a minimizing vertex. A
 
 Negative slack loses the bound by focusing on one star. If two vertices of $Z$ are joined by a free edge, Alice takes it and Bob cannot restore both bounds, again allowing a star attack. Thus we may suppose $Z$ independent in the free graph. For a vertex $i$ outside $Z$, Alice takes its free edges to $Z$ one at a time. Bob must reply at the tight neighbor just touched to avoid negative slack. He cannot touch $i$ with that reply and cannot affect any other tight neighbor by independence. Each such round therefore consumes one unit of slack at $i$. This proves necessity.
 
-At the end of round nine the [threshold verifier](replay_threshold.cpp) checks failure of this condition for every statement. For the first use all $b_i=1$. For the second set $b_v=-h$ and all other $b_i=h$.
+A second necessary condition is that the **current** weighted sum be at most $-h$. Alice can prevent a decrease by always taking a free edge $ij$ of greatest weight $p_i+p_j$. Each blue reply subtracts at most what the previous red move added. The last red move also has nonnegative weight.
+
+At the end of round nine the [threshold verifier](replay_threshold.cpp) checks failure of the first condition for all bounds equal to one. For each larger $h$ passing the first condition with all bounds $h$, it checks that every current score is at least $-h$, with at most one equal to $-h$. The only possible weights then put all mass on a unique vertex $v$ at $-h$, if one exists. In those 1,442 cases the verifier checks failure of the first condition with $b_v=-h$ and all other $b_i=h$.
 
 An earlier position after $r<9$ rounds is accepted if the necessary condition fails for all bounds equal to three and
 
@@ -50,7 +52,7 @@ An earlier position after $r<9$ rounds is accepted if the necessary condition fa
  \min_i D_i-(9-r)>-5.
 ```
 
-Alice then follows the attack for the bound of three. Should she reach round nine in the middle of it, the same attack still forces a breach of three. No score can have fallen to minus five by then, since a round lowers any given score by at most one. Thus at round nine no larger threshold with a named vertex can be guaranteed either. This rules out a choice at round nine, which also rules out choosing earlier and carrying the guarantee forward.
+Alice then follows the attack for the bound of three. Should she reach round nine in the middle of it, the same attack still forces a breach of three. No score can have fallen to minus five by then, since a round lowers any given score by at most one. Thus at round nine no larger odd threshold with a weighted average can be guaranteed either, by switching to the greatest-weight rule. This rules out a choice at round nine, which also rules out choosing earlier and carrying the guarantee forward.
 
 From the initial board the [certificate](certificates/degree/P10.threshold.gz) reaches one of the failure tests against every blue defense. Replay accepted 166,204 red choices, 4,742,660 blue replies, 588,702 early leaves and 3,708,488 leaves at round nine. The result allows that Bob might keep several options available and select between them later.
 

@@ -10,7 +10,7 @@ using namespace std;
 constexpr int n = 10;
 FILE* strategy;
 unordered_set<string> checked;
-unsigned long long replies, early, deadline;
+unsigned long long replies, early, deadline, singletons;
 
 [[noreturn]] void reject() {
   fprintf(stderr, "Rejected threshold certificate\n");
@@ -79,9 +79,22 @@ struct Board {
     }
     if (rounds == 9) {
       if (possible(1)) reject();
-      for (int k = 3; k <= 9; k += 2)
-        for (int i = 0; i < n; ++i)
-          if (possible(k, i)) reject();
+      for (int k = 3; k <= 9; k += 2) {
+        if (!possible(k)) continue;
+        int target = -1;
+        for (int i = 0; i < n; ++i) {
+          if (score[i] < -k) reject();
+          if (score[i] == -k) {
+            if (target >= 0) reject();
+            target = i;
+          }
+        }
+        // Every convex average except this point mass already exceeds -k.
+        if (target >= 0) {
+          ++singletons;
+          if (possible(k, target)) reject();
+        }
+      }
       ++deadline;
       return;
     }
@@ -109,6 +122,7 @@ int main(int argc, char** argv) {
   Board{}.check(0);
   if (fgetc(strategy) != EOF || ferror(strategy)) reject();
   fclose(strategy);
+  printf("Checked %llu exceptional point masses\n", singletons);
   printf("Accepted %zu red choices, %llu blue replies, %llu early leaves, "
          "%llu deadline leaves\n", checked.size(), replies, early, deadline);
 }
