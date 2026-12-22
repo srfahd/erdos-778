@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <fstream>
 #include <iostream>
-#include <set>
+#include <map>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -52,7 +52,7 @@ void normalize(Family& rows) {
 
 struct Checker {
     std::ifstream input;
-    std::set<State> proved;
+    std::map<State, int> proved;
     std::uint64_t replies = 0;
 
     explicit Checker(const std::string& path) : input(path) {
@@ -69,14 +69,16 @@ struct Checker {
         return bit_at(int(i));
     }
 
-    void verify(int turns, Family rows) {
+    // Bound the blue turns used minus the intervening local red moves.
+    int verify(int turns, Family rows) {
         require(turns >= 1 && !rows.empty(), "No remaining target or turn");
         for (Mask row : rows)
-            if (size_of(row) <= 2) return;  // Finish now.
+            if (size_of(row) <= 2) return 1;  // Finish now.
         require(turns >= 2, "Unfinished last turn");
         normalize(rows);
         State state{turns, rows};
-        if (proved.count(state)) return;  // Exact equality only.
+        auto found = proved.find(state);
+        if (found != proved.end()) return found->second;  // Exact equality only.
         Mask available = 0;
         for (Mask row : rows) available |= row;
         Mask first = read_edge();
@@ -96,15 +98,24 @@ struct Checker {
         require(!next.empty(), "All targets lost");
         // A red move outside this intersection leaves an immediate win
         // or, if there are no threats, is dominated by a move in the union.
+        const bool threat = must_hit != ~Mask(0);
+        int pass_cost = threat ? 2 : turns;
+        int worst = 1;
         for (Mask t = choices & must_hit; t; t &= t-1) {
             Mask red = t & -t;
             Family child;
             for (Mask row : next)
                 if (!(row & red)) child.push_back(row);
             ++replies;
-            verify(turns-1, std::move(child));
+            int cost = verify(turns-1, std::move(child));
+            // A pass can be played as a fictitious reply when there is
+            // no immediate threat. The current blue turn then costs one.
+            if (!threat) pass_cost = std::min(pass_cost, 1 + cost);
+            worst = std::max(worst, cost);
         }
-        proved.insert(std::move(state));  // Only after every child has passed.
+        int bound = std::max(pass_cost, worst);
+        proved.emplace(std::move(state), bound);  // After all children passed.
+        return bound;
     }
 };
 
@@ -125,7 +136,9 @@ void check(int n, int matching, int turns) {
                 if ((s & bit_at(i)) && (s & bit_at(j))) row |= edge[i][j];
         if (!(row & missing)) targets.push_back(row);
     }
-    checker.verify(turns, targets);
+    int gap = checker.verify(turns, targets);
+    require(n != 9 || gap <= 5, "Insufficient bound on blue turns minus local replies");
+    std::cout << "Blue turns minus local replies at most " << gap << "\n";
     checker.input >> std::ws;
     require(checker.input.eof(), "Extra certificate data");
     std::cout << "Order " << n << ", " << targets.size() << " targets, "
