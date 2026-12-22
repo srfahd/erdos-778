@@ -26,6 +26,8 @@ sh check16.sh win
 
 The command checks all the required transitions, replays the marked eight-vertex certificate, and generates and checks every ten-vertex proof with two readers. See [the reproduction notes](win16.md#4-checking-the-remaining-tasks).
 
+**General limit on the opening.** The [sharp star bounds](star.md) determine how many pairs Bob can withdraw after Alice plays only at the mark, while guaranteeing nonpositive pair sums and keeping its exterior contribution at most two. Even if he chooses when to declare his pairs within the rounds Alice can force, the core must retain at least $`N-2\lfloor(3N-2)/8\rfloor`$ vertices. This limit is attained. Run `python3 -B star.py` to test the construction.
+
 ### Earlier approaches at order 16
 
 A [two-round opening](sixteen.md) reduces the remaining question for this strategy to one position on ten vertices with a preplayed triangle. Bob can force any loss to be 9–8 with at most three vertices of red degree nine. The [three openings of the triangle](triangle.md) have different bounds. After 23 Bob wins, and his optimal deadline for a single or joint commitment is nine. After 34 and 03 the same class of commitments is impossible through rounds ten and eleven respectively, even with adaptive choice of the odd threshold. Under one strategy Bob wins on at least 2,289,476 of 2,298,240 histories through four rounds. One uncovered history could still decide the game. After 34 the earlier policy led to [five residual positions](five.md).

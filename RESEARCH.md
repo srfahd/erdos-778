@@ -624,3 +624,11 @@ The public archive at [ab91032](https://github.com/srfahd/erdos-778/tree/ab91032
 **Conclusion.** Bob wins $P_{12}$ and hence $K_{16}$ against unrestricted play. This resolves the original order sixteen question even if Bob loses T. The results on 34, including the losses of specific blue policies, concern a different branch of the research.
 
 **Next step.** Try the opening on $P_{13}$ with eleven survivors. Check which of Q, S, H, F, P and R can be reduced again to ordered nine-vertex tasks. An odd residual order changes the parity of final scores and therefore the appropriate joint threshold. In parallel look for a structural strategy that avoids any bounded-size list of residual games.
+
+### An exact restriction on marked openings
+
+[The star theorem](star.md) quantifies the failure of induction via a small residual core. Suppose Alice's first $t$ moves all use the marked vertex of $P_N$. If Bob declares $r$ disjoint pairs, guaranteeing their individual sums at most zero and an exterior contribution at most two at the mark including the bonus, then $3h\ge t$ and $2r\le t+h$ for $h$ internal red edges. The second inequality uses an attack on trees of pairs joined by an odd number of free edges. The construction attains the exact joint bounds. These results concern a specific set of guarantees and leave unrestricted play open.
+
+We originally obtained $r\le2h$ by counting blue incidences. The obstruction sharpens when Alice attacks an entire component rather than one pair at a time. Two independent reviews of the strengthened proof checked the attack and the construction. A further review identified that for even orders Alice can force one more red spoke than originally counted, subject to the board having room for a reply. The corrected last forced round gives $`N-2\lfloor(3N-2)/8\rfloor`$ as the exact minimum core size. At order six the third round permits two pairs and two survivors. The revised argument passed a further review. Running `python3 -B star.py` checks the construction at 4,762 feasible triples through order 40. The finite check supplements the all-orders proof.
+
+The public [K16 archive](https://github.com/srfahd/erdos-778/tree/debeceb70b0cdfc426a5d301a433bf3c8e5f1bc3) matched all 288 tracked files, and both `python3 -B path16.py` and `python3 -B spokes8.py` passed there.
