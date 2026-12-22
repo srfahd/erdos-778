@@ -111,7 +111,7 @@ def main(work):
         missing5 += bool(holes)
         if gaps[pos]:
             cap.append(pos)
-    assert (missing5, missing) == (2, 9)
+    assert (missing5, missing) == (2, 6)
     print("C guaranteed wins", 34 * 32 - missing, "of", 34 * 32)
     d = D + ("03",)
     assert gaps[d] == set("38 39 78 79 89".split())
@@ -147,10 +147,21 @@ def main(work):
     assert board(D) == board(E[:6] + ("06",))
     assert wa + wb + wc + wd + second("35") == 52
     assert (wa, wb, wc, wd, we) == (12, 12, 8, 16, 8)
+    # The two exceptional moves at E37 are covered by groups blue and more.
+    after07 = e + ("07", "05")
+    reps07 = "03 14 04 08 13 15 17 18 23 24 25 26 27 28 38 45 46 47 48 57 58 78".split()
+    weights07 = sizes(after07, ["89"], reps07 + ["16"])
+    assert sum(weights07[r] for r in reps07) == 29 and weights07["16"] == 1
+    assert board(after07 + ("16", "23")) == board(e + ("16", "23", "07", "05"))
+    assert any(
+        (relabel("17", m), relabel("15", m)) == ("07", "05")
+        for m in group(e + ("16", "23"), ["01"])
+    )
+    print("After 07/05, orbit weights", weights07)
     assert not extra
-    left5 = wa + wb + wc * missing5 + wd + we
-    left6 = wa + wb * 32 + wc * missing + wd * 3 + we * (len(gaps[e]) - 1)
-    assert (left5, left6) == (64, 524)
+    left5 = wa + wb + wc * missing5 + wd
+    left6 = wa + wb * 32 + wc * missing + wd * 3
+    assert (left5, left6) == (56, 492)
     print("Gaps per 34 at moves five and six", left5, left6)
     checked = "03 04 05 08 24 25 26 27 28 38 45 46 47 48 57 58 78".split()
     other = ["23"]

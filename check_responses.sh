@@ -45,11 +45,15 @@ for group in "$@"; do
         ;;
       blue)
         build switchT
-        "$work/switchT" 17 03 04 05 08 24 25 26 28 38 45 46 48 58
+        "$work/switchT" 17 03 04 05 08 24 25 26 28 38 45 46 48 58 > "$work/blue.log"
+        cat "$work/blue.log"
+        # This specific first response is also used in a transposition.
+        grep -q '^17 blue 15 verified,' "$work/blue.log"
         ;;
       more)
         build switchT -DBLUE_ADVICE
         for mv in 27 47 57 78; do "$work/switchT" "$mv"; done
+        "$work/switchT" --after "34 56 35 68 36 69 89 67 06 37 07 05" 03 14 04 08 13 15 17 18 23 24 25 26 27 28 38 45 46 47 48 57 58 78
         ;;
       continuations)
         build switchT

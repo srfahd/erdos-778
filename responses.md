@@ -64,20 +64,20 @@ There is a further restriction in X. Suppose Bob opens one of the pairs 16 and 2
 
 ## 3. C, D and E
 
-A blue policy wins against at least **1,079 of 1,088** ordered red histories of length two from C and **1,085 of 1,088** from D. In E it wins against at least **31 of 32** next red moves. A covered history includes a win against all subsequent red moves. There is no assumption of random play.
+A blue policy wins against at least **1,082 of 1,088** ordered red histories of length two from C and **1,085 of 1,088** from D. **Bob wins E against unrestricted play**, covering all 32 next red moves. A covered history includes a win against all subsequent red moves. There is no assumption of random play.
 
 In C start with blue 08. Of the 34 next red moves, 26 have full continuations in the root certificate. For the other eight use the following table.
 
 | Fifth red | Blue | Sixth red outside the blue proof |
 | --- | --- | --- |
 | 36, 58, 78 | 18 | None |
-| 18 | 19 | 09, 36, 39, 49, 89 |
+| 18 | 19 | 49, 89 |
 | 28 | 18 | None |
 | 38 | 36 | None |
 | 48 | 46 | None |
 | 89 | 67 | 18, 26, 36, 46 |
 
-The stored strategies initially leave twenty histories. Use the [additional continuations](continuations.txt) on the specified sixth moves. This leaves $5+4=9$ histories. In D start with blue 03. There are five exceptions to the root certificate, of which 39 and 79 follow from 38 and 78 by exchanging 8 and 9.
+The stored strategies initially leave twenty histories. Use the [additional continuations](continuations.txt) on the specified sixth moves. This leaves $2+4=6$ histories. In D start with blue 03. There are five exceptions to the root certificate, of which 39 and 79 follow from 38 and 78 by exchanging 8 and 9.
 
 | Fifth red | Blue | Sixth red outside the blue proof |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ The stored strategies initially leave twenty histories. Use the [additional cont
 | 78 or 79 | 16 | None |
 | 89 | 67 | 16, 26, 46 |
 
-In the last row the resulting state is exactly E followed by blue 03. Only the order of moves of each color differs. **Alice wins after E followed by blue 03**, by taking 26. The check with `redT.cpp` covered 805,115,187 subsequent blue edges. We do not claim uniqueness. Consequently the particular reply 67 after D followed by blue 03 and red 89 loses. After the fifth red 78 and blue 16, answer 26 by 49 using the additional continuation. After 79 use 48 instead. Only the three entries after 89 remain outside this blue proof. In E itself choose blue **37** instead. The certificate at this root has two exceptions, 07 and 16. The following calculations settle 16.
+In the last row the resulting state is exactly E followed by blue 03. Only the order of moves of each color differs. **Alice wins after E followed by blue 03**, by taking 26. The check with `redT.cpp` covered 805,115,187 subsequent blue edges. We do not claim uniqueness. Consequently the particular reply 67 after D followed by blue 03 and red 89 loses. After the fifth red 78 and blue 16, answer 26 by 49 using the additional continuation. After 79 use 48 instead. Only the three entries after 89 remain outside this blue proof. In E itself choose blue **37** instead. The certificate at this root has two exceptions, 07 and 16. The following calculations settle both.
 
 Two subsequent positions admit a sharper conclusion. In E after blue 37 and **16/17**, the unique winning red move among 30 is **07**. After that move and blue **03**, the unique winning red move among 28 is **27**. At the second position we can equally well use the move order 07/03 16/17. A red proof on the indicated move and a blue proof on every alternative establish each uniqueness statement. After 16 the exchange of 0 and 1 also excludes blue 07. These are local statements about specific choices by Bob.
 
@@ -143,6 +143,16 @@ c++ -O3 -std=c++17 -DBLUE_ADVICE switchT.cpp -o "$work/pn"
 
 The four further runs covered 246,788, 359,096, 111,748 and 149,424 red moves respectively.
 
+### The last branch after 37
+
+After E, blue 37 and red 07, play **05**. With 8 and 9 still interchangeable, the following 22 representatives cover 29 of the 30 red replies. The checking traversal examined 9,592 red moves below these roots.
+
+```sh
+"$work/pn" --after "34 56 35 68 36 69 89 67 06 37 07 05" 03 14 04 08 13 15 17 18 23 24 25 26 27 28 38 45 46 47 48 57 58 78
+```
+
+For the remaining red **16**, play **23**. This gives exactly the board after 16/23 07/05 instead of 07/05 16/23. At the position after 16/23 the swap of 0 and 1 transports the verified 17/15 to 07/05. The driver requires that particular verified reply to 17. This completes the proof for E. In particular Bob wins even though he cannot guarantee commitment by round fourteen.
+
 ### Combining the continuations
 
 Per initial red 34, follow the earlier strategy until [the five positions](triangle.md#4-going-beyond-the-exceptions). Choose 18 in A and B, 08 in C, 03 in D and 37 in E. Use the indicated blue strategies wherever they apply. In B after the one exceptional fifth red edge use the fallback strategy from B followed by blue 18, charging all 32 sixth edges to the gap. In A the exceptional sixth edge already wins for Alice in T. Use the fallback from A followed by blue 18 to control the size of the loss. In the other gaps use the fallback from just before the sixth red edge. These fallback ceilings are verified separately, so a player need only choose between the fallback and a winning strategy after seeing the next red move.
@@ -151,15 +161,15 @@ Per initial red 34, follow the earlier strategy until [the five positions](trian
 | --- | ---: | ---: | ---: |
 | A | 12 | 1 | 1 |
 | B | 12 | 1 | 32 |
-| C | 8 | 2 | 9 |
+| C | 8 | 2 | 6 |
 | D | 16 | 1 | 3 |
-| E | 8 | 1 | 1 |
+| E | 8 | 0 | 0 |
 
-Here D has weight eight from 06 followed by 36 and another eight from the reverse order, including exchanges of 0 and 1. E comes from the two choices after 89/67, with weight four each. These are upper bounds of **64** gaps through the fifth red move and **524** through the sixth, out of 1,860,480 and 59,535,360 histories per initial 34. This improves the coverage bound while identifying a forced loss of this policy. For example, Alice can choose the moves leading to A and then use Section 2.
+Here D has weight eight from 06 followed by 36 and another eight from the reverse order, including exchanges of 0 and 1. E comes from the two choices after 89/67, with weight four each. These are upper bounds of **56** gaps through the fifth red move and **492** through the sixth, out of 1,860,480 and 59,535,360 histories per initial 34. This improves the coverage bound while identifying a forced loss of this policy. For example, Alice can choose the moves leading to A and then use Section 2.
 
 ## 4. A later adaptive deadline
 
-Count rounds from the start of T. In each of A through E, no strategy can guarantee a [commitment](delay16.md) by the end of round twelve. The threshold, witness type and vertices may all depend on the play up to commitment. This excludes every positive odd threshold. For B through E this still leaves strategies that defer the choice longer or win without such a commitment. For A, Section 2 supersedes the deadline result.
+Count rounds from the start of T. In each of A through E, no strategy can guarantee a [commitment](delay16.md) by the end of round twelve. The threshold, witness type and vertices may all depend on the play up to commitment. This excludes every positive odd threshold. For B through D this still leaves strategies that defer the choice longer or win without such a commitment. The strategy in Section 3 does win in E. For A, Section 2 supersedes the deadline result.
 
 The 64 discarded replies already lose by [the five-position test](five.md). For the other 107 replies use the [earlier counterstrategy test](delay16.md#1-necessary-conditions), now allowing the minimum at Alice's turn to reach minus three. If she needs to play on, her recorded edge restores the minimum to at least minus two. Hence after each possible blue reply the minimum is again at least minus three. Scores of four are handled [as before](delay16.md#2-handling-a-score-of-four), with an independent check of the winning red demands at every early breach.
 
@@ -196,7 +206,7 @@ Use a 64-bit C++17 compiler with unsigned 128-bit integers, assertions enabled, 
 sh check_responses.sh
 ```
 
-For a shorter check, `sh check_responses.sh streams` replays the stored files, checks orbit counts, and computes coverage **conditional on the additional subtrees**. The group `sh check_responses.sh continuations` verifies every entry in [continuations.txt](continuations.txt) using the variable-threshold checker. The left side of each line specifies the proposal method and complete T prefix. On the right each edge is a red move from that same prefix. The methods `direct` and `proof` use the default and `BLUE_ADVICE` builds respectively. Each claimed positive must pass the verifying traversal. The remaining groups can be run separately as follows or by the individual commands throughout this note. The verification of A starts after each orbit representative of the first blue move.
+For a shorter check, `sh check_responses.sh streams` replays the stored files, checks orbit counts, and computes coverage **conditional on the additional subtrees**, including groups `blue` and `more`. The group `sh check_responses.sh continuations` verifies every entry in [continuations.txt](continuations.txt) using the variable-threshold checker. The left side of each line specifies the proposal method and complete T prefix. On the right each edge is a red move from that same prefix. The methods `direct` and `proof` use the default and `BLUE_ADVICE` builds respectively. Each claimed positive must pass the verifying traversal. The remaining groups can be run separately as follows or by the individual commands throughout this note. The verification of A starts after each orbit representative of the first blue move.
 
 ```sh
 sh check_responses.sh deadlines A E red blue more
