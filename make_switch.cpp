@@ -153,7 +153,8 @@ struct G {
 };
 
 int main(int argc, char** argv) {
-  if (argc != 2) return 2;
+  if (argc != 2 && !(argc == 3 && string(argv[2]) == "turn")) return 2;
+  const int expected = argc == 2 ? 11737 : 20;
   out.open(argv[1], ios::binary);
   if (!out) return 2;
   string side, history;
@@ -175,5 +176,5 @@ int main(int argc, char** argv) {
   out.close();
   cout << roots << " roots, " << proven.size() << " non-leaves, "
        << replies << " moves" << endl;
-  return !out || roots != 11737 || !cin.eof() || cin.bad();
+  return !out || roots != expected || !cin.eof() || cin.bad();
 }

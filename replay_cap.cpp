@@ -12,6 +12,10 @@ using namespace std;
 static ifstream strategy;
 static unordered_set<string> proved;
 static uint64_t replies, leaves;
+// Optional trace of an actual branch consisting entirely of graph moves.
+// Normal certificate replay never uses a target.
+static string target;
+static bool found = false;
 
 struct Board {
   int need[10] = {4, 3, 3, 3, 3, 3, 3, 3, 3, 3};
@@ -125,9 +129,13 @@ struct Board {
       throw runtime_error("invalid rank");
     return code[rank];
   }
-  void check() {
+  void check(int offset = -1) {
     reduce();
     if (none_of(active, active + 10, [](bool b) { return b; })) {
+      if (offset >= 0 && size_t(offset) == target.size()) {
+        found = true;
+        cout << "All demands discharged at reply " << replies << endl;
+      }
       ++leaves;
       return;
     }
@@ -149,7 +157,16 @@ struct Board {
           throw runtime_error("bad or missing byte");
         child.claim(c / 10, c % 10, true);
         ++replies;
-        child.check();
+        // Match only literal graph edges, never an abstract single.
+        int next = -1;
+        if (offset >= 0 && size_t(offset + 4) <= target.size() &&
+            i != j && c / 10 != c % 10 &&
+            target.compare(offset, 4, to_string(10 * i + j) + to_string(c)) == 0) {
+          next = offset + 4;
+          cout << replies << " " << 10 * i + j << "/" << c << endl;
+        }
+        child.check(next);
+        if (found) return;
       }
     if (!moved)
       throw runtime_error("unmet requirement");
@@ -158,13 +175,17 @@ struct Board {
 };
 
 int main(int argc, char **argv) {
-  if (argc != 2)
-    return 2;
+  if (argc != 2 && argc != 3) return 2;
+  if (argc == 3) {
+    target = argv[2];
+    if (target.empty() || target.size() % 4) return 2;
+  }
   strategy.open(argv[1], ios::binary);
   if (!strategy)
     return 2;
   try {
-    Board{}.check();
+    Board{}.check(target.empty() ? -1 : 0);
+    if (!target.empty()) return found ? 0 : 1;
     if (strategy.get() != EOF || strategy.bad())
       throw runtime_error("trailing bytes or read error");
     cout << "P10 cap 3 verified, non-leaves " << proved.size() << ", replies "

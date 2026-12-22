@@ -85,7 +85,8 @@ struct Position {
 };
 
 int main(int argc, char** argv) {
-  if (argc != 2) return 2;
+  if (argc != 2 && !(argc == 3 && string(argv[2]) == "turn")) return 2;
+  const int expected = argc == 2 ? 11737 : 20;
   certificate.open(argv[1], ios::binary);
   if (!certificate) return 2;
   int roots = 0;
@@ -107,7 +108,7 @@ int main(int argc, char** argv) {
       initial.visit(turn == 1);
       ++roots;
     }
-    if (!cin.eof() || cin.bad() || roots != 11737)
+    if (!cin.eof() || cin.bad() || roots != expected)
       throw runtime_error("missing or extra roots");
     if (certificate.get() != EOF || certificate.bad())
       throw runtime_error("trailing bytes or read error");
