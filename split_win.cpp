@@ -391,7 +391,11 @@ struct Q : C {
     EACH(i, act) if (slack(i) < 0) danger = true;
     if (danger)
       return false;
+#ifdef ONLY_FOUR
+    if (goal(4)) {
+#else
     if (goal(4) || goal(2)) {
+#endif
       ref.set(a, b, 1);
       ++stops;
       return true;

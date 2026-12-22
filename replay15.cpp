@@ -163,6 +163,9 @@ struct Board {
 
   void target(int t, int i, int j, int k) const {
     assert(t == 2 || t == 4);
+#ifdef ONLY_FOUR
+    assert(t == 4);
+#endif
     assert(has(i));
     Board b = *this;
     for (int v = 0; v < n; ++v) if (has(v)) b.s[v] = t - s[v];

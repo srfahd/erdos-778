@@ -14,7 +14,7 @@ struct H {
 };
 unordered_set<U, H> verified, initial;
 long long reps = 0, one = 0, proj = 0, singles = 0, unrolled = 0, halln = 0,
-          cand[2][2][6];
+          cand[2][2][9];
 using mask_t = unsigned;
 int fst(mask_t x) { return __builtin_ctz(x); }
 int pop(mask_t x) { return __builtin_popcount(x); }
@@ -263,6 +263,10 @@ struct Initial {
     if (initial.count(key))
       return;
     for (int t : {4, 2}) {
+#ifdef ONLY_FOUR
+      if (t != 4)
+        continue;
+#endif
       for (int i = 0; i < 10; ++i)
         if (d[i] <= 1 - t) {
           for (int j = -1; j < 10; ++j)
@@ -293,7 +297,7 @@ struct Initial {
         }
     }
     emit15(254);
-    assert(rounds < 5);
+    assert(rounds < LIMIT);
     for (int i = 0; i < 10; ++i)
       for (int j = 0; j < i; ++j)
         if (graph[i] >> j & 1) {
@@ -324,6 +328,7 @@ struct Initial {
     initial.insert(key);
   }
 };
+#ifndef PRELOAD10
 int main() {
   Q x;
   x.act = x.mask = 1023;
@@ -348,3 +353,5 @@ int main() {
       puts("");
     }
 }
+
+#endif
