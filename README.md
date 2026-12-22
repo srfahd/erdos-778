@@ -12,7 +12,7 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 | --- | --- | --- |
 | (i) Clique number, one edge each | Partial | [Fixed replies](pairing.md) cannot guarantee Bob a tie on sufficiently large boards, even after a short adaptive opening. |
 | (ii) Clique number, one against two | All orders in the question | [Proof by ranges](#proof-by-ranges) that Bob wins for every $n>3$. |
-| (iii) Maximum degree, one edge each | Partial | Bob wins for orders [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md) [16](win16.md) and [17](win17.md), and [on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
+| (iii) Maximum degree, one edge each | Partial | Bob wins for orders [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md), [16](win16.md) and [17](win17.md), and [on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
@@ -27,6 +27,8 @@ sh check17.sh win
 ```
 
 This checks all opening tables, the partition into 43 splits and the nine-vertex game on the last line, and the five underlying finite certificates. For details see [the proof](win17.md#4-checking-the-proof).
+
+The [submission of the complete proof for this order](SUBMISSION17.md) is pending due to a site quota limit.
 
 ### Earlier approaches at order 17
 
