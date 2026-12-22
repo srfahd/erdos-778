@@ -20,6 +20,8 @@ For all orders from eight onward, Bob wins (iii) if Alice interrupts the initial
 
 A separate [strategy-stealing argument](steal.md) shows that any winning strategy for Alice would have to allow plays in which either endpoint of her opening edge is the unique vertex of maximum red degree. The [irregular-graph extension](irregular.md) identifies a possible exception and gives examples. Any winning strategy on a clique must allow at least $n-1$ [possible unique red maximizers](cover.md). It cannot guarantee that one vertex remains a maximizer [after any prescribed first reply](sameprefix.md).
 
+The [submission of the interruption theorems, structural results and reductions](SUBMISSION18.md) was acknowledged as [fnhuu5](https://erdosproblemaday.com/submission/fnhuu5).
+
 Two general results delimit possible strategies in (iii). In some [legal positions for every order from nine onward](witnesses.md), Bob wins but needs $`\lfloor(n-1)/2\rfloor`$ possible witnesses if he is to designate them immediately. A separate [conditional obstruction](four.md) applies to using a hypothetical first-player win on a smaller clique when adding four vertices.
 
 ### Part (iii) at order 18

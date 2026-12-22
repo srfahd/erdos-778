@@ -894,3 +894,7 @@ c++ -O3 -std=c++17 -Wall -Wextra three_even.cpp -o /tmp/three_even
 /tmp/three_even
 python3 -B obstruction3.py
 ```
+
+### Receipt for the interruption theorems
+
+The public GitHub archive for [2393a04](https://github.com/srfahd/erdos-778/tree/2393a04f756e9ce0cc62d9b2a30c9f7af3d2bb9e) matched all 396 tracked files. The eleven Python scripts for the new reductions, star arguments and extremum statements, plus the C++ three-interruption checker, passed from that download. The [grouped submission](SUBMISSION18.md) was acknowledged as **fnhuu5** on 22 December 2026. Like **sdsahj**, it is a partial result on (iii). A receipt confirms entry to the queue only.
