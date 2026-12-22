@@ -1,11 +1,16 @@
-"""Independently replay the C, D and E strategies in five.txt."""
+"""Independently replay the blue strategies and the two red continuations in five.txt."""
 
 import os
 import lzma
 import tempfile
 from pathlib import Path
 from subprocess import run as invoke
-from triangle import board, group, relabel
+from triangle import board, group, relabel, sizes
+
+X = tuple("34 56 05 06 67 68 69".split())
+A = X + ("26", "16")
+B = tuple("34 56 57 68 69 26 16".split())
+reps = "07 08 25 27 28 36 79 89 03 35 38 23 37 57 58 13 17 15 18".split()
 
 C = tuple("34 56 35 68 06 69 16".split())
 D = C[:-1] + ("36",)
@@ -28,15 +33,30 @@ def main(work):
         )
     run(work / "offAB")
 
+    print("A blue orbits", sizes(A, ["34", "79"], reps))
+    assert board(A)[1] == board(B)[1]
+
     def stream(name):
         p = work / name
         p.write_bytes(
-            lzma.decompress(Path("certificates/five", name + ".xz").read_bytes())
+            lzma.decompress(
+                Path(
+                    "certificates",
+                    "triangle" if name == "d056769" else "five",
+                    name + ".xz",
+                ).read_bytes()
+            )
         )
         return p
 
     gaps = {}
-    for line in Path("five.txt").read_text().splitlines():
+    rows = Path("five.txt").read_text().splitlines()
+    rows += [
+        r
+        for r in Path("triangle.txt").read_text().splitlines()
+        if r.startswith("d056769 ")
+    ]
+    for line in rows:
         name, depth, _, *args = line.split()
         moves = list(args)
         omit = set()
@@ -53,7 +73,21 @@ def main(work):
     c = C + ("08",)
     assert gaps[c] == set("18 28 38 48 58 78 89 36".split())
     missing = 0
-    cap = [c]
+    assert gaps[X + ("16",)] == {"26"} and gaps[X + ("26",)] == {"16"}
+    assert gaps[X + ("28",)] == {"18"}
+    # If Bob enters both pairs at X and Alice takes the other edge of
+    # each, the resulting position is one of two known red wins.
+    targets = [board(A + ("18", "28")), board(A + ("28", "18"))]
+    for v, w in ("68", "86"):
+        for i, j in ("12", "21"):
+            for k, l in ("12", "21"):
+                free, score = board(X + (i + v, j + v, k + w, l + w))
+                if score[1] < score[2]:
+                    perm = dict(enumerate([0, 2, 1, 3, 4, 5, 6, 7, 8, 9]))
+                    free = {relabel(edge, perm) for edge in free}
+                    score[1], score[2] = score[2], score[1]
+                assert (free, score) in targets
+    cap = [c, A + ("18",), B + ("18",)]
     for move in sorted(gaps[c]):
         reply = {"18": "19", "38": "36", "48": "46", "89": "67"}.get(move, "18")
         pos = c + (move, reply)
@@ -78,6 +112,33 @@ def main(work):
     e = E + ("37",)
     assert gaps[e] == {"07", "16"}
     run(work / "capT", input="".join(" ".join(p) + "\n" for p in cap + [e]))
+
+    # Compute the multiplicities of ordered red histories. D comes from
+    # two distinct move orders, both admitting the 0/1 exchange.
+    def weight(seq, edge, blocks):
+        return len({relabel(edge, m) for m in group(seq, blocks)})
+
+    def second(edge):
+        return weight(("34", "56"), edge, ["01", "34", "56", "789"])
+
+    wa = second("05") * weight(A[:4], "67", ["789"])
+    wb = second("57") * weight(B[:6], "16", ["01"])
+    wc = second("35") * weight(C[:4], "06", ["01"])
+    wd = wc + second("35") * weight(E[:6], "06", ["01"])
+    we = second("35") * weight(E[:8], "06", ["01"])
+    assert board(D) == board(E[:6] + ("06",))
+    assert wa + wb + wc + wd + second("35") == 52
+    assert (wa, wb, wc, wd, we) == (12, 12, 8, 16, 8)
+    left5 = wa + wb + wc * 5 + wd * 3 + we
+    left6 = wa + wb * 32 + wc * missing + wd * 5 + we * len(gaps[e])
+    assert (left5, left6) == (120, 652)
+    print("Gaps per 34 at moves five and six", left5, left6)
+    checked = "03 04 24 25 26 27 28 38 45 46 47 48 57 58 78".split()
+    other = "05 08 23".split()
+    pos = e + ("16",)
+    sizes(pos, ["01", "89"], checked + ["07"] + other)
+    remaining = {relabel(edge, m) for edge in other for m in group(pos, ["01", "89"])}
+    print("E 37 16 remaining blue candidates", *sorted(remaining))
     assert {relabel("17", m) for m in group(e + ("16",), ["01"])} == {"07", "17"}
     first = e + ("16", "17")
     second = e + ("07", "03", "16", "17")
