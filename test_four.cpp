@@ -1,0 +1,463 @@
+// Check the obstruction to a commitment in four rounds.
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+using m = unsigned;
+using ll = unsigned long long;
+constexpr int W = 10;
+constexpr int width = 24;
+struct Memo {
+  ll key;
+  ll key2;
+  int get(ll a, ll b) { return key == a && (key2 >> 1) == b ? key2 & 1 : -1; }
+  void set(ll a, ll b, int v) {
+    key = a;
+    key2 = (b << 1) | v;
+  }
+};
+static Memo table[1u << width], cap[1u << 24];
+inline ll hashkey(ll a, ll b) {
+  return ((a * 0x9E3779B97F4A7C15ULL) ^ (b * 0x3C79AC492BA7B653ULL)) *
+         0xD6E8FEB86659FD93ULL;
+}
+ll cc = 0, cn = 0;
+inline int pc(m x) { return __builtin_popcount(x); }
+inline int id(m x) { return __builtin_ctz(x); }
+#define EACH(i, g)                                                             \
+  for (m t##i = (g), i; t##i && (i = id(t##i), 1); t##i &= t##i - 1)
+struct Move {
+  int w, i, j;
+  bool operator<(const Move &b) const { return w > b.w; }
+};
+struct C {
+  int D[W] = {};
+  m g[W] = {};
+  int st[W] = {};
+  m act = 0;
+  void move(int i, int j, int blue) {
+    if (i == j)
+      --st[i];
+    else {
+      g[i] ^= 1u << j;
+      g[j] ^= 1u << i;
+      D[j] -= blue;
+    }
+    D[i] -= blue;
+  }
+  int slack(int i) { return pc(g[i]) + st[i] - 2 * D[i]; }
+  int hall() {
+    int d[1 << W] = {}, s[W];
+    EACH(i, act) {
+      s[i] = slack(i);
+      if (s[i] < 0)
+        return -1;
+    }
+    m fixed = 0;
+    for (m t = (-act) & act; t; t = (t - act) & act) {
+      int i = id(t);
+      m rest = t & (t - 1);
+      d[t] = d[rest] + pc(g[i] & rest) - s[i];
+      if (d[t] > d[fixed])
+        fixed = t;
+    }
+    if (!fixed)
+      return 1;
+    int e = d[fixed];
+    int total = 0;
+    m z = 0;
+    EACH(i, fixed) {
+      int d = slack(i), n = pc(g[i] & fixed);
+      total += n;
+      if (d == 0) {
+        if (g[i] & z)
+          return -1;
+        z |= 1u << i;
+      }
+    }
+    if (e == 1)
+      return total / 2 >= pc(fixed) ? 1 : -1;
+    if (fixed != act) {
+      EACH(i, fixed) {
+        int count = st[i] + pc(g[i] & ~fixed);
+        D[i] -= count / 2;
+        st[i] = count & 1;
+        g[i] &= fixed;
+      }
+      act = fixed;
+    }
+    return 0;
+  }
+  int simplify() {
+    m del = 0, zero = 0;
+    EACH(i, act) {
+      if (st[i] >= 2 * D[i])
+        del |= 1u << i;
+      else {
+        int s = slack(i);
+        if (s < 0)
+          return -1;
+        if (!s) {
+          if (g[i] & zero)
+            return -1;
+          zero |= 1u << i;
+        }
+      }
+    }
+    while (del) {
+      int i = id(del);
+      act ^= 1u << i;
+      del &= del - 1;
+      EACH(j, g[i]) {
+        g[j] ^= 1u << i;
+        if (++st[j] >= 2 * D[j])
+          del |= 1u << j;
+      }
+    }
+    EACH(i, act) {
+      D[i] -= st[i] / 2;
+      st[i] %= 2;
+    }
+    return !act;
+  }
+  void key(ll &a, ll &b) {
+    int p[W], r[W], k = 0;
+    ll h[W], z[W];
+    EACH(i, act) {
+      p[k++] = i;
+      h[i] = 1 + pc(g[i]) * 4099 + D[i] * 257 + st[i] * 17;
+    }
+    EACH(i, act) {
+      z[i] = h[i] * 177701u;
+      EACH(j, g[i]) z[i] += h[j] * h[j];
+    }
+    sort(p, p + k,
+         [&](int i, int j) { return z[i] < z[j] || (z[i] == z[j] && i < j); });
+    a = 1;
+    b = 0;
+    for (int i = 0; i < k; ++i) {
+      int x = p[i];
+      r[x] = i;
+      if (D[x] < 1 || D[x] > 7 || st[x] > 1)
+        abort();
+      a = (a << 4) | (2 * D[x] + st[x]);
+    }
+    for (int i = 1; i < k; ++i) {
+      int t = 0;
+      EACH(j, g[p[i]]) t |= 1 << r[j];
+      b = (b << i) | (t & ((1u << i) - 1));
+    }
+  }
+  int moves(Move *choices, bool blue) {
+    int w[W], total = 0;
+    m must = 0;
+    EACH(i, act) {
+      int d = slack(i);
+      if (d < 0 && !blue)
+        abort();
+      if (d < 0)
+        must |= 1u << i;
+      w[i] = 10000 / (2 + d) + (blue ? -150 : 150) * D[i] + pc(g[i]);
+    }
+    EACH(i, act) {
+      EACH(j, g[i] & ((1u << i) - 1))
+      if (!(must & ~((1u << i) | (1u << j))))
+        choices[total++] = {w[i] + w[j], int(i), int(j)};
+      if (st[i] && !(must & ~(1u << i)))
+        choices[total++] = {w[i], int(i), int(i)};
+    }
+    sort(choices, choices + total);
+    return total;
+  }
+  bool win() {
+    ++cc;
+    int x = simplify();
+    if (x)
+      return x == 1;
+    ll a, b;
+    key(a, b);
+    auto &ref = cap[hashkey(a, b) >> (64 - 24)];
+    int v = ref.get(a, b);
+    if (v != -1)
+      return v;
+    ++cn;
+    int hv = hall();
+    if (hv) {
+      ref.set(a, b, hv > 0);
+      return hv > 0;
+    }
+
+    Move reds[60];
+    int q = moves(reds, false);
+    if (!q)
+      abort();
+    for (int l = 0; l < q; ++l) {
+      C u = *this;
+      u.move(reds[l].i, reds[l].j, 0);
+      bool yes = false;
+      Move blues[60];
+      int p = u.moves(blues, true);
+      for (int k = 0; k < p; ++k) {
+        C h = u;
+        h.move(blues[k].i, blues[k].j, 1);
+        if (h.win()) {
+          yes = true;
+          break;
+        }
+      }
+      if (!yes) {
+        ref.set(a, b, 0);
+        return false;
+      }
+    }
+    ref.set(a, b, 1);
+    return true;
+  }
+};
+
+constexpr int LIMIT = 4;
+ll calls = 0, nodes = 0, stops = 0;
+// D stores remaining blue demand at threshold 4 until a target is selected.
+struct Q : C {
+  m mask = 0;
+  C merge(int i, int j, int t) {
+    C h = *this;
+    // Merge i and j, conceding any internal edge to red.
+    h.act ^= 1u << j;
+    if (t == 2) {
+      EACH(k, act)++ h.D[k];
+    }
+    h.D[i] += h.D[j] + 2 * t - 1;
+    h.st[i] += st[j];
+    m duplicate = g[i] & g[j];
+    h.g[i] = (g[i] ^ g[j]) & h.act & ~(1u << i);
+    EACH(t, g[j] & ~(1u << i)) {
+      h.g[t] ^= (1u << j) | (1u << i);
+      if (duplicate >> t & 1) {
+        --h.D[i];
+        --h.D[t];
+      }
+    }
+    return h;
+  }
+  void key2(ll &a, ll &b) {
+    int p[W], r[W], k = 0;
+    ll h[W], z[W];
+    EACH(i, act) {
+      p[k++] = i;
+      h[i] = 1 + pc(g[i]) * 4099 + (D[i] + 3) * 257 + st[i] * 17 +
+             (mask >> i & 1) * 13761;
+    }
+    EACH(i, act) {
+      z[i] = h[i] * 177701u;
+      EACH(j, g[i]) z[i] += h[j] * h[j];
+    }
+    sort(p, p + k,
+         [&](int i, int j) { return z[i] < z[j] || (z[i] == z[j] && i < j); });
+    a = 1;
+    b = 0;
+    for (int i = 0; i < k; ++i) {
+      int x = p[i];
+      r[x] = i;
+      if (D[x] < -9 || D[x] > 10)
+        abort();
+      a = (a << 5) | (D[x] + 9);
+    }
+    for (int i = 1; i < k; ++i) {
+      int t = 0;
+      EACH(j, g[p[i]]) t |= 1 << r[j];
+      b = (b << i) | (t & ((1u << i) - 1));
+    }
+  }
+  int qmoves(Move *choices, bool blue) {
+    int w[W], total = 0;
+    m must = 0;
+    EACH(i, act) {
+      int d = slack(i), f = pc(g[i]) + st[i];
+      int v = 4 - d;
+      if (blue) {
+        if (v >= 5)
+          w[i] = v * 10000;
+        else if (v <= -2 && (mask >> i & 1))
+          w[i] = 5000 - 100 * v - f;
+        else if (v < 0 && (mask >> i & 1))
+          w[i] = 2200 + f;
+        else if (v == 3)
+          w[i] = 1400 - f;
+        else if (v == 0 && (mask >> i & 1))
+          w[i] = 1400 + f;
+        else
+          w[i] = 120 + v * 250 + f;
+      } else {
+        if (v >= 3)
+          w[i] = v * 600;
+        else if (v <= -2 && (mask >> i & 1))
+          w[i] = 4000 + f;
+        else if (v >= 2)
+          w[i] = 1450 + f;
+        else
+          w[i] = abs(v) * 500 - v * 50 + f;
+      }
+    }
+    EACH(i, act) {
+      EACH(j, g[i] & ((1u << i) - 1))
+      if (!(must & ~((1u << i) | (1u << j))))
+        choices[total++] = {w[i] + w[j], int(i), int(j)};
+      if (st[i] && !(must & ~(1u << i)))
+        choices[total++] = {w[i], int(i), int(i)};
+    }
+    sort(choices, choices + total);
+    return total;
+  }
+
+  static bool loop(C h, int i, int left) {
+    C alt = h;
+    if (alt.win())
+      return true;
+    alt = h;
+    alt.D[i] -= 2;
+    if (!alt.win())
+      return false;
+    bool ok = false;
+    EACH(k, h.act) {
+      EACH(l, h.g[k] & ((1u << k) - 1)) {
+        C u = h;
+        u.move(k, l, true);
+        if (u.win())
+          ok = true;
+        if (ok)
+          break;
+      }
+      if (ok)
+        break;
+    }
+    if (!ok)
+      return false;
+    if (!left)
+      return true;
+    EACH(k, h.act) {
+      EACH(l, h.g[k] & ((1u << k) - 1)) {
+        C u = h;
+        u.move(k, l, false);
+        C w = u;
+        w.D[i] -= 2;
+        if (w.win())
+          continue;
+        bool reply = false;
+        EACH(v, u.act) {
+          EACH(b, u.g[v] & ((1u << v) - 1)) {
+            C z = u;
+            z.move(v, b, true);
+            if (loop(z, i, left - 1)) {
+              reply = true;
+              break;
+            }
+          }
+          if (reply)
+            break;
+        }
+        if (!reply)
+          return false;
+      }
+    }
+    return true;
+  }
+  bool goal(int t) {
+    // At most L<=4 rounds, no score below -5. A target t>=6 is impossible.
+    EACH(i, act) {
+      int a = 4 - slack(i);
+      if (a <= -t) {
+        C h = *this;
+        if (t == 2) {
+          EACH(k, act)++ h.D[k];
+        }
+        h.D[i] += t;
+        if (h.win())
+          return true;
+      }
+      EACH(j, act & ((1u << i) - 1)) {
+        int b = 4 - slack(j);
+        if (a + b > 2 - 2 * t)
+          continue;
+        C h = merge(i, j, t);
+        if (!(g[i] >> j & 1)) {
+          if (h.win())
+            return true;
+          continue;
+        }
+
+        if (loop(h, i, 2))
+          return true;
+      }
+    }
+    return false;
+  }
+  // Search every open move and overestimate the committing power of Bob.
+  bool solve(int depth = 0, bool fast = false) {
+    if (++calls % 10000000 == 0)
+      fprintf(stderr, "calls %llu nodes %llu ok %llu cc %llu cn %llu t %.2lf\n",
+              calls, nodes, stops, cc, cn, double(clock()) / CLOCKS_PER_SEC);
+    ll a, b;
+    key2(a, b);
+    auto &ref = table[hashkey(a, b) >> (64 - width)];
+    int v = ref.get(a, b);
+    if (v != -1)
+      return v;
+    if (goal(4) || goal(2)) {
+      ref.set(a, b, 1);
+      ++stops;
+      return true;
+    }
+    if (fast || depth == LIMIT)
+      return false;
+    ++nodes;
+    Move reds[60];
+    int q = qmoves(reds, false);
+    if (!q)
+      abort();
+    for (int l = 0; l < q; ++l) {
+      Q u = *this;
+      u.move(reds[l].i, reds[l].j, 0);
+      bool yes = false;
+      Move blues[60];
+      int p = u.qmoves(blues, true);
+      for (int step = 0; step < 2 && !yes; step++) {
+        if (step == 1 && depth + 1 == LIMIT)
+          break;
+        for (int k = 0; k < p; ++k) {
+          Q h = u;
+          h.move(blues[k].i, blues[k].j, 1);
+          if (h.solve(depth + 1, step == 0)) {
+            yes = true;
+            break;
+          }
+        }
+      }
+      if (!yes) {
+        ref.set(a, b, 0);
+        return false;
+      }
+    }
+    ref.set(a, b, 1);
+    return true;
+  }
+};
+int main() {
+  Q h;
+  h.act = h.mask = (1u << W) - 1;
+  for (int i = 0; i < W; ++i) {
+    h.g[i] = h.act ^ (1u << i);
+    h.D[i] = 2 + (i < 5);
+  }
+
+  bool res = h.solve();
+  fprintf(stderr,
+          "limit %d relaxed win %d calls %llu nodes %llu stops %llu cc %llu cn "
+          "%llu t "
+          "%.2lf\n",
+          LIMIT, res, calls, nodes, stops, cc, cn,
+          double(clock()) / CLOCKS_PER_SEC);
+  return res ? 1 : 0;
+}
