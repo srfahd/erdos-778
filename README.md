@@ -18,6 +18,10 @@ In a fixed pairing strategy Bob partitions the available edges into pairs and re
 
 Two general results delimit possible strategies in (iii). In some [legal positions for every order from nine onward](witnesses.md), Bob wins but needs $`\lfloor(n-1)/2\rfloor`$ possible witnesses if he is to designate them immediately. A separate [conditional obstruction](four.md) applies to using a hypothetical first-player win on a smaller clique when adding four vertices.
 
+### Part (iii) at order 18
+
+**[Two sufficient games remain](pad18.md#eliminating-m-for-every-order-in-the-theorem).** W10 has two adjacent preplayed red edges. D10 has one preplayed red edge and an extra two at a vertex off that edge. Alice moves next in each. The same proof gives a conditional reduction at every order from seventeen onwards, with two more hypotheses for the general case. The [even auxiliary games](even14.md) supply those hypotheses at eighteen. Use `python3 -B pad18.py` and `sh check_even14.sh`. The question for eighteen is still open here.
+
 ### Part (iii) at order 17
 
 **[Bob wins against every legal play by Alice](win17.md).** Bob holds off on withdrawals in the critical branch. He plays [16 after 46](reply46.md) and [19 after 78](final17.md) on two different lines. In the latter he reserves an edge inside the final group of nine. This lets him use the W strategy, which gives Alice two preplayed red edges with a common endpoint. The first unclassified order here is 18.
@@ -60,7 +64,7 @@ A [two-round opening](sixteen.md) reduces the remaining question for this strate
 
 The [two-round classification](exterior16.md) applies to all even orders from twelve onward. Under the stated exterior guarantees, a winning strategy exists exactly when Bob wins the marked game on four fewer vertices. Both possible first blue move types are included.
 
-**[Alice wins position A](responses.md)** against all 33 blue moves and all later choices. [Alice can reach A on move 87](lift.md) if Bob follows the indicated opening, even with adaptive exterior replies under its guarantees. Bob needs an earlier change of policy in this line. In B after blue 28 Alice wins uniquely with 18. After blue 18 only red 28 could win. In C and D at most 4 and 3 histories out of 1,088 remain outside the respective blue strategies. **[Bob wins E](responses.md#the-last-branch-after-37)** with 37, meeting 16 by the unique winning reply 23 and 07 by 05. In C after 08 and 89 [blue 67 loses to red 18](c89.md). In D after 03 and 89 [all four blue moves at 6 lose](d89.md). The [commitment obstruction](responses.md#4-a-later-adaptive-deadline) holds through round twelve in B, thirteen in C and D, and fourteen in E.
+**[Alice wins position A](responses.md)** against all 33 blue moves and all later choices. [Alice can reach A on move 87](lift.md) if Bob follows the indicated opening, even with adaptive exterior replies under its guarantees. Bob needs an earlier change of policy in this line. In B after blue 28 Alice wins uniquely with 18. After blue 18 only red 28 could win. [Further red wins](extra34.md) now exclude eleven blue moves in B, three in X and eight in D after 03 and 89. In C and D at most 4 and 3 histories out of 1,088 remain outside the respective blue strategies. **[Bob wins E](responses.md#the-last-branch-after-37)** with 37, meeting 16 by the unique winning reply 23 and 07 by 05. In C after 08 and 89 [blue 67 loses to red 18](c89.md). In D after 03 and 89 [all four blue moves at 6 lose](d89.md). The [commitment obstruction](responses.md#4-a-later-adaptive-deadline) holds through round twelve in B, thirteen in C and D, and fourteen in E.
 
 ```sh
 sh check16.sh

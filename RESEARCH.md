@@ -818,3 +818,13 @@ python3 -B pad18.py
 ```
 
 An attempt to generate the usual joint target at three for W10 and M10 produced no certificate. The search uses pruning and a deadline. Neither negative search implies a red win. Next try variable thresholds on W10 and change the policy in the 46 branch before the first reduction to ten. The submission form still returned error 1027 at 20:58 UTC.
+
+### Removing the disjoint two-red-edge game
+
+A clean public archive of `1437614` matched all 372 files, including the corrections to the two-leaf game. The checks for seventeen, the four even-order auxiliaries and the first lifting theorem succeeded from this archive. Review of the lifting step checked the 89 transition under 1,440 assignments and all mixed orientations. At order eighteen the last 139 choices are 70 P10, fourteen Q12 and 55 W10 after the change to 89.
+
+Now [M is unnecessary](pad18.md#eliminating-m-for-every-order-in-the-theorem). To see this in the proof of Q, use two pending edges when the first two red edges are disjoint, and reserve an edge of the surviving clique when Alice joins the two special vertices. In the 46 branch two shortened continuations and a change to the response after 9A reduce the remaining uses of W and D to 18 and 25 terminal lines. An independent reviewer checked the shorter table and the auxiliary argument. The new goal at eighteen is W10 and D10 or an opening avoiding them.
+
+### Further verification in the old 34 branch
+
+[The checked red wins](extra34.md) exclude three blue moves in X, eleven in B, and eight in D after 03/89, counting the earlier results. An independent reviewer compared the instrumented search and verification code with redT.cpp, reviewed the completed logs and reproduced the off-path exclusions for the uniqueness statements. Each positive has its own verifying traversal. The reviewer did not repeat the hours-long traversals. These conclusions count only cases with completed audits, even where an earlier search already suggested a first move. Next check the other direction of the 18/28 pair in B.
