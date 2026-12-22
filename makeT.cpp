@@ -3,6 +3,9 @@
 #define main unused_joint_main
 #include "make_joint.cpp"
 #undef main
+// An optional last argument, except=..., lists only first red moves
+// after the prescribed prefix. No exception applies on a later turn.
+static bool excepted[10][10];
 #include <cassert>
 #include <unordered_map>
 
@@ -210,6 +213,8 @@ struct T : Q {
     if (!n)
       return false;
     for (int i = 0; i < n; ++i) {
+      if (!depth && excepted[red[i].i][red[i].j])
+        continue;
       T x = *this;
       x.move(red[i].i, red[i].j, 0);
       int p = x.choices(blue, true);
@@ -260,6 +265,8 @@ struct T : Q {
     }
     emit(255);
     EACH(i, act) EACH(j, g[i] & ((1u << i) - 1)) {
+      if (!depth && excepted[i][j])
+        continue;
       T x = rep;
       x.move(renamed[i], renamed[j], 0);
       Move blue[50];
@@ -287,6 +294,20 @@ struct T : Q {
 };
 
 int main(int argc, char **argv) {
+  if (argc > 1 && string(argv[argc - 1]).find("except=") == 0) {
+    string edges = string(argv[--argc]).substr(7);
+    if (edges.empty() || edges.size() % 2 ||
+        edges.find_first_not_of("0123456789") != string::npos)
+      return 2;
+    for (size_t n = 0; n < edges.size(); n += 2) {
+      int a = edges[n] - '0', b = edges[n + 1] - '0';
+      if (a >= b || excepted[b][a])
+        return 2;
+      excepted[b][a] = true;
+    }
+    fprintf(stderr, "Excluding ONLY at first red turn after prefix: %s\n",
+            edges.c_str());
+  }
   if (argc < 6 || argc % 2)
     return 2;
   T h;
@@ -312,6 +333,17 @@ int main(int argc, char **argv) {
       return 2;
     h.move(a, b, i % 2);
   }
+  int available = 0;
+  for (int i = 1; i < W; ++i)
+    for (int j = 0; j < i; ++j) {
+      bool free = h.g[i] >> j & 1;
+      if (excepted[i][j] && !free)
+        return 2;
+      if (free && !excepted[i][j])
+        ++available;
+    }
+  if (!available)
+    return 2;
   bool won = h.solve();
   fprintf(stderr,
           "won %d calls %llu expanded %llu successes %zu fixed calls %llu "

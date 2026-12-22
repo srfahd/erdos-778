@@ -7,7 +7,7 @@
 
 long long singleTargets, reservedPairs, beforeTarget;
 
-void audit(Position p, int left) {
+void audit(Position p, int left, const bool *omit = nullptr) {
   C(left >= 0 && p.active == 1023 && p.allowed == 1023);
   p.project(p.active);
   Graph g(p);
@@ -18,13 +18,18 @@ void audit(Position p, int left) {
   int action = byte_in();
   if (action == 255) {
     C(left > 0 && p.n > 0);
+    int n = 0;
     for (int l = 0; l < p.n; ++l) {
+      if (omit && omit[p.move[l]])
+        continue;
+      ++n;
       Position q = p;
       q.claim(p.move[l], -1);
       q.claim(decode(byte_in()), 1);
       ++beforeTarget;
       audit(q, left - 1);
     }
+    C(n > 0);
   } else {
     C(action < 200);
     p.allowed = 0;
@@ -58,6 +63,21 @@ void audit(Position p, int left) {
 }
 
 int main(int argc, char **argv) {
+  C(argc >= 5);
+  bool omit[1024] = {};
+  string last = argv[argc - 1];
+  if (last.substr(0, 7) == "except=") {
+    --argc;
+    C(last.size() > 7 && last.size() % 2 == 1);
+    for (size_t i = 7; i < last.size(); i += 2) {
+      int a = last.at(i) - 48, b = last.at(i + 1) - 48;
+      C(a >= 0 && a < b && b < 10);
+      int e = (1 << a) | (1 << b);
+      C(!omit[e]);
+      omit[e] = true;
+    }
+    fprintf(stderr, "First red turn only, %s\n", last.c_str());
+  }
   C(argc >= 5 && argc % 2 == 1);
   stream = fopen(argv[1], "rb");
   C(stream);
@@ -75,7 +95,11 @@ int main(int argc, char **argv) {
   }
   int limit = stoi(argv[2]);
   C(0 <= limit && limit <= 21);
-  audit(p, limit);
+  Graph g(p);
+  for (int m = 0; m < 1024; m++)
+    if (omit[m])
+      C(g.nb[low(m)] & m);
+  audit(p, limit, omit);
   C(getc(stream) == EOF && !ferror(stream));
   fclose(stream);
   printf("%lld bytes, %lld open, %lld fixed, %lld open replies, %lld fixed "
