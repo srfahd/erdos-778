@@ -22,7 +22,7 @@ Write $D_i$ for red degree minus blue degree. Alice wins precisely if $\max D_i+
 * For every $y$ outside $u,v,x$, split $uy,vy$, choosing red at $u$ five times and at $v$ six times.
 * For $y=1,\ldots,9$, split $xy,cy$, choosing red at $x$ four times and at $c$ five times.
 
-This is a legal sequence of 23 complete rounds under that opening. The red exterior degrees in order $u,v,x,c$ are $6,6,6,7$. Vertex zero has three red crossing edges and one blue. Each other core vertex has two of each. The rest of the board is the game $P_{10}$ on the untouched core, with Alice first and a bonus of two added to $D_0$. Below $D$ includes this bonus. The final core scores are odd with sum four, so their maximum is at least one. Adding the exterior scores $-1,-1,-1,1$ cannot change the winner of the core comparison.
+This is a legal sequence of 23 complete rounds under that opening. The red exterior degrees in order $u,v,x,c$ are $6,6,6,7$. Vertex zero has three red crossing edges and one blue. Each other core vertex has two of each. The rest of the board is the game $P_{10}$ on the untouched core, with Alice first and a bonus of two added to $D_0$. Below $D$ includes this bonus. The final core scores are odd with sum four, so their maximum is at least one and their minimum is at most minus one. Ten positive odd scores would sum to at least ten. Adding the exterior scores $-1,-1,-1,1$ cannot change the winner of the core comparison.
 
 Claims against the prescribed opening use these fixed roles, the specified replies and this order of play. A winning Bob strategy in the marked game also suffices under the [interleaving argument](adaptive.md#1-a-stronger-game) if the same core history is reached in the simulation. A winning Alice strategy at an interior node says nothing about whether she can reach it against unrestricted Bob.
 
@@ -95,7 +95,7 @@ Vertices 3 and 4 receive three red incidences between them, hence one reaches at
 
 ## 5. Checking the finite claims
 
-Run `sh check_switch.sh` from the repository root with Python 3, gzip and a C++17 compiler. [The Python code](profiles.py) checks the prefix, the 45 branches of the adaptive six-single rule and the 128 orientations of the seven-pair argument. It then generates alternating histories with their required winners. Counting repeated positions across families gives
+Run `sh check_switch.sh` from the repository root with Python 3, gzip and a C++17 compiler. [The Python code](profiles.py) checks the prefix, all 84 branches of the adaptive six-single rule and the 128 orientations of the seven-pair argument. It reads only the first eleven bytes of the earlier strategy. To check that strategy in full run `sh check_cap.sh`. The Python script is part of the proof. It generates the required alternating histories and winners, while the C++ program verifies precisely the histories supplied to it. Counting repeated positions across families gives
 
 ```math
  1+506+1+15\binom{11}{2}2^2+6\binom{11}{3}2^3+9=11737.
@@ -104,7 +104,7 @@ Run `sh check_switch.sh` from the repository root with Python 3, gzip and a C++1
 [The verifier](replay_switch.cpp) reconstructs each board. Let $\sigma$ be 1 for a required red win and $-1$ for blue, and $f_i$ the current free degree. The designated player can take at least $a_i$ edges at a chosen vertex by playing there whenever possible, where $a_i$ is half of $f_i$ rounded up if moving next and down otherwise. Thus the following is a sufficient stopping test, exact on a full board.
 
 ```math
- \max_i(\sigma D_i+2a_i-f_i)\ \ge\
+ \max_i(\sigma D_i+2a_i-f_i)\ge
  \max_i(-\sigma D_i+f_i)+[\sigma=1].
 ```
 

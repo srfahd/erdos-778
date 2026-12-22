@@ -135,38 +135,45 @@ assert color(first, [60]) == [3, 0, 0, 2, 2, -1, 0, 0, -1, -1]
 for signs in product([1, -1], repeat=7):
     d = color(first + [pair[::s] for s, pair in zip(signs, remaining)], [60])
     assert max(d) > -min(d)
+# Branch over every permitted tie-breaking choice by either player.
+branches = 0
+A = {60, 63, 64}
+T = {86, 96}
+U = A | T | {65}
 for k in (1, 2, 3):
-    A = {60, 63, 64}
-    T = {86, 96}
-    U = A | T | {65}
     r = 65 if k == 1 else 60
     for b in sorted(U - {r}):
         rest = U - {r, b}
-        r2 = min(rest & (T if b in T else A))
-        for b2 in sorted(rest - {r2}):
-            rest2 = rest - {r2, b2}
-            r3 = min(rest2 & (A if b in T else T))
-            (b3,) = rest2 - {r3}
-            reds = {r, r2, r3}
-            assert len(reds & A) == min(k, 2) and len(reds & T) == 1
-            p = [
-                (r, b),
-                (r2, b2),
-                (r3, b3),
-                (72, 71),
-                (97, 91),
-                (85, 87),
-                (98, 95),
-                (93, 83),
-                (84, 94),
-                (62, 76) if k == 3 else (76, 62),
-                (80, 90) if 96 in reds else (90, 80),
-            ]
-            assert set(sum(p, ())) == set(sum(pairs, ()))
-            d = color(p, [75])
-            assert min(d) == -1 and max(d) == 3 and d.count(3) == k
-            assert d[-2:] == [-1, -1]
-
+        options = rest & (T if b in T else A)
+        assert options
+        for r2 in sorted(options):
+            for b2 in sorted(rest - {r2}):
+                rest2 = rest - {r2, b2}
+                final = rest2 & (A if b in T else T)
+                assert final
+                for r3 in sorted(final):
+                    branches += 1
+                    (b3,) = rest2 - {r3}
+                    reds = {r, r2, r3}
+                    assert len(reds & A) == min(k, 2) and len(reds & T) == 1
+                    p = [
+                        (r, b),
+                        (r2, b2),
+                        (r3, b3),
+                        (72, 71),
+                        (97, 91),
+                        (85, 87),
+                        (98, 95),
+                        (93, 83),
+                        (84, 94),
+                        (62, 76) if k == 3 else (76, 62),
+                        (80, 90) if 96 in reds else (90, 80),
+                    ]
+                    assert set(sum(p, ())) == set(sum(pairs, ()))
+                    d = color(p, [75])
+                    assert min(d) == -1 and max(d) == 3 and d.count(3) == k
+                    assert d[-2:] == [-1, -1]
+assert branches == 84
 
 
 # Emit full alternating histories in the original labels. The verifier

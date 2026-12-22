@@ -158,8 +158,8 @@ int main(int argc, char** argv) {
   if (!out) return 2;
   string side, history;
   int roots = 0;
-  while (cin >> side >> history) {
-    if ((side != "B" && side != "R") || history.size() % 2) return 2;
+  while (cin >> side) {
+    if (!(cin >> history) || (side != "B" && side != "R") || history.size() % 2) return 2;
     winner = side == "R" ? 1 : -1;
     G x;
     for (int i = 0; i < W; ++i) x.g[i] = 1023 ^ (1u << i);
@@ -175,5 +175,5 @@ int main(int argc, char** argv) {
   out.close();
   cout << roots << " roots, " << proven.size() << " non-leaves, "
        << replies << " moves" << endl;
-  return !out || !roots || !cin.eof();
+  return !out || roots != 11737 || !cin.eof() || cin.bad();
 }
