@@ -26,9 +26,9 @@ One [sufficient position for order seventeen](close17.md) is `01/02 13/14 03/23 
 
 A different [single remaining position](single17.md) would suffice for order seventeen. After `01/02 13/12 03/23` and a red edge avoiding these four vertices Bob has the next move on 129 free edges. This strategy uses the [two auxiliary wins on thirteen and fifteen vertices](q13.md).
 
-In this position Bob [has to allow a red majority in some row](cross17.md) of four crossing edges. The proof holds with any core of order at least thirteen in place of the thirteen here. At order seventeen, [even nine guaranteed rows suffice for Alice](nine17.md).
+In this position Bob [has to allow a red majority in some row](cross17.md) of four crossing edges. The proof holds with any core of order at least thirteen in place of the thirteen here. At order seventeen, [even nine guaranteed rows suffice for Alice](nine17.md). On larger boards in this family, a winning Bob strategy can protect only [a sublinear number of rows](fraction.md).
 
-An alternative [five-game reduction](seventeen.md) gives sufficient conditions on eleven vertices. They include a triangle, path and star of three red edges with Bob to move, plus two interruptions when the [center has score four](high17.md). In the last two of these games [an immediate pair withdrawal fails under two stated guarantees](withdraw17.md), whatever move Bob chooses. We do not yet have a general win for this order.
+The [new reply 68 following the 16 branch](after16.md) reduces the [earlier five-game sufficient condition](seventeen.md) to just **two** interruptions with a high center on eleven vertices. The original five games are described below. They include a triangle, path and star of three red edges with Bob to move, plus two interruptions when the [center has score four](high17.md). In the last two of these games [an immediate pair withdrawal fails under two stated guarantees](withdraw17.md), whatever move Bob chooses. We do not yet have a general win for this order.
 
 As part of this reduction, Bob wins on [nine vertices even when Alice plays the first three edges consecutively](preload.md). He also wins from a [completed split star on the marked thirteen](split17.md).
 
@@ -38,6 +38,7 @@ python3 -B single17.py
 python3 -B close17.py
 python3 -B after15.py
 python3 -B reply46.py
+python3 -B after16.py
 sh check17.sh
 ```
 

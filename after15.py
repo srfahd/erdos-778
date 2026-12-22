@@ -18,6 +18,14 @@ def reductions(state, pairs, pending=None, trail=()):
                 and pending == {v for v in d if d[v]}
             ):
                 yield "N13", trail
+        elif len(d) == 9 and not used and sorted(d.values()) == [0] * 8 + [2]:
+            yield "P9", trail
+        elif len(d) == 9 and len(used) == 1:
+            (z,) = used
+            if all(d[i] == 1 for i in z) and sorted(d[i] for i in d if i not in z) == [
+                0
+            ] * 6 + [2]:
+                yield "D9", trail
         elif len(d) == 13 and not used and not any(d.values()):
             yield "K13", trail
         elif len(d) == 11 and not used and sorted(d.values()) == [0] * 10 + [2]:

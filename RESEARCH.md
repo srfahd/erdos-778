@@ -776,3 +776,16 @@ done
 ```
 
 The next target is still 06 after `01/02 13/14 03/23 15/45 16/12`. Keep the 11-vertex game as an alternative while trying to avoid the two-mark game on the nine.
+
+### From five games on eleven to two
+
+The [reply 56 after 06](after16.md) leads to three tables and ultimately a four-cycle. When Alice takes 78, play 68. Withdraw 23 and 15 and use a diagonal of the four-cycle that avoids her next edge. This gives one of the four signed single-edge games H. Only the two positive-leaf interruptions at stages two and three are still needed by that proof. Coupled with the [independent 46 branch](reply46.md), this **removes all three first-player games on eleven** from the sufficient conditions. A reviewer independently verified 124 seventh moves, three sets of 122 eighth moves and 74 red choices on the cycle, including every remaining high-star transition.
+
+The [protected-row bound](fraction.md) now holds even with almost half the rows left unprotected, by a pairing argument on the core. For large orders a separate potential argument shows that a winning strategy in that position could guarantee a tie in only a sublinear number of rows. These are restrictions on an opening position and do not determine the unrestricted winner. The reviewer checked the turn, parity, matching inequalities and initial potential.
+
+```sh
+python3 -B after16.py
+sh check17.sh
+```
+
+The next target is now the two AA games of [high17.md](high17.md), or an earlier change of policy that avoids them.
