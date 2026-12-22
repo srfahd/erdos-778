@@ -1,5 +1,7 @@
 # In the triangle game ten rounds are too early to choose the target
 
+**Update.** The [three openings](triangle.md) extend this obstruction through round eleven by specifying the first red move. They also determine the optimal deadline for a different opening.
+
 Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
 Use game T from [the reduction for order sixteen](sixteen.md). Alice opens the 42 edges of $K_{10}$ outside one triangle. Two triangle vertices start at score two, all other vertices at zero. Red and blue add one and subtract one respectively at the two endpoints. Final scores are odd. Bob wins the comparison if the maximum plus the minimum is nonpositive.

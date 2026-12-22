@@ -18,15 +18,16 @@ In a fixed pairing strategy Bob partitions the available edges into pairs and re
 
 ### Part (iii) at order 16
 
-**The winner is open here.** A [two-round opening](sixteen.md) reduces the remaining question for this strategy to one position on ten vertices with a preplayed triangle. Bob can force any loss to be 9–8 with at most three vertices of red degree nine. In the triangle game he can force each of the two extremes separately. A [deadline obstruction](delay16.md) rules out committing to a single or joint target by round ten for any positive odd threshold.
+**The winner is open here.** A [two-round opening](sixteen.md) reduces the remaining question for this strategy to one position on ten vertices with a preplayed triangle. Bob can force any loss to be 9–8 with at most three vertices of red degree nine. The [three openings of the triangle](triangle.md) have different bounds. After 23 Bob wins, and his optimal deadline for a single or joint commitment is nine. After 34 and 03 the same class of commitments is impossible through rounds nine and eleven respectively, even with adaptive choice of the odd threshold. Under one strategy Bob wins on at least 2,289,476 of 2,298,240 histories through four rounds. One uncovered history could still decide the game.
 
 ```sh
 sh check16.sh
 sh check16.sh extra
 python3 -B six_attack.py
+python3 -B triangle.py
 ```
 
-See the [deadline verification](delay16.md#3-finite-verification) for the separate red counterstrategy. The sixteen-vertex programs generate fresh certificates locally and take several minutes. No result at order sixteen is required to verify order fifteen. The [partial submission for order sixteen](SUBMISSION12.md) was acknowledged under **62n9us** and awaits review.
+See the [deadline argument](delay16.md) and [commands for each opening](triangle.md#5-proof-format-and-reproduction) for the separate red counterstrategies. The first two commands generate their own certificates. The last uses 45 stored strategies and additional searches. Allow several minutes. No result at order sixteen is required to verify order fifteen. The [partial submission for order sixteen](SUBMISSION12.md) was [reviewed as partial](https://erdosproblemaday.com/submission/62n9us).
 
 ### Part (iii) at order 15
 
@@ -40,7 +41,7 @@ sh check15.sh direct
 
 The first command suffices. The second uses a separately written [reader](audit15.cpp) that tracks singles explicitly. The third bypasses the Hall shortcut. See [the reproduction notes](fifteen.md#4-checking-the-finite-proof) for rebuilding and corruption tests. For the earlier orders, `python3 -B transfer.py all` runs the opening checks and certificate readers through 14.
 
-The [submission of the proof for order fifteen](SUBMISSION11.md) was acknowledged under **u5z89m** and awaits review.
+The [submission of the proof for order fifteen](SUBMISSION11.md) was [verified by the site](https://erdosproblemaday.com/submission/u5z89m).
 
 ### Earlier approaches at order 15
 

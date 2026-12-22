@@ -1,5 +1,6 @@
-// Verify the red choices separately. Never consult the search outcome
-// table. Check every possible blue response with a Boolean edge matrix.
+// Verify the red choices separately. In packed mode recover advice from
+// the search table, but never accept a position based on a search verdict.
+// Check every possible blue response with a Boolean edge matrix.
 #ifdef NDEBUG
 #error Assertions required
 #endif

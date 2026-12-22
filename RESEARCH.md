@@ -1,6 +1,6 @@
 # Erdős 778 · Research log
 
-**Current status.** The [proof index](README.md) covers the second question for every integer greater than three. For (iii), Bob wins for [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md) and on a [set of lower density at least three quarters](degree.md). The first unclassified order here is 16. The [triangle reduction](sixteen.md) and [deadline obstruction](delay16.md) are partial. The [opening checker](transfer.md) connects labeled openings to the earlier certificates and the new [standalone proof reader](replay15.cpp). The general questions (i) and (iii) remain open here. The entries below are chronological.
+**Current status.** The [proof index](README.md) covers the second question for every integer greater than three. For (iii), Bob wins for [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md) and on a [set of lower density at least three quarters](degree.md). The first unclassified order here is 16. The [triangle reduction](sixteen.md) has three [first-move types](triangle.md). Bob wins 23, while 03 and 34 remain open here. The [opening checker](transfer.md) connects labeled openings to the earlier certificates and the new [standalone proof reader](replay15.cpp). The general questions (i) and (iii) remain open here. The entries below are chronological.
 
 ## 2026-12-21
 
