@@ -52,6 +52,8 @@ Here is the complete first layer of the red strategy in one run. The exchanges o
 | 13, 18 | 2, 1 | 28 |
 | 15 | 1 | 58 |
 
+In our run, the checking traversal examined 1,010,894,268 blue moves, counting repeats. The numbers of single-vertex and joint objectives at three were 31,495,918 and 6,700,360, respectively. At five they were 141,801,443 and 100,897. The internal edge was still free at 2,305 joint objectives.
+
 The [red verifier](redT.cpp) checks the descendants by induction on the free edge count. Its search suggests one red edge and, optionally, one fixed objective. The checking procedure `audit` constructs its own board from the prefix, checks the edge with `Board::play`, then verifies a fixed objective using Section 1 or recursively checks **every** legal blue move. Without a verified objective it requires a nonempty reply set. This permits any blue strategy, even one that never selects a threshold. A failed search is inconclusive.
 
 Open checking uses a leading one, six bits per score shifted by 32 and all free-edge bits in one ordering. At most 106 bits are used. Verification compares the full key and records success only after the subtree passes. The number of free edges fixes the turn. Scores in the fixed phase are instead slacks. The [margin solver](replay15.cpp) verifies simultaneous demands by the [fixed-game procedure](fifteen.md), with the player roles exchanged. It uses no outcomes from the demand solver in the search. An open score need not have slack parity, so only edges with **distinct** endpoints are permitted until the change to slacks.
@@ -66,7 +68,7 @@ A blue policy wins against at least **1,068 of 1,088** ordered red histories of 
 
 In C start with blue 08. Of the 34 next red moves, 26 have full continuations in the root certificate. For the other eight use the following table.
 
-| Fifth red | Blue | Sixth red left open |
+| Fifth red | Blue | Sixth red outside the blue proof |
 | --- | --- | --- |
 | 36, 58, 78 | 18 | None |
 | 18 | 19 | 09, 36, 39, 49, 89 |
@@ -77,7 +79,7 @@ In C start with blue 08. Of the 34 next red moves, 26 have full continuations in
 
 There are $5+3+4+4+4=20$ remaining histories. In D start with blue 03. There are five exceptions to the root certificate, of which 39 and 79 follow from 38 and 78 by exchanging 8 and 9.
 
-| Fifth red | Blue | Sixth red left open |
+| Fifth red | Blue | Sixth red outside the blue proof |
 | --- | --- | --- |
 | 38 or 39 | 67 | None |
 | 78 or 79 | 16 | 26 |
@@ -89,13 +91,13 @@ Two subsequent positions admit a sharper conclusion. In E after blue 37 and **16
 
 ### Restricting the reply after E, blue 37 and red 16
 
-There are 31 legal blue edges. The exchanges of 0 with 1 and 8 with 9 are now independent symmetries. The representatives 03, 04, 05, 24, 25, 26, 27, 28, 38, 45, 46, 47, 48, 57, 58, 78 all give red wins. Together with 07 and 17 above they leave only **08, 09, 18, 19, 23** unclassified. The program `branches.py` checks the orbit partition only for this step. The two commands below prove the red wins on the listed representatives. The `LOW_RED` switch lets the search continue at a current minimum of minus three. The second traversal has no such restriction.
+There are 31 legal blue edges. The exchanges of 0 with 1 and 8 with 9 are now independent symmetries. The representatives 03, 04, 05, 08, 24, 25, 26, 27, 28, 38, 45, 46, 47, 48, 57, 58, 78 all give red wins. Together with 07 and 17 above they leave **23 as the only possible winning reply**. Whether it wins is a separate question. The program `branches.py` checks the orbit partition only for this step. The two commands below prove the red wins on the listed representatives. The `LOW_RED` switch lets the search continue at a current minimum of minus three. The second traversal has no such restriction.
 
 ```sh
 work=$(mktemp -d)
 c++ -O3 -std=c++17 -DLOW_RED redT.cpp -o "$work/low"
 "$work/low" E371624 E371625 E371626 E371628 E371638 E371645 E371646 E371648 E371658 E371627 E371647 E371657 E371678
-"$work/low" E371603 E371604 E371605
+"$work/low" E371603 E371604 E371605 E371608
 ```
 
 ### Combining the continuations
