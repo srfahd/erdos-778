@@ -16,6 +16,16 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
+### Part (iii) at order 17
+
+The [five-game reduction](seventeen.md) gives sufficient conditions on eleven vertices. They include a triangle, path and star of three red edges with Bob to move, plus two interruptions when the [center has score four](high17.md). We do not yet have a general win for this order.
+
+As part of this reduction, Bob wins on [nine vertices even when Alice plays the first three edges consecutively](preload.md). He also wins from a [completed split star on the marked thirteen](split17.md).
+
+```sh
+sh check17.sh
+```
+
 ### Part (iii) at order 16
 
 **[Bob wins against every legal play by Alice](win16.md).** After a red edge joins a red and a blue neighbor of the marked vertex, Bob plays at the blue neighbor before deciding which two vertices to withdraw. The proof checks 36,025 paths to the solved tasks, including seven new ten-vertex games. It avoids the earlier triangle entirely. The first unclassified order here is 17.

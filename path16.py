@@ -4,9 +4,6 @@ from collections import Counter
 
 from openings16 import check, clique, edge, inner, outer, scores
 
-V = frozenset(range(12))
-paths = Counter()
-
 
 def withdraw(W, free, D, i, j):
     check({i, j} <= W and edge(i, j) not in free and D[i] + D[j] == 0)
@@ -16,7 +13,7 @@ def withdraw(W, free, D, i, j):
     return rest
 
 
-def interruption(prefix, a, A, B):
+def interruption(prefix, a, A, B, *, V, paths):
     k = len(A)
     before = sum(paths.values())
     (b,) = set(prefix[-1]) & A
@@ -36,7 +33,7 @@ def interruption(prefix, a, A, B):
         if name.startswith("H"):
             # First two labels are the +2 and -2 vertices, in that order.
             pairs = name[1:]
-            values = [2, -2] + [0] * 8
+            values = [2, -2] + [0] * (len(W) - 2)
             for i in pairs:
                 values[int(i)] += 1
         else:
@@ -51,14 +48,14 @@ def interruption(prefix, a, A, B):
             clique(W) - free
             == {edge(order[int(i)], order[int(j)]) for i, j in pairs.split()}
         )
-        check([D[v] for v in order] == values + [0] * (10 - len(values)))
+        check([D[v] for v in order] == values + [0] * (len(W) - len(values)))
         check(len(free & clique(W)) % 2 == 0)
         if name == "Z":
             mark, x, y = labels
             rest = withdraw(W, free, D, x, y)
-            check(len(rest) == 8 and clique(rest) <= free)
+            check(len(rest) == len(V) - 4 and clique(rest) <= free)
             check(all(D[i] == 2 * int(i == mark) for i in rest))
-            name = "P8"
+            name = f"P{len(rest)}"
         paths[name] += 1
 
     def offset(history, answer, removed, u, v):
@@ -102,16 +99,28 @@ def interruption(prefix, a, A, B):
                 finish(history, edge(b, d), (b, d), "R", a, c, e, f)
             else:
                 offset(history, edge(c, e), (a, c), b, e)
-    check(sum(paths.values()) - before == {1: 534, 2: 60}[k])
+    expected = {12: (534, 60), 13: (65 + 9 * 72, 72)}
+    check(sum(paths.values()) - before == expected[len(V)][k - 1])
 
 
-if __name__ == "__main__":
-    outer()
-    initial = inner(interruption)
-    check(initial[1, "bc"] == 11 and initial[2, "bc"] == 396)
+def reductions(size):
+    from functools import partial
+
+    paths = Counter()
+    outer(size + 4)
+    step = partial(interruption, V=frozenset(range(size)), paths=paths)
+    initial = inner(step, size, size == 13)
+    check(
+        initial[1, "bc"] == size - 1 and initial[2, "bc"] == 4 * (size - 1) * (size - 3)
+    )
     for (_, task), n in initial.items():
         if task != "bc":
             paths[task.split("-")[0]] += n
+    return paths
+
+
+if __name__ == "__main__":
+    paths = reductions(12)
     check(
         paths
         == Counter(

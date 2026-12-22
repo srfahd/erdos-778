@@ -636,3 +636,25 @@ The public [K16 archive](https://github.com/srfahd/erdos-778/tree/debeceb70b0cdf
 ### Publication of the order sixteen proof
 
 Erdős Problem a Day acknowledged [the partial submission bqfyx6](SUBMISSION15.md) via the form and by email on 22 December 2026. Acknowledgment records receipt only. The submission links [be860ca](https://github.com/srfahd/erdos-778/tree/be860ca03fa8c510ba23d5cc3903595408206e00). All 290 tracked files matched the public archive at that revision. We reproduced the 36,025 paths and 4,762 construction checks from the archive. We checked the proof pages as rendered by GitHub, including replacing an asterisk in a mathematical subscript that was interpreted as Markdown.
+
+### Reproduction of K16 and the new odd-order experiments
+
+An additional sequential execution of `sh check16.sh win` finished successfully in 25 minutes 50 seconds on the public archive [24c4cf1](https://github.com/srfahd/erdos-778/tree/24c4cf1). This includes generation and both readers for the ten tasks, and the opening and marked-eight checks. The path counts and all the stream sizes agree with the table.
+
+## 22 December 2026 · Seventeen vertices
+
+The first unclassified order is now seventeen. We began with the new interrupted-star argument from sixteen. The obstacle is that the eleven surviving vertices now have even final scores. A sum of minus four on a removed pair only forces a minimum of at most minus two. The previous ceiling proof used the odd parity.
+
+**New smaller games.** Bob can even allow Alice to take her first three edges consecutively on nine vertices. The [five certificates](preload.md) include this theorem, a bonus of two disjoint from a red edge and two further score patterns. They allow a further withdrawal from eleven. The first calculation covered 432 of 478 red moves in the nine roots apart from the group C. A new path J and the rule for the two pending moves improved this to **461 of 478**. An independent checker tested embeddings for the reductions and verified all five certificates with the Hall shortcut disabled. It rejected 20 corrupted inputs. The arithmetic concerns the specified intermediate roots only.
+
+**The two stars.** The 17 exceptional red moves give just two games, with score four at the center and Bob next. He can continue the star, choosing the second blue spoke to make a negative leaf meet the interrupting edge when possible. This reduces most transitions to the marked nine with an extra red edge. The first tests on that board showed an important dependence on the signs of its endpoints. At four split rounds an interruption joining two positive leaves failed in the search. Replacing the withdrawal by keeping all ten leaves instead gives K401, also used in the [full split star on thirteen](split17.md). At score four on the center we explicitly restricted the reader to threshold four for the ten leaves after five rounds. In the first four stages all interruptions are now covered except edges between positive leaves at stages two and three.
+
+The [star reductions](high17.md) were checked by an independent reviewer, including 5,040 choices in the full star with varying withdrawals. All eleven proofs were accepted with direct play in place of the Hall shortcut. The terminal checks for ten leaves require a target, so the omitted isolated center is covered by the threshold. In particular the center at four is covered by the proof with threshold four only.
+
+**The three-edge group.** In the marked thirteen one case of C can be replaced directly by a winning move. After two split rounds and a red edge on two fresh leaves, join the two red leaves and withdraw them. Also withdraw the two blue leaves, conceding their internal edge. This gives exactly D on the nine. In all four C cases one can concede the edge between the blue leaves before choosing Bob's move on the eleven. Thus Bob can play **first** against the three red edges. The remaining shapes are a triangle, a three-edge path and a three-leaf star.
+
+```sh
+sh check17.sh
+```
+
+**Next step.** The combined [five-game reduction](seventeen.md) leaves two interruptions and three first-player games on eleven. Try moving the negative pair earlier in the two interruptions or using the remaining undecided spokes as separate options. In the other three games first allow Bob to answer the three-edge shape on the eleven before selecting his next pair. A failed search in one of these positions would give no converse. A first-move alternative with disjoint red and blue edges on seventeen also ran into a missing internal edge on a proposed withdrawal, making its sum positive in one orientation.

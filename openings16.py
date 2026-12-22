@@ -29,10 +29,10 @@ def scores(V, moves, bonus=None):
     return D
 
 
-def outer():
-    # The first four vertices removed from K16. Explicit reservations must
+def outer(n=16):
+    # The first four vertices removed from the complete graph. Explicit reservations must
     # cover everything outside the fresh clique, independently of prior splits.
-    V = frozenset(range(16))
+    V = frozenset(range(n))
     openings = Counter()
     for u, x in sorted(clique(V)):
         v = min(V - {u, x})
@@ -75,11 +75,11 @@ def outer():
                 )
                 check(const + radius <= 2 * int(part == (a,)))
             openings[kind] += 1
-    print("K16 -> P12", sum(openings.values()), dict(openings))
+    print(f"K{n} -> P{n - 4}", sum(openings.values()), dict(openings))
 
 
-def inner(interruption=None):
-    V = frozenset(range(12))
+def inner(interruption=None, size=12, escape=False):
+    V = frozenset(range(size))
     a = 0
     counts = Counter()
 
@@ -133,6 +133,24 @@ def inner(interruption=None):
                 other = min(new)
                 explore(prefix + [r, edge(a, other)], A | (X - {a}), B | {other})
                 continue
+            if escape and n == 2 and X <= C:
+                # The two red leaves are joined in blue. Set aside the
+                # blue leaves as well, conceding their internal edge.
+                colored = prefix + [r, edge(*A)]
+                D = scores(V, colored, a)
+                free = clique(V) - set(colored)
+                W = V - A - B
+                check(size == 13 and len(W) == 9)
+                for G in [A, B]:
+                    i, j = sorted(G)
+                    check(D[i] + D[j] + 2 * (edge(i, j) in free) == 0)
+                    for w in W:
+                        check((edge(i, w) in free) == (edge(j, w) in free))
+                check(all(edge(i, j) in free for i in A for j in B))
+                check(clique(W) - free == {r} and a not in r)
+                check(all(D[i] == 2 * (i == a) + (i in r) for i in W))
+                counts[n, "D"] += 1
+                continue
             if X & A and X & B:
                 if interruption is not None:
                     counts[n, "bc"] += 1
@@ -159,11 +177,20 @@ def inner(interruption=None):
             else:
                 kind = "C"
                 answer = remove = edge(*B)
+                if escape:
+                    # At order 17, reserve the removed internal edge as
+                    # red. Bob can open the residual game himself.
+                    d = scores(V, prefix, a)
+                    check(all(d[i] == -1 and i not in X for i in B))
+                    check(answer not in prefix and a not in B)
             verify(prefix + [r, answer], remove, kind)
 
     explore([], set(), set())
-    print("P12 -> 10", sum(counts.values()), dict(sorted(counts.items())))
-    check(sum(counts.values()) == 55 + 11 * 55 + 11 * 9 * 62)
+    print(f"P{size} opening", sum(counts.values()), dict(sorted(counts.items())))
+    check(
+        sum(counts.values())
+        == {12: 55 + 11 * 55 + 11 * 9 * 62, 13: 66 + 12 * 66 + 12 * 10 * 74}[size]
+    )
     return counts
 
 
