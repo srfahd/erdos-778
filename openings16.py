@@ -78,7 +78,7 @@ def outer():
     print("K16 -> P12", sum(openings.values()), dict(openings))
 
 
-def inner():
+def inner(interruption=None):
     V = frozenset(range(12))
     a = 0
     counts = Counter()
@@ -134,6 +134,10 @@ def inner():
                 explore(prefix + [r, edge(a, other)], A | (X - {a}), B | {other})
                 continue
             if X & A and X & B:
+                if interruption is not None:
+                    counts[n, "bc"] += 1
+                    interruption(prefix + [r], a, A, B)
+                    continue
                 remove = sorted(new)[:2] if n == 1 else sorted((A | B) - X)
                 answer = edge(*remove)
                 kind = "T"
@@ -160,6 +164,7 @@ def inner():
     explore([], set(), set())
     print("P12 -> 10", sum(counts.values()), dict(sorted(counts.items())))
     check(sum(counts.values()) == 55 + 11 * 55 + 11 * 9 * 62)
+    return counts
 
 
 if __name__ == "__main__":
