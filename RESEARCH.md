@@ -1115,3 +1115,7 @@ The vertex 4 after A04 has six available edges. [Three splits suffice there](iso
 ### Removing the repetition bound in odd order
 
 Use [a prescribed first move](odd_free.md) in one of the two linked plays when there are two fixed interruptions. This fixes the sign of one discrepancy, allowing the other to go either way. The argument includes the capture of the first exceptional image. The run of `python3 -B odd_free.py` checked 87,872 complete prefixes at order seven and 3,300 samples. A separate reviewer repeated these and ran 1,050 independent checks of the free-edge bijection. The [shared-endpoint lemma](shared.md) offers a second way to make the two corrections when their blue edges share an endpoint. Its even-order version needs a separate parity calculation. The outstanding even case involves the last three unassigned leaves, when Alice can fill their triangle with two red edges against one blue edge.
+
+### W10 alone suffices
+
+The [six-edge auxiliary game with 07](corner18.md#a04-and-a05) gives two different forty-move games. The original computation and the new production run of `six18.cpp` both verified 409,911,115 responses for A04 followed by 60,419,556 for A05, with 21,503,668 total cache misses. The separate audit checked the auxiliary responses, both hole lists, the extension of the earlier tables to eighteen and the elimination of D. The 89 and 9A branches are both covered without W10. The next step is to remove W10 itself. Its remaining uses in this strategy are the two terminal classes after 16/12 and 24 lines of the 46/16 table.

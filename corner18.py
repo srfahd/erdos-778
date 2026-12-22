@@ -47,6 +47,14 @@ def check(name, more):
             edge(relabel[e // 10], relabel[e % 10]) for e in [1, 3, 13, 14, 16, 45, 12]
         }
         assert core == set(combinations(sorted(ten), 2)) - missing
+    elif more == [7]:
+        assert core == set(combinations(sorted(ten), 2)) - {
+            (0, 1),
+            (0, int(name[-1])),
+            (0, 7),
+            (1, 4),
+            (4, 5),
+        }
     else:
         assert core == set(combinations(sorted(ten), 2)) - {
             (0, 1),
@@ -77,3 +85,5 @@ def check(name, more):
 
 check("B06", [4, 7, 8])
 assert check("A04", [5]) == check("A05", [4])
+check("A04", [7])
+check("A05", [7])
