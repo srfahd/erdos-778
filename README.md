@@ -25,6 +25,8 @@ sh check_stars.sh
 sh check_stars.sh audit
 ```
 
+The [submission on adaptive targets](SUBMISSION10.md) is in the review queue under **32hx9v**.
+
 ### Part (iii) at order 14
 
 **Bob wins against every legal play by Alice.** The [proof](joint.md) reduces the game to ten vertices with a bonus of two at one vertex. Bob chooses two vertices during play and meets a joint degree target there. A [general reduction](deficiency.md) handles the remaining blue degree demands. The two checkers below read the same strategy certificate. The second explicitly searches for continuations where the first uses the deficiency-one lemma. Use GCC or Clang in C++17 mode with gzip.
