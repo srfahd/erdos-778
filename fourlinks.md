@@ -2,7 +2,7 @@
 
 Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
-Use the [signed comparison and interleaving](win16.md#1-a-marked-game-on-twelve-vertices) for [Erdős 778(iii)](https://www.erdosproblems.com/778). Consider the prefix
+Use the [signed comparison and interleaving](win16.md#1-a-marked-game-on-twelve-vertices-suffices) for [Erdős 778(iii)](https://www.erdosproblems.com/778). Consider the prefix
 
 ```text
 01/02 13/14 03/23 15/45 46/16 17/57 28/12

@@ -1203,3 +1203,7 @@ After 17/57 either 48 or 58 permits [29 with two pending links](linkmark.md#the-
 ### Two more replies in B
 
 [After 38](extra34.md) Alice wins with 18. The verification covered an additional 2,939,176,324 blue moves. The reviewer confirmed the counts and the exchange of 3 with 4, covering 48 as well. This gives 22 choices for Bob eliminated in B. Next in this group is 39.
+
+### Avoiding the last marked triangle
+
+[Answer 48 by 68 and 58 by 78](reply48.md). Both replies reset vertex 8 after the withdrawals of 46 and 57. This leaves 86 red choices of five types. For a first edge at 0 three continuations reach exactly earlier positions. The other cases use 35 new terminal rows and no new tests. The adversarial reader checked all five types, the three identities with earlier positions, and the small games without the negative-slack shortcut. Only two W10 uses survive anywhere in the proof for order eighteen. They are 19 and 49 after 27/78. Try alternatives before the 02 withdrawal.

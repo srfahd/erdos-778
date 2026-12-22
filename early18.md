@@ -16,7 +16,7 @@ Bob wins by playing **2B**, with B fresh. This avoids all ten uses of W10 and bo
 
 Withdraw 46, 57, 2B together, using one coordinate per pair. Concede 47 to Alice. The pair sums are now zero, zero and minus four. Split equal unordered coordinate types, leaving one move for each odd multiplicity. Call the sum at 2B $X$. Relabel the survivors in order 1,0,3,8,9,A,C,D,E,F,G,H starting at zero. What remains is the complete graph on twelve except 01, 02, 12 and 03, and two links $1X,2X$. The scores at 0,1,2,3 are 3,1,1,1. All other clique scores vanish.
 
-As in [the four-link argument](fourlinks.md#arriving-at-four-links), keep $X$ at most minus four and require scores at most three throughout the twelve except on a further pair of nonpositive sum. For the concession, pairs and the auxiliary games below use [interleaving](win16.md#1-a-marked-game-on-twelve-vertices). In particular $X$ starts **at its bound**. The checker stores its excess above this bound.
+As in [the four-link argument](fourlinks.md#arriving-at-four-links), keep $X$ at most minus four and require scores at most three throughout the twelve except on a further pair of nonpositive sum. For the concession, pairs and the auxiliary games below use [interleaving](win16.md#1-a-marked-game-on-twelve-vertices-suffices). In particular $X$ starts **at its bound**. The checker stores its excess above this bound.
 
 ## Choice of replies
 

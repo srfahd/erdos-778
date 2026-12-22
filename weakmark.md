@@ -2,7 +2,7 @@
 
 Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
-Use the signed conventions for [Erdős 778(iii)](https://www.erdosproblems.com/778). The [spare move rule](win16.md#1-a-marked-game-on-twelve-vertices) permits a concession to Alice.
+Use the signed conventions for [Erdős 778(iii)](https://www.erdosproblems.com/778). The [spare move rule](win16.md#1-a-marked-game-on-twelve-vertices-suffices) permits a concession to Alice.
 
 **Proposition.** Let Alice play next on twelve vertices with only the triangle 012 unavailable. Give vertices 0,1,3 initial scores two and all others zero. Bob can withdraw two vertices whose final sum is nonpositive and ensure final scores at most three at all ten others. Thus a preexisting withdrawn pair of sum at most minus four in the odd-score game suffices to cover the maximum.
 
