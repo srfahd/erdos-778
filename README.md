@@ -26,7 +26,7 @@ sh check16.sh extra
 python3 -B six_attack.py
 ```
 
-See the [deadline verification](delay16.md#3-finite-verification) for the separate red counterstrategy. The sixteen-vertex programs generate fresh certificates locally and take several minutes. No result at order sixteen is required to verify order fifteen.
+See the [deadline verification](delay16.md#3-finite-verification) for the separate red counterstrategy. The sixteen-vertex programs generate fresh certificates locally and take several minutes. No result at order sixteen is required to verify order fifteen. The [partial submission for order sixteen](SUBMISSION12.md) was acknowledged under **62n9us** and awaits review.
 
 ### Part (iii) at order 15
 

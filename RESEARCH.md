@@ -423,3 +423,15 @@ A direct attack on six vertices gives the missing negative extreme separately. [
 **Another transfer experiment.** [The five-vertex exterior script](lift5.py) starts with one split pair of vertices and a pending edge at the exceptional vertex. It tests a three-vertex exterior over the remaining board. For odd core orders 5 through 31 the exterior bounds in the program pass. The lone exterior vertex can have score three. A strict first-player victory on the core would give enough margin when the core order is one modulo four by the calculation in [the density proof](degree.md). That inference fails for the other odd residue and the direct even version can give score four at the lone vertex. The experiment is not used as a general theorem or a density improvement.
 
 **Next step.** In T keep the highest score and the attempt to deny a floor of minus one coupled throughout the game. Search for a certificate that changes the chosen pair beyond move ten, or prove that Alice can combine a three with a floor of minus one against all blue replies. Either route must address the 42 remaining moves. A red win in T would only refute this specific opening for order sixteen.
+
+### Publication of the sixteen-vertex results
+
+All 147 tracked files in the anonymous archive at [323f579](https://github.com/srfahd/erdos-778/tree/323f579058feb0640ce08b701f3f4411a6b16e1c) matched. The opening enumeration, local minimax and full ten-round traversal ran successfully from that archive. The generated subgame proofs passed both readers with `sh check16.sh` and `sh check16.sh extra`. The earlier order-fifteen submission remains a separate proof. [Submission 62n9us](SUBMISSION12.md) was acknowledged as queued on 22 December for the conditional reduction, loss bound and ten-round obstruction. The winner on sixteen is still unknown here.
+
+The exploratory build below runs just the relaxed search at another deadline without retaining move advice. It cannot certify a strategy. An affirmative result would only mean that the necessary tests in this relaxation were passed. Use the original build and both traversals for the proven deadline ten.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 -DPROBE16=11 delay16.cpp -o "$work/probe"
+"$work/probe"
+```
