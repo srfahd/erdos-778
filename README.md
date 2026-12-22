@@ -49,7 +49,7 @@ For an independent check of the local games, run `python3 -B replay.py`. This [P
 
 The [July report](https://erdosproblemaday.com/report/778) covered 4–7. The [October report](https://erdosproblemaday.com/day/778-bob-wins-k8-and-the-large-n-claim-refereed) gave certificates for 8 and 9 and discussed [Didin and Pimenov](https://zenodo.org/records/21813052), who proved a win for sufficiently large orders. The proof here includes its own large-order argument. See the [research log](RESEARCH.md) for further references, unsuccessful approaches and checks.
 
-The [first submission](SUBMISSION.md) covered 8–20. The [second submission](SUBMISSION2.md) added 21–41, 57–71 and every order from 87 onwards. The present notes fill the remaining 30 orders, 42–56 and 72–86.
+The [first submission](SUBMISSION.md) covered 8–20. The [second submission](SUBMISSION2.md) added 21–41, 57–71 and every order from 87 onwards. The present notes fill the remaining 30 orders, 42–56 and 72–86. The [combined submission](SUBMISSION3.md) is in the review queue under **wnfcdu**.
 
 ## Disclosure
 

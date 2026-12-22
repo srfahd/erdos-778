@@ -95,4 +95,8 @@ A reviewer of the earlier ranges rechecked the local games, shifted components, 
 
 The search for prior results was repeated using the problem number, game, bias and authors. The [tracker](https://erdosproblemaday.com/problem/778) and [formal statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/) were checked again. No prior full proof of the second question was found. Priority and external acceptance remain unconfirmed.
 
-Next step is to submit the combined result with a permanent link to the checked version and request an independent review of the second question.
+### Submission for all orders · 22 December 2026
+
+All 27 tracked files in the [public archive](https://github.com/srfahd/erdos-778/tree/278f1725f9f77ba8e4ad1acf9042ff675a6461a3) matched the working copy. A fresh run from that archive passed the finite checks. The site acknowledged the [combined submission](SUBMISSION3.md) with reference **wnfcdu** and placed it in the queue. The claim concerns every order of game (ii). The two one-edge-each games remain outside its scope.
+
+Next step when a verdict arrives is to record it here, reproduce any objection against the submitted revision, and answer it with a checkable correction if needed. No external verdict has been received at submission time.
