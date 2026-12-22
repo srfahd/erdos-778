@@ -14,10 +14,10 @@ If Bob wins the game, use his winning strategy. Otherwise simulate a strict firs
 
 When the real board fills, the simulation has just one edge $h$ left. For an odd number of edges the simulated blue player takes it. For an even number the simulated red player takes it. Thus the real red set is obtained from the simulated red set by adding $e$ in the odd case, or by deleting $h$ and adding $e$ in the even case. This includes $h=e$.
 
-Let $R,B$ be the real maximum red and blue degrees, and $R^*,B^*$ the simulated ones. The simulated first player wins strictly, so $R^*+1\le B^*$. A vertex gains at most one red incidence and loses at most one blue incidence when passing from the simulation to the real board. If Alice wins, then
+Let $R,B$ be the real maximum red and blue degrees, and $R^\ast,B^\ast$ the simulated ones. The simulated first player wins strictly, so $R^\ast+1\le B^\ast$. A vertex gains at most one red incidence and loses at most one blue incidence when passing from the simulation to the real board. If Alice wins, then
 
 ```math
-B+1\le R\le R^*+1\le B^*\le B+1.
+B+1\le R\le R^\ast+1\le B^\ast\le B+1.
 ```
 
 All inequalities are equalities. Every real red maximizer gained one red incidence and was a simulated red maximizer. Every simulated blue maximizer lost one blue incidence and is a real blue maximizer. Thus both of these nonempty sets lie among the endpoints of $e$.
@@ -30,7 +30,7 @@ Every vertex has degree at most $R+B$, hence $\Delta=2R-1$. Moreover every verte
 
 ## Two plays of the same strategy
 
-Suppose a winning strategy $S$ of Alice opens with $e=xy$ and the exception above does not apply. Play $S$ on both boards, exchanging the colors in the simulation. The simulated first blue edge is $e$, so Bob's first real reply can be any prescribed free edge. Both copies of $S$ win. By the disjointness just proved, the two plays of $S$ have unique red maximizers at opposite endpoints of $e$. Their maximum red degrees agree because $R=B^*$. In each play the other endpoint attains the blue maximum.
+Suppose a winning strategy $S$ of Alice opens with $e=xy$ and the exception above does not apply. Play $S$ on both boards, exchanging the colors in the simulation. The simulated first blue edge is $e$, so Bob's first real reply can be any prescribed free edge. Both copies of $S$ win. By the disjointness just proved, the two plays of $S$ have unique red maximizers at opposite endpoints of $e$. Their maximum red degrees agree because $R=B^\ast$. In each play the other endpoint attains the blue maximum.
 
 This also restricts winning openings. In the nonexceptional case every vertex has degree at most $2R-2$, as equality at $2R-1$ would force an overlap. Both endpoints must have degree at least $R$, hence at least $\lceil\Delta/2\rceil+1$. If there are evenly many edges, $h$ must be disjoint from $e$. Its endpoints have real red degree at most $R-2$ because the simulated red degree there is one higher and at most $R-1$. Their real blue degrees are at most $R-1$, so both have total degree at most $2R-3$.
 

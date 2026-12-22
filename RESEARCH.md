@@ -876,3 +876,9 @@ On 22 December 2026 at 21:32 UTC the submission page was back online and [the pr
 ### Where can a fixed strategy win?
 
 The [covering argument](cover.md) forces any fixed winning first-player strategy to allow at least $n-1$ distinct vertices as unique maximizing vertices in victories by one. The [prefix version](sameprefix.md) forces different possible unique maximizers even after any three moves of that strategy except when they make a triangle. The reviewer checked the permutations, pointed out that the orientation cannot be prescribed and found a direct argument in the triangle case that excludes any **permanent** maximizing vertex. This last assertion permits ties at the maximum. Run `python3 -B sameprefix.py`. The next question is whether more moves can be fixed while keeping control of possible maximizers.
+
+### Allowing Alice to switch freely between two centers
+
+The [double star](double.md) allows one interruption missing both centers and arbitrary play after the last spoke in every order at least six. A separate rule covers arbitrarily many interruptions avoiding the matching on the leaves. An independent adversarial review checked the two consecutive blue leaf moves and both branches of the comparison, including the zero exception in odd order.
+
+The first idea of just exchanging two pairs with opposite internal colors fails when their absolute spoke scores differ. The two largest entries can sum to four. The repair defers a reply and uses different withdrawals depending on the winner of a smaller signed game, so no hypothesis about that game is needed. `python3 -B double.py` checks both arrangements across 97 sizes and counts 3,912,703,104 possible schedules with at most one internal interruption through ten leaves. Next try to preserve this freedom of withdrawal if an earlier interruption already used a vertex of the critical pair.
