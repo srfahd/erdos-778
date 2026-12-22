@@ -482,3 +482,21 @@ The public archive at [2481695](https://github.com/srfahd/erdos-778/tree/2481695
 **Where the strategy stops.** A needs a commitment later than round twelve, B and D later than eleven and C later than ten, if a strategy of this type exists after the indicated prefix. No count rules out a red win. After 03, the 548 histories remaining per initial representative include 385 coming from 45/46 in the second round. The 34/56 and 03/04 responses are choices available to Bob.
 
 **Next step.** For E, test 37, 08 and 38 first, using symmetry of 8 and 9. These cover every move still eligible for commitment by eleven. For A and B compare the equal scores after the last red 16. The occupied edge 57 in B is replaced by the alternating occupied path 5–0–6–7 in A. The free graphs differ, so simple isomorphism cannot transfer a win. Try postponing the choice of a target in the residual graph and seeking a joint bound only once one member of a low pair has no free neighbor at score three. For 03 change Bob's second reply to 45 before further splitting the largest class. A red win in a residual position would require an earlier change of policy and would not settle T or the full board.
+
+### Final trials and submission
+
+We tried E with replies 37, 08 and 38 after the moves above. All three failed to produce a certificate with six extra rounds and a budget of 15,000 per fixed attempt. With nine extra rounds and 2,500 per fixed attempt the generator used 39,208,785, 75,866,727 and 65,189,963 open calls respectively, again without a proof. These tests are heuristic, even though they go beyond the deadline used in the obstruction.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 makeT.cpp -o "$work/make"
+for b in 37 08 38
+do
+  "$work/make" "$work/trial-$b" 6 15000 34 56 35 68 36 69 89 67 06 "$b"
+  "$work/make" "$work/trial-$b" 9 2500 34 56 35 68 36 69 89 67 06 "$b"
+done
+```
+
+The next test in E is to allow a change of threshold or prove a direct comparison without naming any vertex, starting with the same three representative blue moves. In the 03 branch, try changing 45/46 at the second round. The existing proof of the five positions is conditional on the moves that lead there.
+
+[Submission 6d928h](SUBMISSION13.md) was acknowledged on 22 December 2026 as queued for review of a partial result. The public archive at [1b51555](https://github.com/srfahd/erdos-778/tree/1b515559768741628d46dcc04850844d75fda630) matched all 208 tracked files. The alternative five-position check also passed from that archive. The general question and order sixteen are still open here.

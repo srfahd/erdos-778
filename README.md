@@ -29,6 +29,8 @@ python3 -B triangle.py
 
 See the [deadline argument](delay16.md) and [commands for each opening](triangle.md#5-proof-format-and-reproduction) for the separate red counterstrategies. The first two commands generate their own certificates. The last uses 45 stored strategies and additional searches. Allow several minutes. No result at order sixteen is required to verify order fifteen. The [partial submission for order sixteen](SUBMISSION12.md) was [reviewed as partial](https://erdosproblemaday.com/submission/62n9us).
 
+The [follow-up on the three openings](SUBMISSION13.md) was received as a partial result under **6d928h** and is awaiting review.
+
 ### Part (iii) at order 15
 
 **Bob wins against every legal play by Alice.** The [proof](fifteen.md) gives Bob a win in the marked game on eleven vertices. It covers the full split star and all 23 types of interruption. The [opening check](transfer.md) connects 8,295 transitions to that one root. The [standalone reader](replay15.cpp) verifies 24,405,021 open replies. The first order still unclassified here is 16.
