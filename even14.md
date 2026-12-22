@@ -43,7 +43,7 @@ After 04/14 the scores at 0 through 4 are $(0,1,2,-1,0)$. The leaves now have di
 | 24, 25, 23, 45, 56, 34, 35 | 13 | 01 | $H(2,3)$ |
 | 15 | 24 | 24 | P on 1,0,5,3 |
 | 13 | 23 | 23 | Z on 1,0,4 |
-| 05 | 24 | 14 | S on 0,2,5,3 |
+| 05 | 24 | 14 | S on 0,2,3,5 |
 
 Each withdrawn pair has its internal edge occupied, identical free neighborhoods outside the pair and sum zero. For example after 15/24 the pair 24 has scores one and minus one. The four named survivors have scores $(2,0,1,-1)$ with 01, 15 and 03 unavailable. Thus this is exactly P. The enumeration checks 64, 62 and 60 free red choices successively.
 
