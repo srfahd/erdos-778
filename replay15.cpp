@@ -19,6 +19,11 @@ struct Hash {
 };
 unordered_set<Key, Hash> done;
 unordered_map<Key, bool, Hash> solved;
+#ifdef FIXED_SLOTS
+static_assert(sizeof(size_t) == 8, "64-bit hash index required");
+static Key fixedSlots[1u << 25];
+static long long fixedMisses;
+#endif
 long long bytesRead, responses, targets, drops, fixedResponses;
 FILE *source;
 int readByte() {
@@ -137,13 +142,22 @@ struct Board {
       }
     if (!live) return true;
     Key h = key();
+#ifdef FIXED_SLOTS
+    // A ten-vertex key and its result occupy at most 107 bits.
+    auto &entry = fixedSlots[Hash{}(h) >> 39];
+    if (entry / 2 == h) return entry & 1;
+    auto remember = [&](bool v) { entry = 2 * h + v; return v; };
+    ++fixedMisses;
+#else
 #ifdef MAX_FIXED_STATES
     if (solved.size() >= MAX_FIXED_STATES) solved.clear();
 #endif
     auto old = solved.find(h);
     if (old != solved.end()) return old->second;
+    auto remember = [&](bool v) { return solved[h] = v; };
+#endif
 #ifndef DIRECT15
-    if (pairs()) return solved[h] = true;
+    if (pairs()) return remember(true);
 #endif
     Choice red[55], blue[55];
     int length = choices(red, false);
@@ -158,10 +172,10 @@ struct Board {
         b.play(blue[j].i, blue[j].j, 1);
         success = b.fixed();
       }
-      if (!success) return solved[h] = false;
+      if (!success) return remember(false);
       ++fixedResponses;
     }
-    return solved[h] = true;
+    return remember(true);
   }
 
   void target(int t, int i, int j, int k) const {

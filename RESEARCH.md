@@ -1067,3 +1067,9 @@ This does not cover arbitrary repeated endpoints. Next test an extra interruptio
 ### Follow-up on the disjoint case
 
 Erdős Problem a Day acknowledged [the partial submission](SUBMISSION19.md) under [qgwv5g](https://erdosproblemaday.com/submission/qgwv5g). It points to public revision `938701879444cdafbbc2d14cd42a6d11bcebae75` and includes the disjoint interruption theorem in both parities, the odd three-interruption theorem, the core-first strategies and sharp limits, and the reductions and checks on twelve. We compared the 438 files in the prior public archive, checked every subsequent change in this submission against the published sources, replayed the two degree tests and ran the new star checks. The acknowledgment indicates receipt only.
+
+### Changing the objective after the first red core move
+
+The new [response on twelve](first18.md) guarantees the actual comparison over 25 first edges in either of the two remaining lines, in addition to the case where Alice takes 47 before starting the twelve-vertex graph. The original search traversed 677,600,463 responses cumulatively, including negative tests for 04, 05, 06 and 02. Only positive tests are used. The production replay of 12, 15, 24 by themselves checked 315,668,798 replies. Counts change when earlier positions are cached. The independent reviewer checked all five positive roots, their relabelings, the table using exact keys and the treatment of the exterior moves.
+
+Play AB in blue on two still unused ordinary vertices and withdraw their sum. The two sets of crossings are split. On the other vertices demand two at 1 and three elsewhere, with **two** initial reds in succession on the smaller board. Next check red 27, 46, 56. For the other types try postponing the two mixed splits and including the score of 2B directly.
