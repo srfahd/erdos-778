@@ -55,3 +55,9 @@ cap-example/check cap-example/new
 ```
 
 Different sorting of equally ranked replies can give different valid files.
+
+## What the bound alone leaves open
+
+The [example program](cap_examples.py) constructs terminal colorings satisfying the opening pairs and the cap for all three rows of counts. In the first branch of the four-vertex opening, give each core vertex two red crossing edges. Use internal red degrees four, five and six with multiplicities $4+k,6-2k,k$, respectively, marking a vertex of degree four. The program realizes each internal graph and checks all resulting degrees and exterior pairs. Run `python3 -B cap_examples.py` to reproduce the check.
+
+Thus the numerical bound and the exterior pairs alone cannot eliminate any of the three patterns. These examples do not show reachability against the actual responses in the certificate.

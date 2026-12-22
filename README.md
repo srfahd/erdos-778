@@ -14,6 +14,17 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
+### Part (iii) at order 14
+
+The winner remains undetermined. A [certified strategy](cap.md) ensures that any loss by Bob has maximum degrees 8 and 7, with just three possible red degree distributions. It uses a ten-vertex game with a two-unit bonus at one vertex. The certificate below checks a score bound.
+
+```sh
+sh check_cap.sh
+python3 -B cap_examples.py
+```
+
+[An exterior game lemma](exterior.md) characterizes when adaptive exterior responses can meet fixed coordinate bounds. It also rules out a direct induction on the marked game with an untouched core. [An early commitment obstruction](rows.md) lets Alice defeat strategies that choose the core too early under the stated crossing guarantees. Both results have mathematical proofs. Run `python3 -B exterior_examples.py` for illustrative finite checks.
+
 ### Checking the one-edge-each results
 
 For the [adaptive degree strategy](adaptive.md), run the following command with a 64-bit C++17 compiler and gzip. The largest certificate takes several minutes and requires several GiB of RAM. The checker reads the supplied blue replies and branches over all of Alice's moves.
