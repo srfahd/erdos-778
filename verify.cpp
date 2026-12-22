@@ -119,7 +119,7 @@ struct Checker {
     }
 };
 
-void check(int n, int matching, int turns) {
+void check(int n, int matching, int turns, int max_gap) {
     Checker checker("certificates/k" + std::to_string(n) + ".txt");
     Mask edge[11][11]{};
     int label = 0;
@@ -137,7 +137,7 @@ void check(int n, int matching, int turns) {
         if (!(row & missing)) targets.push_back(row);
     }
     int gap = checker.verify(turns, targets);
-    require(n != 9 || gap <= 5, "Insufficient bound on blue turns minus local replies");
+    require(gap <= max_gap, "Insufficient bound on blue turns minus local replies");
     std::cout << "Blue turns minus local replies at most " << gap << "\n";
     checker.input >> std::ws;
     require(checker.input.eof(), "Extra certificate data");
@@ -146,8 +146,11 @@ void check(int n, int matching, int turns) {
               << checker.replies << " red replies checked\n";
 }
 
-int main() {
-    check(9, 1, 9);
-    check(10, 3, 8);
-    check(11, 5, 8);
+int main() try {
+    check(9, 1, 9, 5);
+    check(10, 3, 8, 5);
+    check(11, 5, 8, 6);
+} catch (const std::exception& error) {
+    std::cerr << "Certificate rejected: " << error.what() << "\n";
+    return 1;
 }
