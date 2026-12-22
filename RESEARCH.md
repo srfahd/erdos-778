@@ -1185,3 +1185,9 @@ The [additional interruption](hubextra.md) raises the proven bound for a single 
 ### The last two corners
 
 [Answer 13 with 23](reply13.md) or reverse these moves. The two exchanges bring the game to previously proved positions. In two other cases the extra edge of the hole graph changes and E1 or E2 suffices. The adversarial reader checked the transpositions, 51 direct choices and all 60 in R. The fresh production run verified the same 96,812,131 replies. This resolves the entire branch 17/57 28/12, replacing ten of the 24 lines of the 46 table that used W10.
+
+### Play 2B immediately after 18
+
+The [earlier change of answer](early18.md) withdraws 46, 57 and 2B together. It solves the whole branch after 17/57 18. One can discard the earlier ten uses of W10 in this branch and both uses of D10. Three opening rows settle 52 of 64 moves. In the three other types the new tables settle all but one red move, namely 23 in R. In that case the linked game on ten passed both with the last link active and with the link split off against a clique edge. Keep the latter proof. From a cold cache `early18.cpp` verified 78,996,172 red moves. A reviewer reconstructed all 153 original edges and expanded the moves and auxiliary games separately.
+
+Together the new proofs leave only 17/57 48, 17/57 58, 27/78 19 and 27/78 49 in the old list of 24 W10 uses. No use of W10 in a different branch of this order is required. Try 29 in the first two, keeping two links of a marked triangle. For the last two, 27/24 instead of 27/78 would give the negative sum on 24 early, leaving six links.
