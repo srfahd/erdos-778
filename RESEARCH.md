@@ -1137,3 +1137,9 @@ The [fourth red spoke](star12.md) is the exception to the four-hole proof. A blu
 ### Another exclusion in D
 
 [Red 26 after blue 24](extra34.md) passed the independent traversal, adding 1,367,552,074 legal blue choices to the earlier count. Both reviewers checked the update. The two groups together now verify 17,392,530,346 blue choices. This brings the number ruled out to 22 in D after 03/89. Keep testing the other representatives, including 38. We have no conclusion from a candidate without the final verification line.
+
+### Shifted scores on twelve and two further replies in D
+
+[H on twelve](shift12.md) with two red moves before Bob's turn reduces to the marked ten whenever a red edge goes from the negative vertex to an unmarked vertex. The initial reviewer pointed out that withdrawing both leaves of a path through the negative vertex need not work if one leaf is the positive vertex. The unified rule instead withdraws the negative vertex and one unmarked neighbor **before** the second red edge. With the four-hole table this covers 2,045 of 2,145 choices. A transfer of the remaining double spoke by identifying only the sum of its center with the negative vertex does not yet work. The Q12 strategy changes partners. Investigate keeping both vertices active through the next response.
+
+[The red win in D after 38](extra34.md) extends to 39 by exchanging 8 and 9. The reviewer confirmed the cumulative counts. The verification of 38 brings the total number of blue choices in the two runs to 18,194,889,858. This leaves nine candidate responses after 03/89.
