@@ -38,6 +38,8 @@ D_2+D_8\le -4,\qquad D_i\le 3\quad (i\ne 2,8).
 
 This wins by the blue [joint criterion](joint.md#1-the-two-vertices-can-share-a-target). The [two checks](offAB.cpp) test all 31 intervening moves in A and 33 in B. Holding the intervening edge fixed, exchanging the order of the blue moves gives exactly the same state.
 
+**In B, after blue 28, Alice wins uniquely with 18.** The red verifier checked 2,067,448,063 subsequent blue moves including repeated visits. The 33 alternatives are excluded by the preceding calculation. This does not decide the other direction of the pair. After blue 18 in B, only red 28 could work.
+
 **Alice wins A against unrestricted play.** In particular neither of Bob's two choices above rescues the position. After 18 her unique winning reply is 28, and after 28 it is 18. The two separate strategies for Bob in [the earlier dichotomy](five.md) therefore cannot in general be combined even when he can change his mind about the threshold or the witness throughout play.
 
 Here is the complete first layer of the red strategy in one run. The exchanges of 3 with 4 and of 7 with 9 independently preserve both free edges and scores. Transport each answer by the permutation transporting the blue edge. The orbit sizes in the table sum to 33.
@@ -241,6 +243,7 @@ work=$(mktemp -d)
 c++ -O3 -std=c++17 redT.cpp -o "$work/red"
 "$work/red" A07 A08 A25 A27 A28 A36 A79 A89 A03 A35 A38 A23 A37 A57 A58 A13 A17 A15 A18
 "$work/red" X16
+"$work/red" B28
 "$work/red" E03
 ```
 

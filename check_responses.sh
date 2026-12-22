@@ -43,6 +43,7 @@ for group in "$@"; do
       red)
         build redT
         "$work/redT" X16
+        "$work/redT" B28
         "$work/redT" E03
         ;;
       blue)

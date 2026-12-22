@@ -584,3 +584,11 @@ done
 ```
 
 **Next step.** The previous plan to rescue A with extra time or by changing the target is impossible. In X try 28 and resolve the only red candidate 18, avoiding a second choice from the remaining pair 16,26. If this fails, move the change back to Bob's reply to 67 in the preceding round. In B, 18 followed by 28 remains the critical line for the policy used in the count. In C split the four remaining cases by blue responses before searching. In D try a move away from 6 after 16 and each of 26, 46 and 67. A win at 34 would still leave the opening 03. The full-game order 16 and the third question in general remain unresolved.
+
+### Final checks on B and the published strategies
+
+The independent replay after B28 has now finished. It checked 564,542,253 visits and 2,067,448,063 blue replies including repetitions. The red strategy starts with 18. Together with the exclusions in `offAB.cpp` this proves uniqueness. This check took 2,717 CPU seconds including search. It used the five-position build of `redT.cpp` preceding the addition of X to the list of inputs. We compared the compiled instructions with a rebuild of the five-input version. The differences were in source line numbers for assertions. Both the B prefix and the independent scoring traversal agree. This result leaves the counts unchanged because the combined policy selects 18 in B.
+
+The public archive at [9c67d86](https://github.com/srfahd/erdos-778/tree/9c67d86617f0d8765ddf1d43b0a8f6dfbd9194e2) matched all 261 tracked files and passed groups `streams` and `blue`. The next revision added the last alternative red proof after 26 16 67 and verified all 28 losing alternatives by the 21 representatives in group `more`.
+
+**Current barrier.** All four responses to 89 in D that start on vertex 6 run into the star obstruction if Bob persists there. In C, 18/19 followed by 89 and 89/67 followed by 18, 26 or 36 remain outside the proof. Large searches in both directions have not resolved the policy. More importantly the family of plans through A is refuted, regardless of computation time. The outstanding move in X and the change before X described above are independent of any remaining gains in C or D.
