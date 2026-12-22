@@ -327,3 +327,26 @@ There is a specific gap between the known red guarantee and the pair test. A min
 ### Publication of the limits on the transfer
 
 The [public revision](https://github.com/srfahd/erdos-778/tree/c28d940c6a44e8dd47ec21038ea3d5992ce7301a) matched all 98 files. On that copy the star check, odd-exterior examples and variable-threshold experiment reproduced the results above. Erdős Problem a Day acknowledged receipt of the [supplement](SUBMISSION9.md) on 22 December 2026 under **va9by5**. Both this and the order-fourteen proof are pending external review.
+
+### Reproducing the three additional pair searches
+
+[explore_pairs.cpp](explore_pairs.cpp) consolidates three preliminary searches. The arguments are the increment to the joint demand, the round deadline and a maximum number of recursive calls. Run a small version with
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 explore_pairs.cpp -o "$work/pairs"
+for increment in 5 6 7
+do
+    "$work/pairs" "$increment" 8 10000000
+done
+```
+
+| Increment | Board and restrictions | Calls at deadline eight in the test run |
+| ---: | --- | ---: |
+| 5 | Marked ten, only the mark and five other vertices eligible | 3,215,817 |
+| 6 | Unmarked ten, sum of the two scores at most minus six | 491,084 |
+| 7 | Marked eleven, threshold four | 275,431 |
+
+This code only screens potential targets. It applies heuristic exclusions and stops after contraction at a local slack test. A positive answer would still require solving the resulting demand games. A zero only records failure of this search. Exit status 3 means the call budget ran out. The original programs and the consolidated version gave identical call counts in the three short trials.
+
+At deadlines ten, eleven and eleven respectively the three screens returned zero. At deadlines eleven, twelve and twelve we stopped the next trials after at least 1,200,000,000, 860,000,000 and 1,060,000,000 calls respectively, including repetitions. The separate variable-threshold trial at deadline ten was stopped after at least 80 million opening calls and 482 million demand calls. These larger trials were incomplete. Extending a deadline costs substantial computation while still imposing the irreversible choice of a target. The missing argument concerns how to change the target after a tentative commitment. In particular retain the two original vertices and their mutual edge when investigating the split star, since their contraction forgets the individual scores.
