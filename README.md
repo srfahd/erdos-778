@@ -16,7 +16,7 @@ In a fixed pairing strategy Bob partitions the available edges into pairs and re
 
 ### Part (iii) at order 14
 
-The winner remains undetermined. A [certified strategy](cap.md) ensures that any loss by Bob has maximum degrees 8 and 7, and must have one of three red degree distributions. It uses a ten-vertex game with a two-unit bonus at one vertex. The certificate below checks a score bound.
+The winner remains undetermined. A [certified strategy](cap.md) ensures that any loss by Bob has maximum degrees 8 and 7, and must have one of three red degree distributions. It uses a ten-vertex game with a two-unit bonus at one vertex. The certificate below checks a score bound. The [partial follow-up](SUBMISSION6.md) is in the review queue under **hdh8ca**.
 
 ```sh
 sh check_cap.sh
