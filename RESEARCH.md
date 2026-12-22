@@ -882,3 +882,15 @@ The [covering argument](cover.md) forces any fixed winning first-player strategy
 The [double star](double.md) allows one interruption missing both centers and arbitrary play after the last spoke in every order at least six. A separate rule covers arbitrarily many interruptions avoiding the matching on the leaves. An independent adversarial review checked the two consecutive blue leaf moves and both branches of the comparison, including the zero exception in odd order.
 
 The first idea of just exchanging two pairs with opposite internal colors fails when their absolute spoke scores differ. The two largest entries can sum to four. The repair defers a reply and uses different withdrawals depending on the winner of a smaller signed game, so no hypothesis about that game is needed. `python3 -B double.py` checks both arrangements across 97 sizes and counts 3,912,703,104 possible schedules with at most one internal interruption through ten leaves. Next try to preserve this freedom of withdrawal if an earlier interruption already used a vertex of the critical pair.
+
+### Three interruptions for every even order from ten onwards
+
+The [finite reduction](three_even.md) tracks up to one delayed leaf reply and permits withdrawals after the last spoke. It keeps all touched leaves and bounded numbers of the other classes. A transition that returns to the same compressed state consumes actual moves. The independent audit checked every kind of successor, added full map and parity checks, changed the key representation and used undefined-behavior sanitization. All counts agree with the original verifier, including 2,022,191 stored positions. The estimate of 31 retained leaves has been included.
+
+After 01/23 and 13/14 a third interruption 34 can preclude every direct symmetry certificate. The review supplied the degree-and-score count argument extending this obstruction from nine leaves to arbitrary order. With 04 and withdrawal of 14 the symmetry is recovered. Next try to extend the representation to odd order, where the last blue spoke needs a different treatment.
+
+```sh
+c++ -O3 -std=c++17 -Wall -Wextra three_even.cpp -o /tmp/three_even
+/tmp/three_even
+python3 -B obstruction3.py
+```
