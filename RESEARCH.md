@@ -532,3 +532,24 @@ c++ -O3 -std=c++17 makeT.cpp -o "$work/base"
 ```
 
 The preceding trial is expected to exit with a nonzero status. The positive and negative guarantees are in [the manuscript](responses.md). The archive at [36ffb44](https://github.com/srfahd/erdos-778/tree/36ffb44) matched all 236 tracked files, replayed the stored strategies and reproduced the round-fourteen obstruction for E. A reviewer tested the 14 positive representatives with the first blue replies fixed, an independent open board and the fixed solver in `split_win.cpp`. That traversal covered 2,815,068 red choices and checked 990,982 closures.
+
+### Settling E and checking the original board
+
+After 37 and 16 in E, the only surviving blue reply 23 wins. We used the direct search for 14 representative red moves and a proof-number search for four more. The other exception after 37 was red 07. A single proof-number search from this last red move was still inconclusive after 192 million calls. Working backwards from the verified 17/15 after 16/23 suggested **05** after 07. It transposes when Alice chooses 16, since the free graph and the scores after 16/23 admit the exchange of 0 and 1. Splitting at 05 gave a short proof for the other 29 moves. A second run reproduced all 9,592 red visits. The driver requires the 17/15 response used in the transposition. An independent reviewer checked that the symmetry was applied at the correct node. This proves E even with the earlier exclusion of commitment through fourteen.
+
+The complementary X16 check with [redT.cpp](redT.cpp) completed in 1,882 CPU seconds with 655,467,941 visits and 3,081,188,576 blue choices including repetitions. The difference in totals from the first check is expected. Both checks need to meet all blue choices, but use different cache sizes and state orderings. The uniqueness of 26 follows from the stored blue proof on the other red moves. A proposal for red 18 after B28 took 3,174,191,892 calls to generate. A proposal by itself does not count as a proof.
+
+We asked whether the earlier exterior rows could help Bob after a loss in T. The [construction](lift.md) makes all six exterior scores unit scores and preserves the exact mark. The proof of necessity allows adaptive exterior replies that still guarantee the stated coordinate bounds. It places the loss from A at move 87 on the actual board, conditional on Bob's opening. The [classification](exterior16.md) further allows both first blue types and a choice of pairs and mark after two rounds. A review of case 2 found that the four remaining edges after wx/vx have to be relabeled. The corrected identification sends the ordered vertices of the small ending to `w,a,v,u`. The two Python checks and the separate review agree on the five cases. This result is uniform in even orders starting at twelve. It leaves unrestricted exterior play open.
+
+In C, 08 followed by the indicated responses in [the table](responses.md#3-c-d-and-e) reduces the initial 20 exceptions to four. The proof-number approach after 18/19 covered four more moves than the root stream. In the 89/67 line a direct search failed on 18 in 2,882,637,688 calls and on 26 in 5,213,123,617 calls. It found 46/78, reproduced from a fresh start in 875,926,860 calls and 6,204,400 checked red choices. Negative search reports do not exclude any winning strategy.
+
+The rules of [the program](switchT.cpp) can be tested on these failed trials as well.
+
+```sh
+work=$(mktemp -d)
+c++ -O3 -std=c++17 switchT.cpp -o "$work/direct"
+"$work/direct" --after "34 56 35 68 06 69 16 08 89 67" 18 46 36
+"$work/direct" --after "34 56 35 68 06 69 16 08 89 67" 26
+```
+
+These two exploratory runs are expected to return a nonzero exit code. The [manifest of additional blue subtrees](continuations.txt) contains only verified results.

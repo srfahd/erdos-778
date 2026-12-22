@@ -153,6 +153,25 @@ After E, blue 37 and red 07, play **05**. With 8 and 9 still interchangeable, th
 
 For the remaining red **16**, play **23**. This gives exactly the board after 16/23 07/05 instead of 07/05 16/23. At the position after 16/23 the swap of 0 and 1 transports the verified 17/15 to 07/05. The driver requires that particular verified reply to 17. This completes the proof for E. In particular Bob wins even though he cannot guarantee commitment by round fourteen.
 
+### When Bob has to leave vertex 6
+
+Go back to D followed by blue 03 and red 89. Exactly four edges at vertex 6 are free, namely 16, 26, 46 and 67. Call them spokes. **In all 24 orders of the four spokes the resulting position is an unrestricted Alice win.** Consequently, after any blue spoke and any red spoke Bob has to play away from 6 to have a chance of winning. If he takes a second spoke, Alice can win by playing the last one. Taking 67 first is already losing by the result on E followed by 03.
+
+Only the set of two blue spokes matters once all four have been played. Here are the six cases. The last column lists the first red spokes for which taking the last one is also **uniquely** winning. Both orders of the blue spokes are allowed.
+
+| Blue spokes | Red spokes | First red spokes giving proved uniqueness |
+| --- | --- | --- |
+| 16, 26 | 46, 67 | 46, 67 |
+| 16, 46 | 26, 67 | 26, 67 |
+| 16, 67 | 26, 46 | 26, 46 |
+| 26, 46 | 16, 67 | 67 |
+| 26, 67 | 16, 46 | 46 |
+| 46, 67 | 16, 26 | 26 |
+
+The files `iso` followed by the two blue edge labels give the red strategies. The verifier checks them with Bob to move after the last spoke. The entries in [the manifest](five.txt) starting with `d` and six digits give blue strategies on the 29 alternative last red edges for the indicated triples. The [driver](branches.py) checks all transpositions of the red and blue orders and verifies the 18 uniqueness statements. For two blue pairs, 26 with 46 and 46 with 67, when the first red spoke is 16, Alice can win by playing **13** instead of completing the star. The `alt2646` and `alt4667` streams prove these four cases of nonuniqueness. This leaves two orders with no uniqueness conclusion.
+
+After a first blue 16 the blue stream `d8916` excludes all 29 red moves away from 6. We do not decide whether a red spoke wins against arbitrary play from there.
+
 ### Combining the continuations
 
 Per initial red 34, follow the earlier strategy until [the five positions](triangle.md#4-going-beyond-the-exceptions). Choose 18 in A and B, 08 in C, 03 in D and 37 in E. Use the indicated blue strategies wherever they apply. In B after the one exceptional fifth red edge use the fallback strategy from B followed by blue 18, charging all 32 sixth edges to the gap. In A the exceptional sixth edge already wins for Alice in T. Use the fallback from A followed by blue 18 to control the size of the loss. In the other gaps use the fallback from just before the sixth red edge. These fallback ceilings are verified separately, so a player need only choose between the fallback and a winning strategy after seeing the next red move.
@@ -223,4 +242,4 @@ c++ -O3 -std=c++17 redT.cpp -o "$work/red"
 
 The [driver](branches.py) checks the orbits in Section 2, the two-edge reply, and the prescribed exceptions and transpositions in Section 3. The [manifest](five.txt) gives the name, maximum additional rounds, generator budget when specified, and the complete prefix before the first restricted red move. Each pair of digits following `except=` excludes only that next red move. The [two readers](triangle.md#5-proof-format-and-reproduction) check all other choices from the [stored files](certificates/five). The driver also verifies a fallback ceiling of three, with one at vertex 2, at the nodes where the above blue policy can still leave a gap.
 
-For the two red continuations in E the [reader](auditRed.cpp) starts just after the proposed winning red move. The number of free edges gives the turn, with Bob to play on an odd count. On the first visit to a nonterminal state a byte of 255 asks the verifier to find and prove a sufficient red objective. Otherwise an optional 254 introduces ten bytes giving a permutation, checked for bijectivity and applied to scores and free edges together. Then a byte of zero instructs the reader to visit every blue edge, or a byte $10i+j$ supplies a legal red edge. Terminal states require a strict red win. Completed states are keyed by scores and adjacency under a common ordering. The two streams checked 3,410,552 and 398,269 blue moves respectively, counting repetitions. The guards in the reader require exhaustion of both streams. The optional generators are [makeT.cpp](makeT.cpp) and [makeRed.cpp](makeRed.cpp).
+For the red continuations in D and E the [reader](auditRed.cpp) starts just after the proposed winning red move. The number of free edges gives the turn, with Bob to play on an odd count. On the first visit to a nonterminal state a byte of 255 asks the verifier to find and prove a sufficient red objective. Otherwise an optional 254 introduces ten bytes giving a permutation, checked for bijectivity and applied to scores and free edges together. Then a byte of zero instructs the reader to visit every blue edge, or a byte $10i+j$ supplies a legal red edge. Terminal states require a strict red win. Completed states are keyed by scores and adjacency under a common ordering. The two E streams checked 3,410,552 and 398,269 blue moves respectively, counting repetitions. The guards in the reader require exhaustion of both streams. The optional generators are [makeT.cpp](makeT.cpp) and [makeRed.cpp](makeRed.cpp).

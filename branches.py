@@ -3,6 +3,7 @@
 import os
 import lzma
 import tempfile
+from itertools import permutations
 from pathlib import Path
 from subprocess import run as invoke
 from triangle import board, group, relabel, sizes
@@ -125,6 +126,36 @@ def main(work):
     assert board(d + ("89", "67")) == board(E + ("03",))
     assert gaps[E + ("03",)] == {"16", "26", "46"}
     cap.extend([d, d + ("78", "16"), E + ("03",)])
+    star = d + ("89",)
+    spokes = {e for e in board(star)[0] if "6" in e}
+    assert spokes == {"16", "26", "46", "67"}
+    assert gaps[star + ("16",)] == spokes - {"16"}
+    # Stream names encode the two blue spokes in increasing order.
+    # Replay once per pair. Check the transposition for all four orders.
+    unique = checked = 0
+    for i, j, k, l in permutations(sorted(spokes)):
+        if i >= k:
+            continue
+        p = star + (i, j, k)
+        assert (p in gaps) == (j != "16")
+        if p in gaps:
+            assert gaps[p] == {l}
+        if j < l:
+            checked += 1
+            run(work / "auditRed", stream("iso" + i + k), *p, l)
+        assert board(p + (l,)) == board(star + (i, l, k, j))
+        assert board(p) == board(star + (k, j, i))
+        if p in gaps:
+            unique += 2
+            print("After", i, j, k, "or", k, j, i, "unique winning red", l)
+    assert checked == 6 and unique == 18
+    for i, k in (("26", "46"), ("46", "67")):
+        p = star + (i, "16", k)
+        assert board(p) == board(star + (k, "16", i))
+        assert "13" not in spokes
+        run(work / "auditRed", stream("alt" + i + k), *p, "13")
+    for i in ("16", "46"):
+        assert board(star + (i, "26", "67")) == board(E + ("03", "26", i))
     print("D guaranteed wins", 34 * 32 - 3, "of", 34 * 32)
     print("E 03 guaranteed wins", 32 - 3, "of", 32)
     e = E + ("37",)
