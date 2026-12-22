@@ -1047,3 +1047,9 @@ A direct independent allocation of the 39 AB moves and 21 residual moves fails b
 ### One more direct attack in D
 
 [Red 13 after blue 05](extra34.md) passed 85,040,702 additional visits and 319,705,232 blue choices in the verifying traversal. The reviewer confirmed that the swap of 8 and 9 gives no further case here. The cumulative total of both D groups is 11,141,281,351 choices, with fourteen of 33 blue moves excluded after 03/89. Next check 07.
+
+### Delaying an independent copy of AB
+
+[Postponing the choice](pairbounds.md#delaying-the-choice-of-the-ten-vertices) does not suffice if the embedded 39 edges have to be untouched and one only credits their 29 promised incidences. In any feasible lower-bound problem on a simple graph with Alice next, every free degree is at most the sum of all slacks. Before a short red matching one omitted vertex violates this inequality, and later the free copy is impossible. A reviewer checked the timing and the sweep argument. The next possibility is to preserve a partially played model game.
+
+The unit-margin conclusion also holds for the original pair 03. The [example with 08 omitted](margin08.py) checks that the numerical guarantees alone allow a margin of two elsewhere. Run `python3 -B margin08.py`. It does not show that the illustrated coloring can be forced.
