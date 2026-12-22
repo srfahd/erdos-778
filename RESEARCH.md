@@ -934,3 +934,16 @@ c++ -O3 -std=c++17 -DCHOOSE_REPLY -DFLEX_BLUE -DDISJOINT10 switchT.cpp -o "$work
 ```
 
 The variable search can take hours per branch and has a growing positive cache. An instrumented version of W 03 reached seventeen billion search calls with no verified result. A promising alternative is to change the reduction to seek a common lower bound on blue degrees in a twelve-vertex game.
+
+### Changing the target on the two exceptional lines
+
+In the two positions left in [the 46 table](reply46two.md), Bob may use one of [two common twelve-vertex tasks](outside18.md). The second requires three blue incidences at 1 and four everywhere else. Bob reaches it by playing 2B and using two special splits and a concession. In contrast [the direct W10 reduction](deadline18.md) is insufficient through the third blue reply, even with adaptive exterior play under the stated independence requirement. Neither auxiliary task on twelve has been decided here. For [slack four](slack4.md) there are three distinct reduced exterior games where adaptive replies are essential. The 101 cases and the impossibility of direct reduction at the indicated stages passed a separate adversarial review. The stage-five counts are 257,792 and 447,698 positions.
+
+```sh
+python3 -B outside18.py
+python3 -B h4.py
+c++ -O3 -std=c++17 -Wall -Wextra deadline18.cpp -o /tmp/deadline18
+/tmp/deadline18
+```
+
+Next seek a simultaneous strategy on the twelve lower bounds or a smaller obstructing subset of those demands.
