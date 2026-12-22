@@ -1199,3 +1199,7 @@ The [reply 13](extra34.md) passed the full traversal with 1,476,525,398 addition
 ### Two branches reach the same marked triangle
 
 After 17/57 either 48 or 58 permits [29 with two pending links](linkmark.md#the-earlier-48-and-58-lines). A 19-row table handles the eight ordinary neighbors of the mark in addition to two links and 52 choices missing the mark. The [linked corners](replymark13.md) are covered by 16 more rows including the nine-vertex test with two pending links. That test verified 13,500,820 replies, with 734,596 cache misses. The adversarial reader checked 501 split orientations in the first table and 889 in the second, and reconstructed both withdrawals. Only red 03 in the new labels, or 18 on the full board, is outside these tables. Try delaying the split that raises the score of 8 to two.
+
+### Two more replies in B
+
+[After 38](extra34.md) Alice wins with 18. The verification covered an additional 2,939,176,324 blue moves. The reviewer confirmed the counts and the exchange of 3 with 4, covering 48 as well. This gives 22 choices for Bob eliminated in B. Next in this group is 39.
