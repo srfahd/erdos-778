@@ -709,3 +709,20 @@ python3 -B checkC.py
 ```
 
 The next target for this separate line is a replacement for 67, or a proof that the position before that move is already lost. In particular swapping 15 and 17 in a later line does not avoid the red victory.
+
+### Two restrictions on the seventeen-vertex approaches
+
+The row plan above fails. The [general proof](cross17.md) applies whenever the core has at least thirteen vertices. Suppose Bob requires two blue edges in every crossing row after the exterior red triangle and blue star are complete and Alice has begun the core. Even with free interleaving and adaptive thresholds, Alice wins strictly. The first experiment forced the exterior to fail separately. A [stronger enumeration](cross17.py) at order seventeen showed that Alice can even arrange an exterior maximum of ten or more while winning the exterior comparison. The proof for all larger orders uses Hall twice and does not rely on that computation.
+
+In the older five-position approach we first investigated the interruption between positive leaves followed by a second blue spoke and withdrawal of two negatives. The [stronger obstruction](withdraw17.md) permits any first blue move and any pair with the two exterior guarantees, leaving the center unbounded. It rules out all such immediate reductions for stages two through four, including stage four where Bob wins without them. The program was reproduced independently with undefined-behavior checks. One branch requires a switch of the red threshold from four to six.
+
+```sh
+python3 -B cross17.py
+work=$(mktemp -d)
+c++ -O3 -std=c++17 counter17.cpp -o "$work/check"
+"$work/check" 2
+"$work/check" 3
+"$work/check" 4
+```
+
+The next route switches the blue reply to 13 before the completed exterior clique can occur.
