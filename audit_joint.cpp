@@ -377,4 +377,5 @@ int main(int argc, char **argv) {
          "cycle, %lld merged, %lld dropped, %lld ignored, %lld parallel, %lld "
          "reserved, %lld dominated.\n",
          at, re, op, fi, ha, cy, me, dr, ign, par, rs, dom);
+  return 0;
 }

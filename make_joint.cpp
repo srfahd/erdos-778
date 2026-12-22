@@ -613,4 +613,5 @@ int main(int argc, char **argv) {
     return 2;
   printf("bytes %llu, open %zu, fixed %zu\n", nbytes, qproved.size(),
          cproved.size());
+  return 0;
 }
