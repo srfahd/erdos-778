@@ -12,11 +12,22 @@ case "${1:-search}" in
         build test_four
         build preemption
         build fifth
+        build fourth
+        build verify4
+        build counter15
+        build conditional15
         build star_cases
         "$work/split_win" 5
         "$work/test_four"
         "$work/preemption"
         "$work/fifth"
+        "$work/fourth"
+        gzip -dc certificates/degree/common4.gz > "$work/common4"
+        "$work/verify4" < "$work/common4"
+        "$work/counter15" 2
+        "$work/counter15" 3
+        "$work/conditional15" 1
+        "$work/conditional15" 4
         set -- star_cases c x y z f 0 1 4 3 2
         ;;
     audit)
