@@ -726,3 +726,15 @@ c++ -O3 -std=c++17 counter17.cpp -o "$work/check"
 ```
 
 The next route switches the blue reply to 13 before the completed exterior clique can occur.
+
+### Changing 12 to 14 against the second red move
+
+The [new opening](close17.md) avoids the complete exterior clique by answering 13 with 14. It reduces the question to the winner of `01/02 13/14 03/23 15` with Bob next. No prescribed reservations remain. It leaves 12 of 130 fourth choices under this policy, all equivalent, in place of the earlier 78. The two unresolved positions have different graphs. Their counts do not compare the difficulty of winning those games.
+
+An independent reviewer tested 2,642 instances for this and the previous opening, varying the fresh vertices and the symmetries. Each reservation preserves the required sums. The two exceptional moves in the N13 cases can be played adaptively as in M15.
+
+```sh
+python3 -B close17.py
+```
+
+The next step is to try 45 against 15 and delay the choice of pairs. Another route is to treat the two unclaimed edges 04 and 34 as pending moves after setting aside 1,4. The interruption at 2 then needs a new response.
