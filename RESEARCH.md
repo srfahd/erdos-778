@@ -862,3 +862,9 @@ python3 -B two_odd.py
 The one-point score bound is [Cambie and Provoost, Proposition 1](https://arxiv.org/abs/2505.03497). The [location result](steal.md) identifies the extremal vertices. In particular every winning first-player strategy on a regular graph of order at least three with edges has to allow both endpoints of its opening edge as unique maximizers in different plays with the same winning degree. In a clique the second player may select either of the first two red edges after the first three moves and localize the extremes there in the event of a loss. The proof includes edge counts of both parities. The reviewer verified the equality property on all 192 labeled regular graphs with edges of orders three through six. The [finite check](steal.py) separately verifies the schedules and comparison on small cliques. Next try to preserve an additional restriction on which endpoint can be the unique maximizer when the omitted edge is chosen.
 
 Two more positive audits, [B27 and D038927](extra34.md), both give red 17. The checked counts are now twelve blue choices excluded in B and nine in D after 03/89.
+
+A fresh download of `a441a9c` matched all 386 tracked files. The seven Python checks for pad18, wedge, reply46two, starinterrupt, two_even, two_odd and steal passed there. The submission page was still returning HTTP 429 on the latest check.
+
+### Beyond regular graphs
+
+The [direct degree comparison](irregular.md) also locates the two extremes on irregular graphs unless all maximum-degree vertices lie on the omitted edge and their degree is odd. The exception allows an overlap without forcing one. The independent review identified that distinction and gave the extra restrictions on possible winning openings and the spare edge. `python3 -B irregular.py` verifies 6,274 comparisons up to five vertices. Next use distinct winning openings to constrain a single fixed strategy.
