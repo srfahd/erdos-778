@@ -160,6 +160,10 @@ struct G {
   }
   bool solve(int depth = 0) {
     ++calls;
+#ifdef PROBE16
+    if (calls % 50000000 == 0)
+      fprintf(stderr, "calls %lu reds %lu\n", calls, reds);
+#endif
     if (possible())
       return true;
     if (depth == limit)
@@ -217,10 +221,12 @@ struct G {
           }
         }
       if (!ok && !h.escapes(depth)) {
+#ifndef PROBE16
         ll order = 0;
         for (int z = 9; z >= 0; --z)
           order = 10 * order + p[z];
         advice[{a, b}] = 100 * order + 10 * x[i].i + x[i].j;
+#endif
         t = {a, b << 1};
         return false;
       }
@@ -245,6 +251,15 @@ int main() {
   G h;
   for (int i = 0; i < 10; i++)
     h.g[i] = i < 3 ? 1016 : 1023 ^ (1u << i);
+#ifdef PROBE16
+  static_assert(PROBE16 > 0 && PROBE16 <= 21, "invalid deadline");
+  // Experimental search only. Do not retain red choices or report a proof.
+  limit = PROBE16;
+  bool candidate = h.solve();
+  printf("Probe only, round %d, relaxed result %d, calls %lu, red moves %lu\n",
+         limit, candidate, calls, reds);
+  return 0;
+#else
   limit = 10;
   bool ok = h.solve();
   printf("deadline %d possible %d calls %lu reds %lu advice %zu\n", limit, ok,
@@ -261,4 +276,5 @@ int main() {
   printf("verified %zu states and %llu blue edges, %llu early breaches\n",
          seen.size(), blue, breaches);
   return 0;
+#endif
 }
