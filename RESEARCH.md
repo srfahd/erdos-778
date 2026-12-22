@@ -834,3 +834,14 @@ Now [M is unnecessary](pad18.md#eliminating-m-for-every-order-in-the-theorem). T
 The [signed symmetry argument](starinterrupt.md) gives a win for Bob for every order from six onward when Alice makes at most one interruption of the initial star before it fills. The leaf game is unrestricted. If the leaf game in odd order favors the first player, Bob starts it instead of taking the final spoke. He charges that spoke to Alice. An exchange at the last two or three moves rules out the all-zero score vector, supplying a negative score large enough to cover the center.
 
 An adversarial reviewer checked the sign cases, endgame exchange and the simulation with a conceded spoke. We have specified both possible colors of the last real spoke, and the two ways the partial involution can fail. The [checks](starinterrupt.py) illustrate the proof. They include 311,877 continuations and 691,793 simulations of the concession. The proof uses no bound on the number of vertices. Next handle a second interruption aimed at an edge joining partners, or change the symmetry before that edge is played.
+
+### Two remaining uses of D
+
+The [wedge lemma](wedge.md) gives P on $m$ and Q on $m$ and $m+2$ from W on $m$ alone. The key is to answer a move missing a special vertex by converting its pending edge to a split with an edge meeting the new red move. On the marked board, take a blue spoke to an endpoint of a disjoint red edge.
+
+The [new 46/16 strategy](reply46two.md) leaves exactly two uses of D among 164 terminal lines. At order eighteen they concern nine and 36 choices after `17/57 18/12`. An independent reviewer checked the wedge argument and the table for orders 17, 18, 19, 23 and 41. The two D terminals have a mark at 9 with red 03, and a mark at 1 with red 9A. A second route to the order-eighteen win is therefore W10 and a direct strategy at the two eighth moves 89 and 9A. Try changing the seventh reply before committing to 12.
+
+```sh
+python3 -B wedge.py
+python3 -B reply46two.py
+```
