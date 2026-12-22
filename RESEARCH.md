@@ -898,3 +898,7 @@ python3 -B obstruction3.py
 ### Receipt for the interruption theorems
 
 The public GitHub archive for [2393a04](https://github.com/srfahd/erdos-778/tree/2393a04f756e9ce0cc62d9b2a30c9f7af3d2bb9e) matched all 396 tracked files. The eleven Python scripts for the new reductions, star arguments and extremum statements, plus the C++ three-interruption checker, passed from that download. The [grouped submission](SUBMISSION18.md) was acknowledged as **fnhuu5** on 22 December 2026. Like **sdsahj**, it is a partial result on (iii). A receipt confirms entry to the queue only.
+
+### Two further audits in B and D
+
+The new [B29 and D038917 results](extra34.md) have passed the verifying traversal. The reviewer checked the differences in the cumulative counts, respectively 1,375,385,461 and 1,766,113,044 further blue choices. This brings the number excluded in B to 13 of 35 and in D after 03/89 to 10 of 33. The search for B18 produced a proposed red 28 but still has no completed audit.

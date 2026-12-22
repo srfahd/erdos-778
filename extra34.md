@@ -6,9 +6,9 @@ Use [the positions and rules for T](responses.md). The following results concern
 
 **In X after blue 28, red 18 is the unique winning reply.** The positive strategy for Alice passed a separate verifying traversal over 5,058,964,989 blue moves counting repeated visits. For the other 33 choices the [x28 stream](five.txt) proves a Bob win. In particular three blue moves in X have been ruled out. Alice must meet 16 with 26, 26 with 16, and 28 with 18.
 
-In B, after any of **03, 04, 05, 06, 07, 08, 09** Alice wins with 18. After **23 or 24** she wins with 13 or 14 respectively. The swap of 3 and 4 preserves scores and available edges in B. It gives the results for 04 and 24 from those for 03 and 23. After 25 and 27 the winning red replies used here are respectively 15 and 17. Together with [the win after blue 28](responses.md#2-a-and-b) this excludes twelve of the 35 choices for Bob.
+In B, after any of **03, 04, 05, 06, 07, 08, 09** Alice wins with 18. After **23 or 24** she wins with 13 or 14 respectively. The swap of 3 and 4 preserves scores and available edges in B. It gives the results for 04 and 24 from those for 03 and 23. After 25, 27 and 29 the winning red replies used here are respectively 15, 17 and 18. Together with [the win after blue 28](responses.md#2-a-and-b) this excludes thirteen of the 35 choices for Bob.
 
-In D after blue 03 and red 89, [the four blue moves at vertex 6](d89.md) lose. Five more choices lose against unrestricted play. Alice can answer 13 by 07, 14 by 23, 15 by 05, 25 by 15 and 27 by 17. This gives nine of 33 blue moves. We do not claim uniqueness of these last five red replies.
+In D after blue 03 and red 89, [the four blue moves at vertex 6](d89.md) lose. Six more choices lose against unrestricted play. Alice can answer 13 by 07, 14 by 23, 15 by 05, 17 by 07, 25 by 15 and 27 by 17. This gives ten of 33 blue moves. We do not claim uniqueness of these last six red replies.
 
 ## Reproduction
 
@@ -18,10 +18,10 @@ The [verifier](redT.cpp) uses the [variable red thresholds](responses.md#1-adapt
 work=$(mktemp -d)
 c++ -O3 -std=c++17 redT.cpp -o "$work/red"
 "$work/red" X28
-"$work/red" B03 B05 B06 B07 B08 B09 B23 B25 B27
-"$work/red" D038913 D038914 D038915
+"$work/red" B03 B05 B06 B07 B08 B09 B23 B25 B27 B29
+"$work/red" D038913 D038914 D038915 D038917
 "$work/red" D038925 D038927
 sh check_responses.sh streams
 ```
 
-Keep assertions enabled. These commands can take several hours. In our run the group of nine B checks examined 4,893,774,537 blue choices, and the two D commands together examined 7,122,008,223. The stream check includes the earlier exclusion in X. For the antecedents in X, B and D see [the earlier commands](responses.md#5-reproduction) and [the four spokes](d89.md).
+Keep assertions enabled. These commands can take several hours. In our run the group of ten B checks examined 6,269,159,998 blue choices, and the two D commands together examined 8,888,121,267. The stream check includes the earlier exclusion in X. For the antecedents in X, B and D see [the earlier commands](responses.md#5-reproduction) and [the four spokes](d89.md).
