@@ -35,6 +35,8 @@ See the [deadline argument](delay16.md) and [commands for each opening](triangle
 
 The [follow-up on the three openings](SUBMISSION13.md) was received as a partial result under **6d928h** and is awaiting review.
 
+The [new results on the five positions and the exterior strategies](SUBMISSION14.md) were received as a partial result under **rzs7rf** and are awaiting review.
+
 ### Part (iii) at order 15
 
 **Bob wins against every legal play by Alice.** The [proof](fifteen.md) gives Bob a win in the marked game on eleven vertices. It covers the full split star and all 23 types of interruption. The [opening check](transfer.md) connects 8,295 transitions to that one root. The [standalone reader](replay15.cpp) verifies 24,405,021 open replies. The first order still unclassified here is 16.
