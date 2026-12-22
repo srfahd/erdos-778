@@ -1,6 +1,6 @@
 # Erdős 778 · Research log
 
-**Current status.** A computer-assisted proof for review now covers the entire second question of Erdős 778, for every integer greater than three. The [proof index](README.md) lists all ranges. In (iii), [adaptive play](adaptive.md) now gives Bob every order from 4 through 13. At order 14 a [score bound](cap.md) restricts losses by one strategy to three profiles. All three [profiles can be forced](profiles.md) against the specified implementation. A [new pairing](repair.md) wins the first branch but [waiting to switch](turn.md) can lose on another. The winner there remains open. There are also partial results on density and restrictions on fixed replies for the one-edge-each games. The final sections below record the remaining obstacles. The following entries are chronological.
+**Current status.** The [proof index](README.md) covers the full second question for every integer greater than three. In (iii), Bob wins for [4 through 13](adaptive.md) and [14](joint.md), and on a [set of lower density at least three quarters](degree.md). The first unclassified order here is 15. The [general reduction](deficiency.md) applies to blue degree demands in any order. We have no proof of the complete classification in (iii). The other results on one-edge play include restrictions on fixed replies. The entries below are chronological.
 
 ## 2026-12-21
 
@@ -281,3 +281,20 @@ Separate AI reviewers tested the reachability of the profiles, the strategy file
 ### Publication of the three-profile analysis
 
 The public [submitted revision](https://github.com/srfahd/erdos-778/tree/79cf1ac7f9b1e80536be65f46e2e359b01ec7d9b) matched all 83 tracked files, and all six verification commands above passed on that download. The five manuscripts and the README were checked against GitHub's rendered math and MathJax. Erdős Problem a Day acknowledged the [partial follow-up](SUBMISSION7.md) on 22 December 2026 under **5gn5he**. The external verdict is pending. The general winner, including the unrestricted game on fourteen vertices, remains undetermined in this work.
+
+## 2026-12-22 · A win on fourteen vertices
+
+The [problem](https://www.erdosproblems.com/778), the [tracker](https://erdosproblemaday.com/problem/778) and the [formal statement](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/) use a strict comparison for Alice in (iii). The tracker reports checks through eight. For background see [Malekshahian and Spiro](https://arxiv.org/abs/2410.18304) and [Cambie and Provoost](https://arxiv.org/abs/2505.03497), Conjecture 7. A further search for the maximum-degree game, including fourteen vertices, found no prior proof of this case. This is not a priority determination.
+
+The [joint target strategy](joint.md) wins the marked game of order ten from the start. In particular it closes the gap left by all three loss profiles on fourteen vertices. Instead of waiting for the old cap to be reached, Bob chooses two vertices depending on play and aims for a total of five extra blue incidences on them beyond their ordinary demands. Their scores sum to at most minus four and are odd. This provides a sufficient negative score even when the higher member of the pair exceeds the cap. Contracting those vertices lets us return to ordinary demands. A [reduction by deficiency](deficiency.md) handles these in arbitrary order. A smallest maximizing set with deficiency one and nonnegative slacks admits an exact classification by the presence of a cycle.
+
+```sh
+sh check_joint.sh
+sh check_joint.sh audit
+```
+
+The generator reproduced the same 54,865,342 uncompressed bytes. The first verifier also rejected copies with an illegal target, truncated data and an extra trailing byte. Separate AI reviews examined the lemma and the interleaving, checked the strategy with a second implementation and tested the exterior partition. The second reader constructs actual continuations at deficiency one, including replies to singles. See [the supplemental tests](joint.md#5-supplemental-tests) for direct minimax checks and the exterior enumeration. The reviews led to an explicit integrality assumption, a clarification that eligibility is only a strategy restriction, the invariant for nested simulations and a specification of the bonus signs and compiler support.
+
+### Generalization in progress
+
+The joint criterion holds with a parity-compatible threshold $t$ and $2t-1$ extra blue incidences in any order. The missing claim is that Bob can attain it, or a suitable alternative, in every order. Transferring a marked win gives ordinary wins, so the implication alone cannot be iterated. The [exterior obstruction](exterior.md) excludes a direct repetition keeping the same marked core and crossing bounds. A preliminary search with a smaller, nine-vertex core charged twice did not produce a win. The next test is the marked eleven-vertex game for order fifteen. Try thresholds two and four and allow the threshold as well as the pair to depend on the history. Failure of a restricted search gives no verdict on the original game.

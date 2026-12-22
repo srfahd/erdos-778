@@ -12,7 +12,7 @@ The [previous strategy](cap.md) for Bob on $K_{14}$ restricts any loss to maximu
 | 2 | 2 | 4 | 8 |
 | 3 | 3 | 2 | 9 |
 
-**Results.** Alice can choose and force any of these profiles against the implementation of the strategy specified below. In the very same position after eleven rounds on the ten-vertex core, Bob can win by changing his play. We determine exactly how many rounds of prescribed replies are safe there. [Two further results](threshold.md) apply from the start of the core. The winner of the original game on fourteen vertices remains open here.
+**Results.** Alice can choose and force any of these profiles against the implementation of the strategy specified below. In the very same position after eleven rounds on the ten-vertex core, Bob can win by changing his play. We determine exactly how many rounds of prescribed replies are safe there. [Two further results](threshold.md) apply from the start of the core. A [subsequent strategy](joint.md) wins the original game for Bob on fourteen vertices.
 
 ## 1. Playing the exterior first
 

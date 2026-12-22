@@ -10,7 +10,7 @@ Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 | 7 | $8-2k$ |
 | 6 | $6+k$ |
 
-Here $1\le k\le3$. This is a restriction on losses against a specific strategy. Whether Bob can avoid all of them is open in this work.
+Here $1\le k\le3$. This is a restriction on losses against a specific strategy. A [later strategy](joint.md) avoids all of them.
 
 **Proof.** Write $D_i$ for red degree minus blue degree. Use the [four-vertex opening and interleaving argument](adaptive.md#2-two-and-four-extra-vertices) with a core of order ten. The first pair of exterior vertices has signed sum at most zero. The second pair has signed sum exactly zero in all three rows of that opening. The core is initially untouched inside, with Alice to play. The crossing edges contribute at most zero at each core vertex except possibly one with a contribution at most two.
 
@@ -20,7 +20,7 @@ If Alice wins, her maximum score must be in the core because either exterior ver
 
 ## A score bound in the marked game of order ten
 
-In $P_{10}$ Bob can hold every modified red signed score to at most three. In ordinary degrees this asks him to obtain at least four blue edges at the marked vertex and three at each other vertex. The calculation does not force any blue score to reach three, so it leaves the winner open. On the full board the sum of the modified scores is four, and each is odd. The only possible red win against this bound has a vertex at three and none below $-1$.
+In $P_{10}$ Bob can hold every modified red signed score to at most three. In ordinary degrees this asks him to obtain at least four blue edges at the marked vertex and three at each other vertex. The calculation does not force any blue score to reach three, so this bound alone does not determine the winner. On the full board the sum of the modified scores is four, and each is odd. The only possible red win against this bound has a vertex at three and none below $-1$.
 
 The following certificate verifies the bound. A position consists of a set of active vertices with positive demands, a graph of remaining edges and some remaining moves incident only to one active vertex. Call these latter moves singles. Each player claims one move at a time, Alice first. A blue move reduces the demands of its active endpoints by one. Demands at most zero are satisfied.
 

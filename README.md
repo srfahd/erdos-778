@@ -10,13 +10,24 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 | --- | --- | --- |
 | (i) Clique number, one edge each | Partial | [Fixed replies](pairing.md) cannot guarantee Bob a tie on sufficiently large boards, even after a short adaptive opening. |
 | (ii) Clique number, one against two | All orders in the question | [Proof by ranges](#proof-by-ranges) that Bob wins for every $n>3$. |
-| (iii) Maximum degree, one edge each | Partial | [Bob wins for every order from 4 through 13](adaptive.md) and [on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
+| (iii) Maximum degree, one edge each | Partial | Bob wins for orders [4 through 13](adaptive.md) and [14](joint.md), and [on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
 ### Part (iii) at order 14
 
-The winner remains undetermined. A [certified strategy](cap.md) ensures that any loss by Bob has maximum degrees 8 and 7, and must have one of three red degree distributions. It uses a ten-vertex game with a two-unit bonus at one vertex. The certificate below checks a score bound. The [partial follow-up](SUBMISSION6.md) is in the review queue under **hdh8ca**.
+**Bob wins against every legal play by Alice.** The [proof](joint.md) reduces the game to ten vertices with a bonus of two at one vertex. Bob chooses two vertices during play and meets a joint degree target there. A [general reduction](deficiency.md) handles the remaining blue degree demands. The two checkers below read the same strategy certificate. The second explicitly searches for continuations where the first uses the deficiency-one lemma. Use GCC or Clang in C++17 mode with gzip.
+
+```sh
+sh check_joint.sh
+sh check_joint.sh audit
+```
+
+The first order still unclassified here is 15. The joint target criterion and demand reduction work in all orders. We do not know how to achieve the criterion in general.
+
+### Earlier approaches at order 14
+
+An earlier [certified strategy](cap.md) ensures that any loss by Bob has maximum degrees 8 and 7, and must have one of three red degree distributions. It uses a ten-vertex game with a two-unit bonus at one vertex. The certificate below checks a score bound. The [partial follow-up](SUBMISSION6.md) is in the review queue under **hdh8ca**.
 
 ```sh
 sh check_cap.sh

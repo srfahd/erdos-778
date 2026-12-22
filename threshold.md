@@ -4,7 +4,7 @@ Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
 In $P_{10}$ Alice and Bob alternate claiming one edge of $K_{10}$, Alice starting in red. Use the signed score $D_i$ equal to red degree minus blue degree plus a bonus of two at vertex zero. Alice wins if $\max D_i+\min D_i>0$ at the end. Bob wins ties. A round consists of a red and a blue move. Final scores are odd and sum to four.
 
-This is the exact remaining game after [one exterior opening on fourteen vertices](profiles.md#1-playing-the-exterior-first). A blue win in $P_{10}$ would also imply one on $K_{14}$ by the [adaptive transfer](adaptive.md). The two results below concern **all** defenses in $P_{10}$. They leave the winner open.
+This is the exact remaining game after [one exterior opening on fourteen vertices](profiles.md#1-playing-the-exterior-first). A blue win in $P_{10}$ would also imply one on $K_{14}$ by the [adaptive transfer](adaptive.md). The two results below concern **all** defenses in $P_{10}$. The [joint target strategy](joint.md) gives Bob a win despite these restrictions.
 
 ## 1. Three high scores
 
