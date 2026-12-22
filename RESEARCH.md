@@ -1,6 +1,6 @@
 # Erdős 778 · Research log
 
-**Current status.** The [proof index](README.md) covers the second question for every integer greater than three. For (iii), Bob wins for [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md), [16](win16.md) and on a [set of lower density at least three quarters](degree.md). The first unclassified order here is 17. The new strategy for order sixteen avoids the triangle entirely. The earlier [triangle reduction](sixteen.md) has three [first-move types](triangle.md). Bob wins 23, while 03 and 34 remain open here. [Position A](responses.md) under the 34/56 policy is a win for Alice. [Bob wins E](responses.md#the-last-branch-after-37) with variable thresholds. The [opening checker](transfer.md) connects labeled openings to the earlier certificates and the new [standalone proof reader](replay15.cpp). The general questions (i) and (iii) remain open here. The entries below are chronological.
+**Current status.** The [proof index](README.md) covers the second question for every integer greater than three. For (iii), Bob wins for [4 through 13](adaptive.md), [14](joint.md), [15](fifteen.md), [16](win16.md) and on a [set of lower density at least three quarters](degree.md). The first unclassified order here is 17. There is now a [single sufficient position](single17.md) and an alternative [five-game reduction](seventeen.md) for this order. The new strategy for order sixteen avoids the triangle entirely. The earlier [triangle reduction](sixteen.md) has three [first-move types](triangle.md). Bob wins 23, while 03 and 34 remain open here. [Position A](responses.md) under the 34/56 policy is a win for Alice. [Bob wins E](responses.md#the-last-branch-after-37) with variable thresholds. The [opening checker](transfer.md) connects labeled openings to the earlier certificates and the new [standalone proof reader](replay15.cpp). The general questions (i) and (iii) remain open here. The entries below are chronological.
 
 ## 2026-12-21
 
@@ -682,3 +682,18 @@ sh check_d89.sh
 ```
 
 The longer red commands are listed in [the D proof](d89.md). The next target in the unrestricted problem is a uniform treatment of two possible locations of a bonus on eleven vertices after a pair of disjoint red edges on thirteen.
+
+### One outstanding position from the incident opening
+
+The [Q13 argument](q13.md) no longer tries to fix two exterior vertices immediately after two disjoint red edges. The unknown location of a positive adjustment was the obstacle. By waiting one red turn after blue 02, Bob can select the right pair to withdraw. The case with two positive leaves and a neutral center reduces to Q9, J or T9. This proves Q13 and both locations of the extra blue edge in the marked fifteen.
+
+The [new opening](single17.md) on seventeen covers 120 of 134 second moves by this result. In the remaining class 13, reply 12. This covers 131 of 132 third moves. After 03 reply 23. Of the 130 fourth choices 52 lead to Q13 and the other 78 are equivalent. A reviewer tested 8,639 transitions and instances independently, including both orientations of the pending pair and each type in the two new tables. The numerical counts are separate at each level.
+
+```sh
+python3 -B q13.py
+python3 -B single17.py
+sh check15.sh
+sh check_preload.sh stored
+```
+
+The outstanding position is `01/02 13/12 03/23 45`. The question is whether Bob can handle the already completed four vertices and Q13 together. One candidate plan is to split every row of four crossing edges and play Q13 independently. Another is to play a crossing edge and delay withdrawals until after the next interruption. The alternative five-position reduction remains available.

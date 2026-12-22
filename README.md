@@ -20,11 +20,15 @@ Two general results delimit possible strategies in (iii). In some [legal positio
 
 ### Part (iii) at order 17
 
-The [five-game reduction](seventeen.md) gives sufficient conditions on eleven vertices. They include a triangle, path and star of three red edges with Bob to move, plus two interruptions when the [center has score four](high17.md). We do not yet have a general win for this order.
+A [single remaining position](single17.md) would suffice for order seventeen. After `01/02 13/12 03/23` and a red edge avoiding these four vertices Bob has the next move on 129 free edges. This strategy uses the [two auxiliary wins on thirteen and fifteen vertices](q13.md).
+
+An alternative [five-game reduction](seventeen.md) gives sufficient conditions on eleven vertices. They include a triangle, path and star of three red edges with Bob to move, plus two interruptions when the [center has score four](high17.md). We do not yet have a general win for this order.
 
 As part of this reduction, Bob wins on [nine vertices even when Alice plays the first three edges consecutively](preload.md). He also wins from a [completed split star on the marked thirteen](split17.md).
 
 ```sh
+python3 -B q13.py
+python3 -B single17.py
 sh check17.sh
 ```
 
