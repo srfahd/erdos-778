@@ -1091,3 +1091,9 @@ c++ -O3 -std=c++17 mixed18.cpp -o /tmp/mixed18
 ```
 
 An independent projection to ten without vertex 1 and the exploratory test of eleven requirements have also consumed over a billion calls apiece. No negative conclusion follows from their running time.
+
+### Changing the first response to 89 in C
+
+The [new blue proof](switchC.md) takes 18 after 08, 89. The search was prompted by a failed red search for C088918 at 203,714,335 calls. The new proof checks 3,440,930 red choices, using thresholds from one through five. A separate reviewer compared the instrumented code and the published driver, inspected the verification and checked the previous coverage. The composite strategy now leaves at most 48 gaps through the fifth red move and 452 through the sixth in the triangle after 34. Only 18/19 89 in C remains uncovered. Check that continuation first.
+
+The red verifier also confirmed [08 and hence 09 in D](extra34.md) after 03/89. This adds 687,928,409 blue choices and brings the total of excluded moves there to nineteen of 33.
