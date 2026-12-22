@@ -1111,3 +1111,7 @@ The production run of `27` alone in [the first-move test](first18.md) verified 9
 ### Separating six edges in A04
 
 The vertex 4 after A04 has six available edges. [Three splits suffice there](isolate18.md). The remaining game was independently verified with two array sizes. The first run checked 100,084,131 replies with 24 index bits and the published source checked 89,276,814 with 25. An independent reviewer checked the reduction, the cache and the first run. For A05 the same approach leaves one missing incidence at 5 even when keeping a single at 0. The search did not give a proof on that smaller board. Next try keeping more of the incidences at 4 and 5, and test the six-move auxiliary game with a different extra edge.
+
+### Removing the repetition bound in odd order
+
+Use [a prescribed first move](odd_free.md) in one of the two linked plays when there are two fixed interruptions. This fixes the sign of one discrepancy, allowing the other to go either way. The argument includes the capture of the first exceptional image. The run of `python3 -B odd_free.py` checked 87,872 complete prefixes at order seven and 3,300 samples. A separate reviewer repeated these and ran 1,050 independent checks of the free-edge bijection. The [shared-endpoint lemma](shared.md) offers a second way to make the two corrections when their blue edges share an endpoint. Its even-order version needs a separate parity calculation. The outstanding even case involves the last three unassigned leaves, when Alice can fill their triangle with two red edges against one blue edge.
