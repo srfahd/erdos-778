@@ -1,6 +1,6 @@
 # Erdős 778 · Research log
 
-**Current status.** A computer-assisted proof for review now covers the entire second question of Erdős 778, for every integer greater than three. The [proof index](README.md) lists all ranges. In (iii), [adaptive play](adaptive.md) now gives Bob every order from 4 through 13. The first unclassified order in this work is 14. There are also partial results on density and restrictions on fixed replies for the one-edge-each games. The final sections below record the remaining obstacles. The following entries are chronological.
+**Current status.** A computer-assisted proof for review now covers the entire second question of Erdős 778, for every integer greater than three. The [proof index](README.md) lists all ranges. In (iii), [adaptive play](adaptive.md) now gives Bob every order from 4 through 13. At order 14 a [score bound](cap.md) restricts losses by one strategy to three profiles. The winner there remains open. There are also partial results on density and restrictions on fixed replies for the one-edge-each games. The final sections below record the remaining obstacles. The following entries are chronological.
 
 ## 2026-12-21
 
@@ -198,3 +198,35 @@ The next step on the repeated attack is to keep both $c,e$ live and test a diffe
 ### Publication of the adaptive results
 
 The [submission record](SUBMISSION5.md) gives the message and sources sent for review as a partial result on (iii). The site acknowledged receipt on 22 December 2026 under **q8p99j**. There is no verdict yet. All 46 files from the [submitted revision](https://github.com/srfahd/erdos-778/tree/e40579b28b769025e60abfec645e04a6e09b0bad) matched a fresh public download. From that archive the example script passed and the six certificate replays took 124 seconds altogether on the test machine. The peak reported resident size was about 5.7 GB. The later exploratory tests for order 14 do not form part of that submission.
+
+## 2026-12-22 · Three approaches beyond order 13
+
+We revisited [778(iii)](https://www.erdosproblems.com/778), the [formal star game](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/) and the [tracker](https://erdosproblemaday.com/problem/778). The papers of [Malekshahian and Spiro](https://arxiv.org/abs/2410.18304) and [Cambie and Provoost](https://arxiv.org/abs/2505.03497) remain the starting points. Searches for the degree game, the two authors' conjecture, the problem number and order 14 did not locate a resolution. The classical Maker–Breaker problem of maximizing one player's degree has a different objective. No novelty or priority determination is claimed.
+
+### A moving core
+
+Reassigning the partners of exterior vertices is not enough if one commits too soon to the vertices of the core. The [row theorem](rows.md) proves a loss against every Bob strategy with the indicated guarantees, even allowing partner changes, arbitrary play inside the core and unrestricted use of one exceptional vertex. The proof started with choosing low-degree vertices greedily in every crossing row. A round robin followed by two ordered rows gives a uniform result for exterior size $2r$ and core size $m\ge2r+2$. The final Hall assignment protects Alice's degrees inside the core as well as outside it. This applies when the choice is made up front or after one round with both played edges internal to the exterior. It does not apply to the later choices in the four-vertex transfer.
+
+### Induction on marked games
+
+One blue win in each triple $P_{n-4},P_{n-2},P_n$ would suffice for the ordinary game at every order $n\ge14$. A direct induction using an untouched smaller marked board and independent exterior bounds fails. [Section 3](exterior.md#3-why-a-direct-induction-on-the-marked-game-fails) proves this for removal of $2s$ vertices when $N\ge4s+1$. For odd $s$ the sum of the scores is already fatal. For even $s$ a matching followed by a triangle forces a contradiction. A related result in the same note shows why adaptive choices in the separate exterior game do not improve the fixed coordinate bounds. The key step averages integral vectors around a cycle of replies.
+
+### Computation on ten and fourteen vertices
+
+The full minimax search in $P_{10}$ did not finish. An alternative search on eight vertices with three separate bonus vertices and one pending move at each passed four billion recursive calls with repetitions before we stopped it. Neither incomplete run supplies evidence for the winner. Attempts to require a particular blue vertex to reach signed score $-3$ in addition to the red cap were too costly. Opening searches using partly played eight-vertex cores and independent bounds on the six other vertices also produced no winning certificate.
+
+Dropping the designated blue target leads to a tractable lower-demand game. The [verified certificate](cap.md) ensures that Bob meets his ten individual degree demands. Applied to the ordinary game on 14 vertices, this gives a strategy under which every Alice win must be 8–7 and have one of three degree profiles. [Explicit terminal examples](cap_examples.py) show all three survive the numerical bounds alone. They do not establish that Alice can force them. No win at 14 is claimed.
+
+### Reproduction and adversarial checks
+
+```sh
+sh check_cap.sh
+python3 -B cap_examples.py
+python3 -B exterior_examples.py
+```
+
+The generator and the replay program are separate. A clean rebuild reproduced the uncompressed strategy byte for byte on the test machine. Replay accepted 135,882,656 legal blue replies and rejected malformed data, including truncated input, an invalid rank and illegal moves. The examples test 109,104 multiset games and 2, 8 and 52 sorted final profiles for exterior sizes 4, 6 and 8 respectively.
+
+Separate AI reviewers audited the four-vertex opening, the certificate format and pruning, the profile restrictions, the matching and triangle obstruction, the integral vector lemma and the row proof. We clarified the sufficient threshold for Alice's final degrees and the quantifiers on the chosen partition. We replaced a more complicated simulation for the marked induction with the direct argument and had the final range checked separately.
+
+The next concrete computational step is to preserve actual blue degrees at vertices removed by the demand solver. In a branch where the bound of three is secured, first test whether Alice can still prevent every modified score from reaching $-3$. If so, check whether she can also reach $+3$ in that same continuation. Free decisions on moves that no longer serve a demand may change the answer. For the all-orders question the natural remaining candidate is a core with existing edges where Bob may respond across the boundary according to current scores.
