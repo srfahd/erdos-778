@@ -10,6 +10,8 @@ Let $T_m$ denote the position on $m$ vertices with only a triangle $abc$ missing
 
 Consequently, for $K_{16}$ there exists a winning strategy for Bob respecting this opening and these guarantees if and only if he can win $T$. Sufficiency follows from [the other three tasks Q, S and C](sixteen.md#2-why-the-bound-follows). Necessity follows below. The equivalence is restricted to this class of strategies. A different opening or a different way of using the exterior can avoid the premise.
 
+We can also [vary both of Bob's first two replies](exterior16.md), the partition and the mark, before requiring the exterior guarantees.
+
 ## First exterior
 
 Play $ux/uv$ and $xa/xw$, writing red before blue. Bob chooses the fresh labels $v,w$ as in the [four-vertex reduction](transfer.md). Put the vertices $u,v$ in pair $P$ and the vertices $x,w$ in pair $Q$. Here $Q$ names a pair of vertices. The untouched clique on the other $m+2$ vertices includes $a$. All remaining edges meeting $P$ or $Q$ form the first exterior.

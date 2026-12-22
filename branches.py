@@ -111,7 +111,7 @@ def main(work):
         missing5 += bool(holes)
         if gaps[pos]:
             cap.append(pos)
-    assert (missing5, missing) == (2, 6)
+    assert (missing5, missing) == (2, 4)
     print("C guaranteed wins", 34 * 32 - missing, "of", 34 * 32)
     d = D + ("03",)
     assert gaps[d] == set("38 39 78 79 89".split())
@@ -161,7 +161,7 @@ def main(work):
     assert not extra
     left5 = wa + wb + wc * missing5 + wd
     left6 = wa + wb * 32 + wc * missing + wd * 3
-    assert (left5, left6) == (56, 492)
+    assert (left5, left6) == (56, 476)
     print("Gaps per 34 at moves five and six", left5, left6)
     checked = "03 04 05 08 24 25 26 27 28 38 45 46 47 48 57 58 78".split()
     other = ["23"]
