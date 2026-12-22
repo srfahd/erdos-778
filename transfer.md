@@ -11,7 +11,7 @@ python3 -B transfer.py all
 python3 -B test_transfer.py
 ```
 
-The first command checks the opening alone for $m$ in 5, 7, 8, 9, 10, 11, with zero, two and four exterior vertices. The second runs the fourteen-vertex check and the ten-vertex certificate reader. The third checks all these reductions for $m\le10$ and runs the two readers covering orders 4 through 14. They also check $K_4$ and $K_6$ directly. None of these commands tests the strategy inside $P_{11}$.
+The first command checks the opening alone for $m$ in 5, 7, 8, 9, 10, 11, with zero, two and four exterior vertices. The second runs the fourteen-vertex check and the ten-vertex certificate reader. The third checks all these reductions for $m\le10$ and runs the two readers covering orders 4 through 14. They also check $K_4$ and $K_6$ directly. For order fifteen, [the full check](fifteen.md) runs `python3 -B transfer.py 15` followed by the $P_{11}$ reader.
 
 ## What is enumerated
 

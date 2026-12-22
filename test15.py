@@ -21,6 +21,7 @@ def check(reader, stream):
 
         # First free red edge on the ten leaves is 10.
         reject("reply on a red edge", good[:1] + bytes([10]) + good[2:])
+        reject("noncanonical reply", good[:1] + bytes([79]) + good[2:])
         reject("absent single", good[:1] + bytes([0]) + good[2:])
         reject("unsupported threshold", bytes([0, 11]) + good[2:])
         reject("repeated target vertex", bytes([1, 0]) + good[2:])

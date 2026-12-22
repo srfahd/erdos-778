@@ -22,6 +22,12 @@ case "${1:-replay}" in
             "$work/replay15" "$work/data"
         fi
         ;;
+    alternate)
+        python3 -B transfer.py 15
+        build audit15
+        gzip -dc certificates/degree/P11.gz > "$work/data"
+        "$work/audit15" < "$work/data"
+        ;;
     search)
         build deep15
         "$work/deep15"

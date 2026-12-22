@@ -213,6 +213,7 @@ struct Board {
           Board u = *this;
           u.play(i, j, 1);
           int m = readByte();
+          assert(m / 10 >= m % 10);
           u.play(m / 10, m % 10, -1);
           ++responses;
           u.verify();
