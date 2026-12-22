@@ -10,13 +10,19 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 | --- | --- | --- |
 | (i) Clique number, one edge each | Partial | [Fixed replies](pairing.md) cannot guarantee Bob a tie on sufficiently large boards, even after a short adaptive opening. |
 | (ii) Clique number, one against two | All orders in the question | [Proof by ranges](#proof-by-ranges) that Bob wins for every $n>3$. |
-| (iii) Maximum degree, one edge each | Partial | [Bob wins on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
+| (iii) Maximum degree, one edge each | Partial | [Bob wins for every order from 4 through 13](adaptive.md) and [on a set of lower density at least three quarters](degree.md). Among orders at least two, only five admits a [winning fixed pairing](degreepair.md) for Bob. |
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
 ### Checking the one-edge-each results
 
-The three proofs are mathematical arguments. The programs below check bounds and finite examples. They use only Python 3.10+ and the standard library.
+For the [adaptive degree strategy](adaptive.md), run the following command with a 64-bit C++17 compiler and gzip. The largest certificate takes several minutes and requires several GiB of RAM. The checker reads the supplied blue replies and branches over all of Alice's moves.
+
+```sh
+sh check_degree.sh
+```
+
+The density and fixed pairing results have mathematical proofs. The following programs check bounds and finite examples using Python 3.10+ and the standard library.
 
 ```sh
 python3 -B degree.py

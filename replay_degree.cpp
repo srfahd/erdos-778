@@ -2,6 +2,7 @@
 // No minimax, generator code, search ordering or hash-only comparisons.
 #include <algorithm>
 #include <cstdint>
+#include <cstdio>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>

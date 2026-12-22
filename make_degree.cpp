@@ -17,7 +17,7 @@ struct Key {
   bool operator==(const Key& k) const { return a == k.a && b == k.b; }
 };
 struct Hash {
-  size_t operator()(const Key& k) const {
+  uint64_t operator()(const Key& k) const {
     return ((k.a * 0x9E3779B97F4A7C15ULL) ^ (k.b * 0x3C79AC492BA7B653ULL)) *
            0xD6E8FEB86659FD93ULL;
   }
