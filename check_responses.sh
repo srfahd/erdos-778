@@ -16,6 +16,7 @@ for group in "$@"; do
     echo "Checking $group"
     case "$group" in
       streams)
+        python3 -B lift16.py
         python3 -B branches.py
         ;;
       deadlines)

@@ -2,7 +2,7 @@
 
 Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
-This is a computer-assisted partial result on [Erdős 778(iii)](https://www.erdosproblems.com/778). We analyze [the five positions](five.md) left by one policy on the [34 opening](triangle.md#4-going-beyond-the-exceptions). The game here is **T**. The implication from T to the complete graph on sixteen vertices in [the reduction](sixteen.md) goes only in the direction of a blue win.
+This is a computer-assisted partial result on [Erdős 778(iii)](https://www.erdosproblems.com/778). We analyze [the five positions](five.md) left by one policy on the [34 opening](triangle.md#4-going-beyond-the-exceptions). The game here is **T**. A blue win in T would settle the complete graph on sixteen vertices by [the reduction](sixteen.md). The [reverse implication](lift.md) holds for a restricted class of exterior strategies.
 
 In T, start with all edges on vertices 0 through 9 available except 01, 02 and 12. Scores start at two on 0 and 1, zero elsewhere. Alice takes one free edge in red and Bob one in blue, alternately. The score change is plus one at both red endpoints or minus one at both blue endpoints. Write $d$ for current and $D$ for final scores. There are 21 rounds. The final scores are odd. Alice wins if and only if $\max D+\min D>0$.
 
@@ -58,7 +58,7 @@ The [red verifier](redT.cpp) checks the descendants by induction on the free edg
 
 Open checking uses a leading one, six bits per score shifted by 32 and all free-edge bits in one ordering. At most 106 bits are used. Verification compares the full key and records success only after the subtree passes. The number of free edges fixes the turn. Scores in the fixed phase are instead slacks. The [margin solver](replay15.cpp) verifies simultaneous demands by the [fixed-game procedure](fifteen.md), with the player roles exchanged. It uses no outcomes from the demand solver in the search. An open score need not have slack parity, so only edges with **distinct** endpoints are permitted until the change to slacks.
 
-In particular, in X if Bob chooses 26, Alice must answer 16 to win. This gives A. The other 33 legal red answers lose by [the earlier certificate](certificates/triangle/d056769.xz). In X after blue 16, Alice wins uniquely with 26. The red check starts one round earlier than the checks for A and verifies **all** of Bob's remaining choices. After blue 28 only red 18 can work. The new streams x16 and x28 exclude all the alternative red moves in each case.
+In particular, in X if Bob chooses 26, Alice must answer 16 to win. This gives A. The other 33 legal red answers lose by [the earlier certificate](certificates/triangle/d056769.xz). In X after blue 16, Alice wins uniquely with 26. The red check starts one round earlier than the checks for A and verifies **all** of Bob's remaining choices. The separate margin traversal examined 3,081,188,576 blue moves including repeated visits. After blue 28 only red 18 can work. The new streams x16 and x28 exclude all the alternative red moves in each case.
 
 There is a further restriction in X. Suppose Bob opens one of the pairs 16 and 26, or 18 and 28, and Alice immediately takes the mate. Then Bob loses if he opens the remaining pair. Indeed Alice takes that mate too. Only the scores at 1 and 2 can depend on the orientations. They are $(4,-2)$, $(2,0)$ or $(0,2)$. The first two cases are A followed by blue 28 and red 18, or by blue 18 and red 28. The third is the second after exchanging 1 and 2, which now have identical free neighborhoods.
 
@@ -165,7 +165,7 @@ Per initial red 34, follow the earlier strategy until [the five positions](trian
 | D | 16 | 1 | 3 |
 | E | 8 | 0 | 0 |
 
-Here D has weight eight from 06 followed by 36 and another eight from the reverse order, including exchanges of 0 and 1. E comes from the two choices after 89/67, with weight four each. These are upper bounds of **56** gaps through the fifth red move and **492** through the sixth, out of 1,860,480 and 59,535,360 histories per initial 34. This improves the coverage bound while identifying a forced loss of this policy. For example, Alice can choose the moves leading to A and then use Section 2.
+Here D has weight eight from 06 followed by 36 and another eight from the reverse order, including exchanges of 0 and 1. E comes from the two choices after 89/67, with weight four each. These are upper bounds of **56** gaps through the fifth red move and **492** through the sixth, out of 1,860,480 and 59,535,360 histories per initial 34. This improves the coverage bound while identifying a forced loss of this policy. For example, Alice can choose the moves leading to A and then use Section 2. Under the prescribed exterior policy she can also do this on [the actual sixteen vertices](lift.md).
 
 ## 4. A later adaptive deadline
 
@@ -200,7 +200,7 @@ c++ -O3 -std=c++17 -DDEEP16=14 fiveT.cpp -o "$work/deep14"
 
 ## 5. Reproduction
 
-Use a 64-bit C++17 compiler with unsigned 128-bit integers, assertions enabled, and Python 3. Allow several GB of memory and tens of minutes for the larger searches. The [complete driver](check_responses.sh) runs every group serially. The original enumeration of histories before the five positions is checked separately by `python3 -B triangle.py`.
+Use a 64-bit C++17 compiler with unsigned 128-bit integers, assertions enabled, and Python 3. Allow several GB of memory, tens of minutes for individual large searches and multiple hours for a serial run. The [complete driver](check_responses.sh) runs every group serially. The original enumeration of histories before the five positions is checked separately by `python3 -B triangle.py`.
 
 ```sh
 sh check_responses.sh
