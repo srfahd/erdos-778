@@ -996,3 +996,14 @@ The new red proofs [after 35 and 36](extra34.md) use 18. The two verifications e
 ### Three additional blue exclusions after 03/89 in D
 
 [Red 38 after 18 and red 13 after 04](extra34.md) passed their verification traversals, with 1,580,780,605 and 352,674,247 additional blue choices checked. The independent review confirmed the swap of 8 and 9 giving red 39 after 19. Thirteen of 33 choices are now excluded. Check 05 and 28 next.
+
+### Disjoint interruptions
+
+An [adaptive pairing of the leaves](matching_star.md) now permits any number of disjoint interruptions in even order and [a growing number in odd order](matching_odd.md). The response to a leaf edge may be determined only when the signs of two spokes are known. Until then every possible image of that edge meets an earlier red interruption, protecting it from red play. An arbitrary number of such debts is possible. The proof also gives a local test allowing repeated leaves. The reviewer found a script choice of a block unrelated to a debt. It was changed to a block affecting that debt and the checks were rerun. The finite checks concern the invariants through the terminal comparison.
+
+```sh
+python3 -B matching_star.py
+python3 -B matching_odd.py
+```
+
+The unresolved odd-order case occurs if Alice's interruption takes the two last unassigned leaves together. Their edge is fixed by the desired involution. Try keeping this edge in the comparison with a score correction instead of insisting on an immediate image.
