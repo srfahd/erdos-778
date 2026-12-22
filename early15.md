@@ -2,7 +2,7 @@
 
 Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
-Use the [eleven-vertex game](strategy15.md) with two added at a marked center $m$. Let Alice keep taking spokes. After $k-1$ split rounds, $1\le k\le5$, she takes her $k$th spoke. Suppose Bob now plays an edge $xy$ between leaves and selects two vertices $u,v$ to remove by the sum bound of [Section 2](strategy15.md#2-leaving-a-pair-behind). He commits to splitting the two edges from every common free neighbor to $u,v$. These are the only required pairs of moves.
+Use the [eleven-vertex game](strategy15.md) with two added at a marked center $m$. Let Alice keep taking spokes. After $k-1$ split rounds, $1\le k\le5$, she takes a spoke in round $k$. Suppose Bob now plays an edge $xy$ between leaves and selects two vertices $u,v$ to remove by the sum bound of [Section 2](strategy15.md#2-leaving-a-pair-behind). He commits to splitting the two edges from every common free neighbor to $u,v$. These are the only required pairs of moves.
 
 **Proposition.** Of 665 labeled choices satisfying the removal rule, in 635 Alice can force $D_m\ge4$ with **all** scores at least minus two. These include all 225 choices with the removed pair equal to $xy$. In the other 30 Bob can prevent this simultaneous guarantee. In particular leaving the star and immediately setting aside the two endpoints of the blue reply never works for Bob.
 

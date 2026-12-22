@@ -244,6 +244,9 @@ struct C {
 
 int LIMIT = 7;
 bool fallback = false;
+// Set only when an exterior pair already guarantees a score at most -2.
+// Like fallback, this must remain constant while reusing the open table.
+bool pair_credit = false;
 ll calls = 0, nodes = 0, stops = 0, drops = 0;
 // D stores remaining blue demand at threshold 4 until a target is selected.
 struct Q : C {
@@ -443,6 +446,14 @@ struct Q : C {
     EACH(i, act) if (slack(i) < 0) danger = true;
     if (danger)
       return false;
+    if (pair_credit) {
+      C x = *this;
+      EACH(j, act) ++x.D[j];
+      if (x.staticCheck() && x.win()) {
+        ref.set(a, b, 1);
+        return true;
+      }
+    }
     if (fallback ? cap_one() : (goal(4) || goal(2))) {
       ref.set(a, b, 1);
       ++stops;
