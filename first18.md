@@ -9,8 +9,9 @@ Use the [two exceptional lines](reply46two.md) in the approach to [Erdős 778(ii
 * Vertex 1 to an ordinary vertex, represented by 12.
 * Edge 15.
 * Any of vertices 4, 5 or 6 to an ordinary vertex, represented by 24, 25 and 26.
+* Any two ordinary vertices, represented by 27.
 
-These cases cover 25 of the 60 possible first moves on twelve. Any number of the prescribed exterior splits can be played before or between these moves.
+These cases cover 40 of the 60 possible first moves on twelve. Any number of the prescribed exterior splits can be played before or between these moves.
 
 ## Proof
 
@@ -31,6 +32,7 @@ work=$(mktemp -d)
 c++ -O3 -std=c++17 -DRED_FIRST18 -DFIXED_SLOTS tenof12.cpp -o "$work/first"
 "$work/first" 12 15 24
 "$work/first" 25 26
+"$work/first" 27
 ```
 
 In this mode the [driver](tenof12.cpp) always omits A and B and plays the specified red edge, reducing both slacks and removing the edge. The recursion is the [direct fixed-target proof](tenof12.md#direct-verification). A fixed array indexes positions by the top 25 bits of their hash, retaining the entire key and one result bit. The leading bit makes a new zero slot ineligible. A hash collision with a different key only causes recomputation. Each test must report `verified`.
