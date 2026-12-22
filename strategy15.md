@@ -2,7 +2,7 @@
 
 Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
-**Theorem.** In [Erdős 778(iii)](https://www.erdosproblems.com/778) on $K_{15}$ Bob can ensure that any strict defeat has maximum degrees **9 for Alice and 8 for Bob**, with **exactly one** red vertex of degree nine. Under the opening below Alice must also interrupt the marked star in one of just five ways to have any chance of winning. We do not know whether she can win in any of them.
+**Theorem.** In [Erdős 778(iii)](https://www.erdosproblems.com/778) on $K_{15}$ Bob can ensure that any strict defeat has maximum degrees **9 for Alice and 8 for Bob**, with **exactly one** red vertex of degree nine. Under the opening below Alice must also interrupt the marked star in one of just five ways to have any chance of winning. Alice can realize all five losses against this particular strategy, as shown in Section 6. The winner on $K_{15}$ with unrestricted play remains open here.
 
 Alice takes one edge in red, Bob takes one in blue, and they alternate until the complete board is colored. Bob wins ties. Write $D_i$ for red degree minus blue degree. The final red degree at a vertex of the full board is $7+D_i/2$, the blue degree $7-D_i/2$. Thus Bob wins precisely when
 
@@ -18,7 +18,7 @@ Use the [four-vertex opening](joint.md#2-transfer-to-fourteen-vertices) with ele
 
 Bob answers a red edge at $a$ with another free edge at $a$ until the star is full or Alice plays an edge between leaves. Let $k$ count the split rounds before her first such interruption. The $k$ red neighbors form $A$, the $k$ blue neighbors $B$, and the untouched leaves $C$. Until that interruption all permutations within each class preserve the modified core position.
 
-| $k$ | Bob wins for these interruption types | Only the score bound is proved here |
+| $k$ | Bob wins for these interruption types | Score bound for Bob, attainable loss |
 | ---: | --- | --- |
 | 0 | CC | |
 | 1 | AC, BC, CC | AB |
@@ -89,13 +89,13 @@ Indeed the red degree sum is 106. Here $0\le b\le6$. When the removed pair is `c
 | 2 | bd | 3 | none |
 | 3 | bd | 4 | none |
 
-In the first three lines Bob can always name the mark. With this choice a strict loss requires its actual external adjustment to be two, since otherwise its true score is at most two.
+For the strategy of this paper Bob names the mark immediately in the first three lines and meets the stated deadlines in the last two. With this choice a strict loss requires its actual external adjustment to be two, since otherwise its true score is at most two.
 
 For the last two lines there are no singles on the nine before commitment. The deadline test considers every choice of exception. Failing an immediate commitment, it tests every red move for a blue reply that succeeds with one fewer round left. Once a vertex is specified the exact fixed-demand game decides whether it works. The [second verifier](audit_cases.cpp) performs these tests by direct minimax. This establishes necessity as well as sufficiency within this class. In particular Bob cannot replace the last two adaptive choices with a fixed one at the outset.
 
 ## 5. Reproduction and checks
 
-Use GCC or Clang with C++17 and 128-bit integer support, with assertions enabled. Both commands return zero on success. Each invocation can take several minutes. Progress messages give search sizes, which depend on move ordering.
+Use GCC or Clang with C++17 and 128-bit integer support, with assertions enabled. The main check also requires gzip. Both commands return zero on success. Each invocation can take several minutes. Progress messages give search sizes, which depend on move ordering.
 
 ```sh
 sh check_stars.sh
@@ -110,4 +110,22 @@ In `Q` the first key word has a six-bit prefix $32+\mathrm{depth}$ and six bits 
 
 The [other verifier](audit_cases.cpp) checks coverage by classifying all 45 leaf edges at each $k<5$. In the 18 winning branches it consults the search for choices but checks the strategy using current scores and the graph. It verifies removals and reservations again and plays out all necessary fixed-demand positions by minimax **without** the deficiency lemma. It determines any single from parity. In the fixed phase, after cancelling equal pairs of singles, a slack at least the graph degree allows removal, since singles then cover the demand. Its keys use a leading bit, six bits per score or slack, and the full adjacency triangle. The deadline check also records the remaining rounds. No more than 94 bits are needed. In the five score-bound branches the second verifier uses direct minimax even before commitment, including both sides of each positive deadline and all nine choices at time zero.
 
-For the split star see the separate [proof and checks](split.md). Two further notes explain [the limits of early removals](early15.md) and [why repeating an exterior opening can lose in a family of orders](repeated.md). Neither obstruction is needed for the score bound.
+For the split star see the separate [proof and checks](split.md). There is a [twelve-round obstruction](delay15.md) to always committing to threshold four. Two further notes explain [the limits of early removals](early15.md) and [why repeating an exterior opening can lose in a family of orders](repeated.md). Neither obstruction is needed for the score bound.
+
+## 6. Can Alice realize the 9–8 loss?
+
+**Yes, against the specified replies in both AA branches.** After the 25 [exterior rounds](limits15.md#1-attacking-the-marked-vertex) realizing the marked game exactly, Alice takes two or three spokes, each answered at the center. She interrupts with `bd`. Suppose Bob responds `ce` and splits every common pair to `c,e`. Alice opens those eight pairs, taking four red incidences at each removed vertex. Both finish at minus two. This strategy works against any further play by Bob in the residual game.
+
+The center's bonus cancels against the two removed blue neighbors. The nine start with a red triangle on `a,b,d`. At $k=3$ there is one more red and one more blue spoke to two different vertices outside the triangle. Alice opens the free graph. She can ensure three red incidences at every vertex of this nine-vertex graph, counting preplayed edges, and six at a vertex of her choice during play. This gives modified scores at least minus two throughout the final vector and at least four somewhere. Hence Alice wins. Against the strategy in Section 4 the maxima are forced to be exactly 9 and 8.
+
+The [counterplay check](counter15.cpp) takes argument 2 or 3 for these two cases. It stores remaining **red** demands for the floor minus two. After a red move, `ready` can raise one demand by three and check the fixed game with colors reversed. Otherwise `search` tests every legal blue edge. There are no singles before commitment. The depth is determined by the number of free edges, and five bits per demand and single flag together with the whole graph distinguish the states. All heuristic filters can only reject red strategies. In particular a positive blue test for the ceiling two is used to abandon an attempt. The two positive runs together show why even perfect subsequent play inside the nine cannot repair these two choices by Bob. He can still change his reply to the interruption, change the reservations, or depart from the opening.
+
+**The other three losses occur too, under a condition on Bob.** Play the indicated replies and reserve all common pairs. In AB at $k=1$ the removed vertices start at minus one each. Alice takes four and five red incidences respectively among the nine common pairs. In AB or AC at $k=2$ the removed vertices start with scores zero and minus two in some order. She takes four at each among the eight common pairs. In every case both removed scores are at least minus two. As before she can arrange the full exterior first.
+
+Label the mark 0 and the surviving red and blue neighbors 1 and 2. They have spokes 01 red and 02 blue. The bonus of two remains. In both AB positions the other preplayed edge is 12 red. In AC it is 13 red with 3 a new vertex. The immediate exceptions in Section 4 are precisely 0 and 1 in AB, and 0 alone in AC. Say an exception is feasible if, starting at this turn of Alice, Bob has a strategy to keep that vertex at most four and all other surviving vertices at most two.
+
+Suppose that after **each** blue turn in this nine-vertex game at least one of the initially available exceptions is still feasible. This includes every strategy guaranteeing the specified ceilings from time zero. We even allow the feasible exception to change without announcement. Then Alice can force at least four at some vertex and at least minus two at every vertex, so she wins. There are 33 free edges at the start of this nine-vertex game. On the final red turn only one edge remains, so feasibility even at that turn ensures the ceilings hold in the completed game. This gives the exact 9–8 score with a unique nine.
+
+The [conditional verifier](conditional15.cpp) uses the same red search with an eligibility bit per vertex in its key. It checks the initial feasibility of every indicated exception. At the start of each subsequent red turn the remaining red demand $r_i$ for the floor minus two converts to a blue demand $f_i-r_i-2$ for the ceiling two. Subtract one at the candidate exception and solve exactly by `C::win`. If all options fail, this branch has already violated the hypothesis. Otherwise the red strategy must continue. No blue move is excluded by the ordering, and the tests of feasibility do not use `staticCheck`. The exact demand reductions and the two-way argument for identical moves in the [split-star proof](split.md) apply. This check is run with arguments 1 and 4 for AB and AC respectively.
+
+In particular, an improvement that retains Bob's opening, replies and reservations in AB or AC must be willing to leave every initially feasible ceiling plan on some play. The unrestricted alternatives remain undecided.

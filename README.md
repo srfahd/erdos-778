@@ -14,6 +14,17 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
+### Part (iii) at order 15
+
+**The winner is still open here.** Bob has an [adaptive strategy](strategy15.md) that can lose only 9–8 with a single vertex of red degree nine. In the marked eleven-vertex game it wins after a [complete split star](split.md) and in 18 of 23 types of earlier interruption. Alice can force that 9–8 loss in each of the five others against the specified strategy. In two of them she wins against any subsequent play once the indicated pairs are reserved.
+
+A [separate classification](early15.md) covers 665 ways to leave the star early while splitting the prescribed pairs. Alice wins 635 and Bob wins 30. The earliest winning departure in this family is round four. See also the [general obstruction to repeated openings](repeated.md) and [the delay of threshold four](delay15.md).
+
+```sh
+sh check_stars.sh
+sh check_stars.sh audit
+```
+
 ### Part (iii) at order 14
 
 **Bob wins against every legal play by Alice.** The [proof](joint.md) reduces the game to ten vertices with a bonus of two at one vertex. Bob chooses two vertices during play and meets a joint degree target there. A [general reduction](deficiency.md) handles the remaining blue degree demands. The two checkers below read the same strategy certificate. The second explicitly searches for continuations where the first uses the deficiency-one lemma. Use GCC or Clang in C++17 mode with gzip.
