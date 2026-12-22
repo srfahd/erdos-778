@@ -11,7 +11,19 @@ from q13 import check, edges, play, start
 import reply46
 
 
-def extend46(n):
+def split12(state):
+    """Withdraw 02 with the last exceptional edge paired with 1A."""
+    d, used = state
+    left = d.keys() - {0, 2}
+    check((0, 2) in used and 10 in left and (1, 10) in edges(left) - used)
+    for v in left:
+        free = {(0, v), tuple(sorted((2, v)))} - used
+        check(free == {(1, 2)} if v == 1 else len(free) % 2 == 0)
+    check(d[0] + d[2] + 1 <= 0)
+    return {v: d[v] + int(v == 10) for v in left}, (used & edges(left)) | {(1, 10)}
+
+
+def extend46(n, shorter=False):
     opening = "0102 1314 0323 1545 4616"
     path = Path(__file__).with_name("reply46.txt")
     reply46.verify(path, opening.split())
@@ -21,6 +33,14 @@ def extend46(n):
     table = defaultdict(list)
     for row in path.read_text().splitlines():
         p, *cuts, name = row.split()
+        if shorter:
+            stops = ("17574889", "17575889")
+            if p in stops:
+                name = "=9W"
+            elif p.startswith(stops):
+                continue
+            elif p == "1757181278589A06":
+                p, cuts, name = "1757181278589A07", ["46", "58", "0723", "12"], "=9D"
         table[p[:-4]].append((p[-4:], cuts, name))
     count = Counter()
 
@@ -37,6 +57,8 @@ def extend46(n):
             check(red in choices <= left)
             left -= choices
             result = reply46.remove(play(state, red, blue), cuts)
+            if shorter and p + row in ("17574889", "17575889"):
+                result = split12(result)
             if name == ">":
                 audit(p + row, result)
             else:
@@ -51,7 +73,9 @@ def extend46(n):
         check(not left)
 
     audit("", state)
-    check(not table and count["nodes"] == 15)
+    check(not table and count["nodes"] == (13 if shorter else 15))
+    if shorter:
+        check(count["=9M"] == 0 and count["=9W"] == 18 and count["=9D"] == 25)
     print("46/16, terminal names at order 17 before extension", count)
 
 
@@ -96,6 +120,7 @@ def inspect(n):
     after15.cases(win=True)
     after16.cases(win=True)
     extend46(n)
+    extend46(n, shorter=True)
     wedge(n, True)
     wedge(n, False)
 
