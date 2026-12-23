@@ -1935,3 +1935,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 [Negative pairs](negative213.md) and [links to 9 and A](links213.md) close five further representatives after 13/9A. Independent builds after review reproduced 2,540,593 and 1,528,999 fixed replies. The remaining five are 19, 29, 37, 47 and 78.
 
 [Two successive withdrawals](double49.md) settle red 45 and 58 after 38/49 34/59 in the other eleven-vertex game. Two readers reproduced 22,205 and 372,843 states. The remaining representatives there are 15 and 5A.
+
+### An obstruction to extending the incidence lemma
+
+[Three families of local boards](limitboard.md) defeat a direct extension to deficiency two with a zero slack and to deficiency three with positive slacks. Review and a fresh minimax run checked the constructions through sixteen vertices, using separation for the joined examples. These do not settle the signed residual problem. The next local target is a positive result using the distribution of larger slacks.
