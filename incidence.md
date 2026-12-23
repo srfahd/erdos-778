@@ -49,7 +49,7 @@ At deficiency six [the count for several boards](counttasks.md) and [the fourth 
 
 A [short path argument](positivepaths.md) works through deficiency eight when all slacks are positive. Initial scores are then at most two and any two vertices with that score are at distance at least four in the positive subgraph. For deficiency at most two and initial scores at least minus three, [the reversed tree attack](dualattack.md) gives a distance bound in terms of the girth.
 
-At deficiency two with nonnegative slacks, [three successive cuts](pathseven.md) also constrain positive paths of length up to seven even in the presence of zero slacks. With two deficient trees, [the exterior must have at least six edges](outsidepair.md). Alice must be able to force a maximum of at least four as second player on the adjusted exterior, while keeping the sum of extremes nonnegative. [The resulting blue demands](outsideblue.md) have deficiency at least two.
+At deficiency two with nonnegative slacks, [three successive cuts](pathseven.md) also constrain positive paths of length up to seven even in the presence of zero slacks. With two deficient trees, [the exterior must have at least six edges](outsidepair.md). Alice must be able to force a maximum of at least four as second player on the adjusted exterior, while keeping the sum of extremes nonnegative. [The resulting blue demands](outsideblue.md) have deficiency at least two. [Extra slack on exterior vertices](outsidepeaks.md) also bounds their total positive score from below.
 
 ## Reproducing the checks
 
