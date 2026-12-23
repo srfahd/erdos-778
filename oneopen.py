@@ -70,4 +70,3 @@ if __name__ == '__main__':
                     n += 1
         print(kind, n, bad)
     exception()
-
