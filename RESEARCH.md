@@ -1325,3 +1325,7 @@ The [five-hole result](fiveholes.md) generalizes the four-hole proof to all case
 ### One round in the marked thirteen
 
 The [one-round reduction](oneround.md) changes the reply on the second red spoke and reuses the triangle strategy for a mixed interruption. It suffices to win $U_1$ to cover P13, Q15 and M17. An independent reviewer checked the rules including the transfer at the neutral center. The [enumeration](oneround.py) passed, including the 135 possible red openings in both M17 classes. The [withdrawal obstruction](starq.md) limits an alternative strategy of removing pairs before the first interruption in Q when the core has a small budget. The reviewer checked the parity tests and the possibilities for deleting edges. The next step is to attack the two high-center interruptions or change the first blue move of $U_1$. None of these reductions on its own proves a result for order nineteen.
+
+### Allowing red edges inside the core
+
+[The stronger result](fourfast.md) lets Bob wait until up to $\lfloor m/2\rfloor-\lceil\sqrt m/2\rceil-22$ red edges have been played in his chosen core, provided blue has more edges there. The proof uses a matching opening, an accelerated way of increasing the maximum on the four outside vertices and the potential from the earlier obstruction. A reviewer checked the row count after a departure, the rounding at a positive star, the spare moves and the final potential inequality. The basic limitation is the row bound. Open directions include letting two rows reach two or using a smaller imbalance in the core.
