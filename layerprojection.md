@@ -29,7 +29,7 @@ degree, with equality allowed for Bob.
 
 Since $p\le 2t/D_n$, the upper error is $O(E+t/D_n)$. For instance,
 when $t=O(\sqrt n)$ this is $O(n^{1/6}\log n)$, since $D_n$ is
-[at least of order $\sqrt n$](walkpeaks.md). For
+at least of order $\sqrt n$ by the [degree guarantee](walkpeaks.md). For
 $(\log n)^6=o(t)$ and $t=o(n)$ the upper error is $o(\sqrt t)$.
 The lower error is also $o(\sqrt t)$ in this range if $s=o(\sqrt t)$.
 
