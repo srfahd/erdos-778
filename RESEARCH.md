@@ -1467,3 +1467,9 @@ Two independent reviews examined the priority changes, hub identification, the t
 ### Forty-two of forty-four in 334
 
 [Keeping a single move on a row](freshrow.md) works in three of the third-stage cases. In 334 the change of withdrawn pair after the center row covers the two remaining moves there. Only 13 and 23 before this row are outside the strategy, and these are equivalent. A reviewer examined the reduction and the code, which verified 811,996 open cache entries and 574,542 fixed replies. The next try is 13 with 15 in reply, delaying the withdrawal if Alice plays 35.
+
+### Removing the last exclusion in the one-orbit rule
+
+[The ten-move proof](tenmoves.md) works at two centers for every order from eight and at one center with two unrestricted leaves in odd orders from nine. Earlier attempts transposed the two links at one column late in a fixed schedule. Alice could have already occupied one of the two links in the other copy. The new argument puts the four links and the last spoke in each copy together, allowing Blue to choose which play to continue. After three red links it leaves a forbidden link as the only alternative to the spoke. If a copy fills just after blue, give the remaining copy an extra fictitious red move and use a spare until completion.
+
+Two independent reconstructions checked the local minimax. A separate review of the hand strategy and of the complete schedule covered both ways for a copy to end, the exterior finish, the move counts and the terminal exchange. The local script reproduced all 16,032 terminal histories. Without a local restriction the calculation does not establish the needed linked inequality. Next weaken the test to three of the four rows and columns, and distinguish between restrictions needed for the grouped payments and those on the final block.
