@@ -16,6 +16,8 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
+**[An exact minimax formula](columnexact.md)** determines the comparison of the two extremes for any number of [sequential columns](columnheat.md). For sufficiently many [interleaved columns](columnmix.md) and nonnegative total score, Bob succeeds precisely for a multiset of opposite pairs. These games model fresh rows when each red crossing requires an answer in the same row.
+
 **[No two Alice wins within three steps from order three onward](gapall.md).** If Alice wins at $m\ge3$, then Bob wins at $m+1,m+2,m+3$. The [two-board classification](linked.md) and [the final exterior move analysis](lastgate.md) cover the missing residue of the transfer by three. Run `sh checkgap.sh`. [Submitted together with the fifth spoke round](SUBMISSION28.md), receipt [c7w2e4](https://erdosproblemaday.com/submission/c7w2e4).
 
 **[Projection and compulsory choices in the degree game](prefixes.md)** · [Submission](SUBMISSION27.md) received as [yjdak6](https://erdosproblemaday.com/submission/yjdak6). [An estimate for graphs with a small vertex cover](layerpeaks.md) gives [bounds for every order](layerprojection.md). The error above the single-maximum threshold is $O((t+1)^{1/3}\log(n+1)+t/D_n)$ after $t$ moves.
