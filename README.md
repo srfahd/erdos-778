@@ -26,6 +26,8 @@ After the grouped payments, [one of the four rows and columns may be unrestricte
 
 **Bob wins if the interruptions form disjoint paths and cycles** for all orders from four. The [degree-two proof](degreeduel.md) covers more generally every graph of interruptions whose triangles are components and which has no dominating edge. It uses both centers from order eight, or one center with two unrestricted leaves in odd orders from eleven. The finite solutions cover the smaller orders.
 
+For [triangle-free interruptions](twocolumns.md) the two-play argument only leaves a single marked pair at the payment stage. It must dominate every nonisolated vertex there. This uses two columns that need not be partners.
+
 For odd orders from nine [the five-move exchange](balance.md) also allows balanced dominating edges, for instance a complete balanced bipartite graph of interruptions, provided every triangle is a component.
 
 **Bob wins if the interruptions form [any disjoint union of stars](forest.md)**. The centers and sizes may all be unknown. This includes a single spanning star, for which the preceding degree test does not apply.

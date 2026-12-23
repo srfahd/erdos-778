@@ -1485,3 +1485,7 @@ Two independent reconstructions checked the local minimax. A separate review of 
 ### Four forbidden orders
 
 [The ordered variant](fourarrows.md) requires only four of the twelve ordered pairs of distinct links in the final square to be excluded until the last spoke. A reviewer examined the least-type priority, the two exceptional prefixes and the exchanged order lists. The independent test reproduced 1,476 local histories, 72 early spoke decisions and 44 third-link decisions. Removing all restrictions in this ten-move comparison did not give a sufficient linked inequality.
+
+### Two columns under the triangle condition
+
+[The two-column comparison](twocolumns.md) uses columns joined by an earlier red interruption, even without any relationship under the involution. The first play alone needs the rule on rows, by insisting that fresh blue choices be made in the second play. Every remaining obstruction at the payment stage has a single mark dominating all nonisolated leaves. The reviewer checked the preliminary cases, nonpartner columns and terminal count. The check reproduced 6,496 histories, 368 early spoke decisions and 192 third-link decisions. There is still an obstacle when both red links to each used pair were taken at the same endpoint of the loose pair. With no red edge between untouched columns the ten-move calculation using just the column rule did not suffice. Adding the free edge between columns did not suffice either.
