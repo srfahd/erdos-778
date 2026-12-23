@@ -1863,3 +1863,7 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 ### Three missing assignments with positive slacks
 
 [The intact links argument](intactpair.md) rules out even a single missing crossing from the two surviving vertices. The [three-unit extension](threefailure.md) uses maximal subsets whose deletion costs one unit of deficiency. If no opening crosses these subsets, the tasks separate and give three savings. Otherwise an appropriate crossing would have to be a surviving link, impossible. Independent adversarial review checked the two slack cases after the edge between centers, uniqueness of the pair and the cost-one argument. Next investigate maximum four.
+
+### One missing assignment with no score bound
+
+[The negative-slack case](allone.md) completes the classification through deficiency one with no restriction on the scores. When the unique vertex of score minus three is isolated from other positive demands, split its remaining incidences separately. The light coloring count gives enough edges for a saving elsewhere. At least one other demanded vertex survives and would need more available neighbors than exist. Adversarial review confirmed the timing even for arbitrary interleavings. Next isolate the two-unit obstructions involving zero or negative slack.
