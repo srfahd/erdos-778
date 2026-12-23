@@ -18,7 +18,7 @@ In a fixed pairing strategy Bob partitions the available edges into pairs and re
 
 **[Four classes of interruptions, the remaining transfer and limits on pairing](general.md)** · Run `sh checkgeneral.sh` for the short checks. [Submitted together](SUBMISSION22.md) with receipt [9mr3hg](https://erdosproblemaday.com/submission/9mr3hg).
 
-**[Quadratic delay for commitments to groups](groups.md)** · Run `sh checkgroups.sh`. Even if Bob can mix sizes from one to seven and leave any fixed number of vertices outside, Alice can prevent an early commitment.
+**[Quadratic delay for commitments to groups](groups.md)** · Run `sh checkgroups.sh`. [Submitted together](SUBMISSION23.md) with receipt [vqh3bh](https://erdosproblemaday.com/submission/vqh3bh). Even if Bob can mix sizes from one to seven and leave any fixed number of vertices outside, Alice can prevent an early commitment.
 
 [Orders twenty and twenty-one](upto21.md) reduce respectively to three games on twelve and thirteen vertices. On twelve there is an alternative using a path and a position on ten. [A single sufficient game](onesingle.md) combines the three hypotheses with one extra move at a vertex. The hypotheses are open here.
 
