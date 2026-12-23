@@ -1355,3 +1355,9 @@ In [the two interrupted stars](lowstar.md) answer with another spoke and delay w
 ### Unbounded internal interruptions at two centers
 
 [Deferring the internal payments](doublemany.md) makes possible an arbitrary number of red partner edges and ordinary red moves. A matching in a graph of compatible pairs supplies blue payments. Once two pairs are marked, the strategy uses the condition that a new red move cannot join two already marked pairs. Without it Alice can take a debt before Bob gets to pay it. The one-marked-pair argument does allow such captures of proposed images repeatedly. The reviewed checker reproduced all 3,810 spoke states, 43,578 comparisons for the main case and 1,724 for the extension. Try removing the second restriction first when at most three internal interruptions occur.
+
+### Switching payments and surviving captures
+
+[Switching a whole orbit](lastmany.md) postpones the restriction on red moves between marked pairs until only one spoke is left. The [three-active-pair proof](threelive.md) allows red to take the free images of the blue links even at that stage. If the middle link is captured, complete the last orbit to cancel two pairs and keep a single active pair. The new triangle orientation also works with one prescribed opening. This permits any number of early internal moves and up to two more with just one spoke free, or three internal moves at arbitrary times. Both the timing and the local reply tables passed independent adversarial review. The reviewer rechecked 24 local states, 5,208 payment states and 5,832 leaf comparisons, as well as the 33 immediate comparisons.
+
+Trying to extend a long chain by one more link runs into a difficulty. For four internal edges and an initial link to a fifth pair, the simple rule matching the four free images to a permutation of the four corrections with one red opening no longer suffices. Investigate two plays linked before the last spoke instead of waiting for it.
