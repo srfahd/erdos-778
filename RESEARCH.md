@@ -1497,3 +1497,9 @@ Two independent reconstructions checked the local minimax. A separate review of 
 ### Four more exclusions after 89
 
 The audited responses in [the C table](after89.md) now include 27 to 37, 28 to 17, 29 to 09 and 13 to 79. The combined verification logs for 17 direct cases give 385,560,028 visits and 1,391,261,914 blue replies. Including 67 and 79 gives 19 of 31. Twelve choices remain to test, including 45 and 14.
+
+### Ordered links of arbitrary shape
+
+[The partition test](linkorders.md) uses arbitrary link sets, allowing the two copies to have different forbidden orders. Even one type forced to one side is enough. An independent reviewer checked the last duplicate and the proof with three types. The script reproduced 20,257 and 1,648,513 terminal histories on three and four types, 4,339 on a pentagon and 30,528 for the extra three-type condition.
+
+Applying the comparison on all the spokes of the opening edge at once runs into [an obstruction](columnlimit.md). Thinking of a column split as a signed unit vector in three coordinates suggested keeping the product of those coordinates nonpositive and their absolute values small in the balanced case. The stronger color-count obstruction permits every distribution on the second board. A reviewer examined the auxiliary strategy, opposite exterior assignments and counts, and the script checked 5,141 choices. It remains to examine how much freedom over turn order such an obstruction needs.
