@@ -1733,3 +1733,9 @@ In [the position after 38](pressure38.md) there are three nonadjacent low vertic
 ### Using 24 to obtain a minimum of minus four on nineteen
 
 [The new move after 89 and 78](holes19.md) uses the existing five-hole theorem on ten together with additional checks on nine and ten. This covers 89 unconditionally. The independent review corrected the labeled list after 78 on the fourteen. Both 08 and 67 make a triangle with a pendant edge, while 68 makes a four-cycle. The separate enumeration checks the four orientations of the two exceptional splits and 8,748 cases of the star rule. Seven fixed games required 167,852,877 verified red choices. The remaining shapes could produce a diamond after a further red move. Taking its missing diagonal and splitting at each high corner with the same four pairs did not suffice for an immediate withdrawal to the fixed-degree test. Try changing the response before the second red attack in a pair.
+
+### Two early rounds and the 19 reply in 213
+
+[The joint test after 38](early38.md) covers any two early blue moves among the eight or any number all meeting vertex 4. A single strategy for Alice handles both restrictions. Independent review and reruns checked the eleven representative positions, with 1,285,052 entries covering every opening, 166,975 final recursion states and 548,734 fixed replies. The extended blue search on 38 after 34, 13, 67, 78, 47 and 14 made over four billion calls in total without a proof. This does not decide the unrestricted position.
+
+[The 13/9A line](twored213.md) now covers 19 and 1A after 14/15. Review and rerun gave 609 exits and 18 direct tests, with 1,077,394 entries and 421,803 fixed replies. The remaining moves here are 16 and 25.
