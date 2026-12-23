@@ -1293,3 +1293,7 @@ For transfers with four extra vertices, [an obstruction from order eighteen in t
 ### One more exclusion after D 03/89
 
 [Red 07 wins against blue 47](extra34.md). Its verification added 587,617,412 visits and 2,169,935,250 blue choices. A reviewer checked the instrumentation, incremental counts, 407,491,464 target closures, 2,840 internal-edge cases and the remaining symmetry. The seven gaps here are 48, 49, 57, 58, 59, 78 and 79. Blue 48 is being examined next.
+
+### Two unrestricted leaves at even order
+
+The [even-order result](covereven.md) permits a triangle or a star of size at most $(n-6)/2$ in the remaining set. The comparison vector with entries minus four, two and zeros permits a score of three at the center. This leaves enough room to split the crossings at the two unrestricted leaves and avoid guessing the hub. The reviewer checked the timing of the debts and the terminal exchange of signs. I reproduced 66,405 nonterminal states and 25,017 terminal transitions at order ten, including 7,804 triangles and 2,158 after resolving a block, as well as 1,000 sampled plays. Next investigate deferring the auxiliary blue edge until just three leaves remain in the pool.
