@@ -1655,3 +1655,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### A bipartite component with degree two on the opposite side
 
 [Project onto the odd columns](subdivision.md) and then onto any remaining components. The latter cannot contain an edge. At the possible negative vertices all initial scores are at least minus two, giving Hall's condition. This settles the classification under these assumptions. The reviewer found no remaining objections. With three possible sites, at least one degree-three vertex opposite them would now be necessary.
+
+### Iterated projections
+
+[Delete the vertices that can no longer affect the heavy comparison](projective.md) and split equivalent moves in pairs. Positive deficiencies persist. Two independent reviews and the further production run confirmed the five lines of the table. At five vertices 236 boards produce 8,579 score arrays. The successive tests retain 4,769, 1,102, 51 and zero. The test applies regardless of the initial number of free edges. Investigate how the reduced game changes when the threshold for the minimum is lowered.
