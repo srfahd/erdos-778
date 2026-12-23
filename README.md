@@ -18,7 +18,7 @@ In a fixed pairing strategy Bob partitions the available edges into pairs and re
 
 **[Four classes of interruptions, the remaining transfer and limits on pairing](general.md)** · Run `sh checkgeneral.sh` for the short checks. [Submitted together](SUBMISSION22.md) with receipt [9mr3hg](https://erdosproblemaday.com/submission/9mr3hg).
 
-**[Quadratic delay for commitments to groups](groups.md)** · Run `sh checkgroups.sh`. [Submitted together](SUBMISSION23.md) with receipt [vqh3bh](https://erdosproblemaday.com/submission/vqh3bh). Even if Bob can mix sizes from one to seven and leave any fixed number of vertices outside, Alice can prevent an early commitment. [Charging the links at groups of six](chargefive.md) improves the bound for mixtures.
+**[Quadratic delay for commitments to groups](groups.md)** · Run `sh checkgroups.sh`. [Submitted together](SUBMISSION23.md) with receipt [vqh3bh](https://erdosproblemaday.com/submission/vqh3bh). Even if Bob can mix sizes from one to seven and leave any fixed number of vertices outside, Alice can prevent an early commitment. [Charging the links at groups of six](chargefive.md) improves the bound for mixtures. A [uniform extension](growinglog.md) now gives a quadratic delay for **every fixed maximum group size** and a fixed number of exceptions. The proof uses [four active vertices](fouractive.md), [discrete convexity](fixedblocks.md) and a second [method of setting pairs aside](broadgroups.md).
 
 **[Bob wins on twenty vertices](win20.md).** Use `sh check20.sh`. The [marked sixteen](mark16.md) reduces to [two interruptions](center14.md) on fourteen. One reply [retains two links](mobile.md) until the intersection of two red edges becomes known. Another uses a [seven-spoke bound](hseven.md).
 
