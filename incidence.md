@@ -57,6 +57,8 @@ In the single-vertex case at deficiency two, let $v$ have score minus four. Supp
 
 Under that same extra slack hypothesis a [projected exterior attack](singlepair.md) forces a vertex of demand at least two with at least two neighbors capable of reaching six. After a [full sweep of the star](singledistance.md) any two vertices with score two lie at distance at least sixteen within the positive vertices. This restricts which spokes can be taken together. At least [four neighbors of the negative vertex](singlelinks.md) must start at positive scores, with a variant after removing edges assigned within a set.
 
+[Following a shortest path](singlegeo.md) in a nearly tight exterior set forces at least four vertices scoring two away from the neighborhood of the negative vertex. [Three paths to one neutral vertex](singletripod.md) improve the count to at least six. A connected enlarged set has at least three more such vertices than neutral ones, and any nearest neutral serves at most two of them.
+
 A [minimum exception](sparelength.md) to the two-center classification cannot have a mutually admissible first round in the two opposing strategies. More generally the first return to identical colored edge sets must take at least $(r-1)/5$ rounds.
 
 ## Reproducing the checks
