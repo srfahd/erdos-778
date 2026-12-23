@@ -1567,3 +1567,7 @@ The [C table](after89.md) now includes the verified replies 07 to 78 and 36 to 1
 ### Down to the last ordinary spoke after the two adjacent second moves
 
 [The new strategy in II](lastv.md) answers a crossing at a fresh or negative row by immediately taking an ordinary spoke. If the core fills first, the small ending can be checked even after raising every core score to zero. This removes any issue with the location of the minimum. The independent reviewer confirmed the strategy and all eight totals for 152 checks. The first open case is a red last ordinary spoke while the core has free edges. There are then many negative rows to attack but a player who exhausts the exterior first may be able to balance the two other exterior scores.
+
+### Continuing 317 through 13
+
+[The 13/14 calculation](chain317.md) forces 15/16, 46/23 and 1A/17 up to specified relabelings and splits, then leaves three rows at the last fork. The independent review and additional run here checked 396 ordinary exits, 405 final calculations, 4,181,555 calls and 223,789 fixed replies. Compare the outstanding positions with those from 14 and 1A in the preceding table.
