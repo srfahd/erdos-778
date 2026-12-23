@@ -16,7 +16,7 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
-**[Projection and compulsory choices in the degree game](prefixes.md)** · [An estimate for graphs with a small vertex cover](layerpeaks.md) gives [bounds for every order](layerprojection.md). The error above the single-maximum threshold is $O((t+1)^{1/3}\log(n+1)+t/D_n)$ after $t$ moves.
+**[Projection and compulsory choices in the degree game](prefixes.md)** · [Submission](SUBMISSION27.md) received as [yjdak6](https://erdosproblemaday.com/submission/yjdak6). [An estimate for graphs with a small vertex cover](layerpeaks.md) gives [bounds for every order](layerprojection.md). The error above the single-maximum threshold is $O((t+1)^{1/3}\log(n+1)+t/D_n)$ after $t$ moves.
 
 [Fewer exceptional vertices by a flow argument](flowprojection.md) sharpen the sufficient condition to $M>D_n+(1+\varepsilon)\sqrt t$ when $t\to\infty$ and $t=o(n)$. [A short list of witnesses](lowprojection.md) is insufficient below $D_n$ by a smaller error at almost every order. [For a star](sharpenstar.md) we have a separate bound.
 
