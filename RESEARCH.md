@@ -1351,3 +1351,7 @@ For [the even-order strategy](coverlate.md), a growing size limit on a star can 
 ### Another round at the high center
 
 In [the two interrupted stars](lowstar.md) answer with another spoke and delay withdrawal until the next round. Two new nine-vertex proofs G2 and G3 and the previous K401 now handle 22 choices at each stage. Four further choices at stage two advance to stage three. Three response types remain at stage two and six at stage three. Both proofs passed the standalone reader. The reviewer also reran both with the direct verifier. The direct full search on eleven is expensive. Try eliminating each remaining type separately by finding new nine-vertex withdrawals.
+
+### Unbounded internal interruptions at two centers
+
+[Deferring the internal payments](doublemany.md) makes possible an arbitrary number of red partner edges and ordinary red moves. A matching in a graph of compatible pairs supplies blue payments. Once two pairs are marked, the strategy uses the condition that a new red move cannot join two already marked pairs. Without it Alice can take a debt before Bob gets to pay it. The one-marked-pair argument does allow such captures of proposed images repeatedly. The reviewed checker reproduced all 3,810 spoke states, 43,578 comparisons for the main case and 1,724 for the extension. Try removing the second restriction first when at most three internal interruptions occur.
