@@ -14,7 +14,7 @@ $v$. On the outside edges, with Alice next, he must guarantee
 simultaneously that each core row finishes with score at most
 one, each pair has nonpositive final sum, and $v$ finishes at
 most three. Bob may continue to vary all his replies.
-For [even $h$ and odd $m$](gapmatcheven.md) a matching alone cannot prevent this plan.
+For even $h$ and odd $m$ [a matching alone](gapmatcheven.md) cannot prevent this plan.
 The proposition concerns this particular strategy and leaves
 open the implication between winners at the two orders.
 
