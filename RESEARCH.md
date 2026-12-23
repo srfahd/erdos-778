@@ -1837,3 +1837,7 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 [The 24 branch](red24.md) and its [two endings](term24.md) reduce 13/9A 24/15 to five paths after 25/27 28/26, including the two possible extra prefixes. Independent review passed and the separate local builds confirmed 1,334 and 5,066 ordinary exits and 291 further tests. The recorded call total in the first reader was corrected to 3,695,153 from the rerun. Next check 67, 68 and 78 with the indicated splits.
 
 [The reply 23](last24.md) settles the five remaining paths after 24/15. All routes to red 48 use the same seven-vertex ending after a relabeling. A separate review and replay confirmed the transfers, 629 ordinary exits and 27 strong withdrawals, with 89,775 open entries and 78,096 fixed replies. Continue with 27 at the second stage.
+
+### Peeling after two red savings
+
+[The six-vertex bound](thirdsaving.md) handles the borderline case of two missing assignments with as many active vertices as rounds and all scores at least minus one. The second red move can follow a shared endpoint of the blue reply. If it leaves no positive deficiency, assigning pairs at zero slack traces a single chain, apart from the isolated case. Two surviving eligible edges would then allow a third saving. This gives a weighted sum bound of five after two limited deletions. The proof passed independent adversarial review. Next investigate the geometry of the chain and the three moves left over from an assignment.
