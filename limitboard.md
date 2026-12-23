@@ -22,7 +22,7 @@ Bob opens $xy$. Alice must take an incidence at $x$ now, since otherwise Bob can
 
 First describe the graph just **after** the blue opening. Take three internally disjoint paths from $w$ to $v$. Mark a vertex $z_i$ on each path, at distance at least two from $w$ and at least one from $v$. Give each $z_i$ slack zero and $v$ slack two. Every other vertex has slack one. Add one single at $v$ and each unmarked internal vertex. All demands are one.
 
-The starting board adds the edge $z_1z_2$, retaining the same demands, so $z_1,z_2$ start at slack one. The board after the blue opening has deficiency three, hence the starting deficiency is two. To see minimality, for the graph $H$ after the opening put $T=\{w,z_1,z_2,z_3\}$. The cost of deleting a set $P$ of vertices, meaning the decrease in deficiency, is
+The starting board adds the edge $z_1z_2$, retaining the same demands, so $z_1,z_2$ start at slack one. The board after the blue opening has deficiency three, hence the starting deficiency is two. To see minimality, for the graph $H$ after the opening put $`T=\{w,z_1,z_2,z_3\}`$. The cost of deleting a set $P$ of vertices, meaning the decrease in deficiency, is
 ```math
  c_H(P)=|P|+|P\cap T|-e_H(P).
 ```
