@@ -1995,3 +1995,5 @@ The [grouped checks for nineteen](check19.sh) now include the link, hole and ear
 [Reversing the attack](dualattack.md) at a tree of scores three minus internal degree forces a test after every cut. With minimum at least minus three and deficiency at most two, vertices scoring two in the positive subgraph have distance at least the girth minus two, doubled if the minimum is at least minus two. The proof passed independent review. This approach still has to handle short cycles and boards with only one high vertex.
 
 The third-stage and fresh-leaf checks in `check19.sh` completed successfully. The [29 group](red29.md) goes through ordinary withdrawals at nine vertices, stronger withdrawals with a separate sum constraint and thresholds on eleven.
+
+[After 78/14 and 24/25 the reply 15/16](close78.md) works, including the [symmetric ending](sym78.md) after 26/23. Both passed adversarial review. Rebuilding locally reproduced 308 and 474 ordinary withdrawals, 28 and 24 strong withdrawals, and 90,252 and 78,339 fixed replies respectively. Earlier splits at 0 and 1 are transported in all relabelings. Continue checking 47/07 after 78/14.
