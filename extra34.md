@@ -8,7 +8,7 @@ Use [the positions and rules for T](responses.md). The following results concern
 
 In B, after any of **03, 04, 05, 06, 07, 08, 09** Alice wins with 18. After **23 or 24** she wins with 13 or 14 respectively. The swap of 3 and 4 preserves scores and available edges in B. It gives the results for 04 and 24 from those for 03 and 23. After 25, 27 and 29 the winning red replies used here are respectively 15, 17 and 18.
 
-**After blue 18 in B, red 28 is the unique winning reply.** The red verifier checked 9,957,967,548 subsequent blue choices. The [exclusion test](offAB.cpp) for the other 33 replies applies in both directions. After 35, 36, 37 and 38 the reply 18 wins, hence also after 45, 46, 47 and 48 by the same symmetry. After 13 the verified answer is 06. Since the symmetry exchanging 3 and 4 fixes 06, it also wins against 14. Together with [the win after blue 28](responses.md#2-a-and-b) this excludes 24 of the 35 choices for Bob.
+**After blue 18 in B, red 28 is the unique winning reply.** The red verifier checked 9,957,967,548 subsequent blue choices. The [exclusion test](offAB.cpp) for the other 33 replies applies in both directions. After 35, 36, 37, 38 and 39 the reply 18 wins, hence also after 45, 46, 47, 48 and 49 by the same symmetry. The same reply wins against 58, 59 and 67. After 13 the verified answer is 06. Since the symmetry exchanging 3 and 4 fixes 06, it also wins against 14. Together with [the win after blue 28](responses.md#2-a-and-b) this excludes 29 of the 35 choices for Bob. The six remaining choices here are 15, 17, 19, 78, 79 and 89.
 
 In D after blue 03 and red 89, [the four blue moves at vertex 6](d89.md) lose. Twenty-two more choices lose against unrestricted play. Alice can answer 13 by 07, 14 by 23, 15 by 05, 17 by 07, 25 by 15 and 27 by 17. She meets 18 by 38 and 19 by 39 by interchanging 8 and 9. She can answer 04 or 05 by 13. She meets 07 by 17, 28 by 18 and hence 29 by 19 by the same symmetry. She meets 08 by 18 and 09 by 19. She meets 23 or 24 by 26 and 37 by 17. She meets 38 by 18 and hence 39 by 19. After 45 Alice wins with 13 and after 47 she wins with 07. This gives 26 of 33 blue moves. The seven remaining choices are 48, 49, 57, 58, 59, 78 and 79. We do not claim uniqueness of these last twenty-two red replies.
 
@@ -21,11 +21,11 @@ work=$(mktemp -d)
 c++ -O3 -std=c++17 redT.cpp -o "$work/red"
 "$work/red" X28
 "$work/red" B18
-"$work/red" B03 B05 B06 B07 B08 B09 B23 B25 B27 B29 B35 B36 B37 B38
+"$work/red" B03 B05 B06 B07 B08 B09 B23 B25 B27 B29 B35 B36 B37 B38 B39 B58 B59 B67
 "$work/red" B13
 "$work/red" D038913 D038914 D038915 D038917 D038918 D038904 D038905 D038907 D038908 D038923 D038937 D038938
 "$work/red" D038925 D038927 D038928 D038924 D038945 D038947
 sh check_responses.sh streams
 ```
 
-Keep assertions enabled. These commands can take several hours. In our run the group of fourteen B checks examined 11,812,766,195 blue choices. The separate B13 check examined 12,638,686,751. The two D commands together examined 21,841,350,506. The stream check includes the earlier exclusion in X. For the antecedents in X, B and D see [the earlier commands](responses.md#5-reproduction) and [the four spokes](d89.md).
+Keep assertions enabled. These commands can take several hours. In our run the group of eighteen B checks examined 14,410,681,697 blue choices. The separate B13 check examined 12,638,686,751. The two D commands together examined 21,841,350,506. The stream check includes the earlier exclusion in X. For the antecedents in X, B and D see [the earlier commands](responses.md#5-reproduction) and [the four spokes](d89.md).
