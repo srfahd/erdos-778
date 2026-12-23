@@ -16,6 +16,8 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
+[The two guaranteed maximum degrees agree at almost every order](singlepeak.md) when each player is considered separately against an opponent minimizing that player's maximum. For the original comparison, [a late switch](latepeak.md) forces any successful Alice strategy to leave its winning degree undecided through $r(n)$ red moves for almost all orders, for every $r(n)=o(\sqrt{n/\log n})$.
+
 **[Four classes of interruptions, the remaining transfer and limits on pairing](general.md)** · Run `sh checkgeneral.sh` for the short checks. [Submitted together](SUBMISSION22.md) with receipt [9mr3hg](https://erdosproblemaday.com/submission/9mr3hg).
 
 **[Quadratic delay for commitments to groups](groups.md)** · Run `sh checkgroups.sh`. [Submitted together](SUBMISSION23.md) with receipt [vqh3bh](https://erdosproblemaday.com/submission/vqh3bh). Even if Bob can mix sizes from one to seven and leave any fixed number of vertices outside, Alice can prevent an early commitment. [Charging the links at groups of six](chargefive.md) improves the bound for mixtures. A [uniform extension](growinglog.md) now gives a quadratic delay for **every fixed maximum group size** and a fixed number of exceptions. The proof uses [four active vertices](fouractive.md), [discrete convexity](fixedblocks.md) and a second [method of setting pairs aside](broadgroups.md).
