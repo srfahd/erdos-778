@@ -1365,3 +1365,7 @@ Trying to extend a long chain by one more link runs into a difficulty. For four 
 ### Delaying the high-center replies
 
 The existing K401 transcript allows the [three-interruption strategy](pendingstar.md) after the first positive interruption and its [extension to four](fourstar.md). The new readers reproduced 36,507 bytes and 16,856 replies, with 5, 32 and 471 positions at the first three levels. A reviewer checked the timing and replayed the new readers. Key to the fourth move is allowing Bob to change which edge is treated as the latest red. The two special cases each have a separate threshold-four response. Remaining possibilities include a fifth interruption taking an intended payment, and direct search on the complete eleven-vertex positions.
+
+### Four responses still open in B
+
+The [verification](extra34.md) after B78 and B79 gives 18 in both cases. The group of twenty checks now totals 4,064,487,143 visits and 15,634,900,114 blue choices. A reviewer confirmed both completed traversals. B15 and B89 remain under investigation. In C the attempt at 18/14 reached the working storage limit after over 14.6 billion calls, with no conclusion. The 18/17 search continues.
