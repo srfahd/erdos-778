@@ -17,6 +17,8 @@ and Alice then takes an edge at 3. There are exactly seven such edges, namely 13
 
 We give the policy on the 36 exceptional choices in the first reduction. All later histories below omit 17/56.
 
+[Two changes of answer](two215.md) now cover the prefix with 26 after 15/16, including its transposition, and the direct 58 line.
+
 ## After 18/45 and red 15
 
 Answer 13. After this round use the table, replying directly to every unlisted red move. Each string in the history column omits 18/45 15/13. Concatenate a red edge and its blue response for each further round.

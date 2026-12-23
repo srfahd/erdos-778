@@ -1963,3 +1963,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### Two eleven-vertex positions suffice for nineteen
 
 [The two fresh leaves case](line46.md) is complete. Replace 35 by 16 on 46 after 9A/56 57/36. This alone would miss two transpositions already committed to blue 35 after relabeling. Replace 45 by 78 on 67 or 68 after 9A/56 35/46. The three resulting games reduce to seven vertices. The direct exact reader after separate review reproduced 7,840,996 visits and twice 112,879. The earlier conditional reduction still covers all 48 red moves, with the six fresh pairs now proved. The [updated implication](reduce19.md) needs just 13 and 17. Next test new withdrawals before red can play at 3 after 17/56.
+
+### New withdrawals after 17/56
+
+[Two changes](two215.md) avoid 46/35. After 15/16 26/36 46 use 13, withdrawing 06. The alternate route 15/16 36/46 26 uses 14. After 58/36 46 use 16, withdrawing 06 and 58. Review confirmed the label changes and the fresh builds gave 490,776 fixed replies followed by 356 more. The 35/46 route still needs its own response. The search also attempted an opening of 17/9A with an early withdrawal of 9 and A. Some moves passed bounded searches but no general withdrawal resulted. Continue the 17/56 route.
