@@ -16,7 +16,7 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
-**[Four classes of interruptions, the remaining transfer and limits on pairing](general.md)** · Run `sh checkgeneral.sh` for the short checks.
+**[Four classes of interruptions, the remaining transfer and limits on pairing](general.md)** · Run `sh checkgeneral.sh` for the short checks. [Submitted together](SUBMISSION22.md) with receipt [9mr3hg](https://erdosproblemaday.com/submission/9mr3hg).
 
 [The three-vertex transfer in the missing residue](earlygap.md) now permits arbitrary early choices in ordinary rows up to a linear bound. It starts by [changing the pairing after the core fills](lightcore.md). Earlier exterior moves can use every ordinary row once. The proof uses the actual location of the minimum after a narrow core victory. A separate [signed clique comparison](dualsign.md) relates the problem of excluding a small ending to two smaller games. A [further extension](usedrows.md) admits two uses of a row under conditions on the remaining open rows. For the two adjacent second moves in that opening, [only an early last ordinary spoke can evade the transfer](lastv.md). [An exact exterior test](lastfight.md) restricts how many positive rows can already be full in that exception. [Protecting selected rows](criticalrows.md) also bounds how late that spoke can occur. [Prescribing the opening](criticaltime.md) covers up to $(m-3)/2$ free core edges at that time.
 
