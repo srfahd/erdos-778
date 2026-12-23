@@ -1571,3 +1571,7 @@ The [C table](after89.md) now includes the verified replies 07 to 78 and 36 to 1
 ### Continuing 317 through 13
 
 [The 13/14 calculation](chain317.md) forces 15/16, 46/23 and 1A/17 up to specified relabelings and splits, then leaves three rows at the last fork. The independent review and additional run here checked 396 ordinary exits, 405 final calculations, 4,181,555 calls and 223,789 fixed replies. Compare the outstanding positions with those from 14 and 1A in the preceding table.
+
+### Combining the second-move types
+
+[The transfer for arbitrary early choices up to a linear bound](earlygap.md) combines the new [case III strategy](thirdcore.md) with [earlier splits in II](lastvx.md). A red move at an ordinary spoke in III is met by the blue special spoke. Taking the special spoke in red instead can lead to II, where the revised reader handles a single pending spoke. Two fresh ordinary rows suffice for this change. The independent reviewers checked the reductions, the 152 additional positions and all 72 comparisons in III including six failures with an already full exceptional row. Both alternatives left over by this strategy require more than half of the ordinary rows rounded down in early ordinary red moves. Try to exploit the unfinished core when the last ordinary spoke is taken in II.
