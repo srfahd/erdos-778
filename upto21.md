@@ -92,6 +92,8 @@ scores are specified, with unlisted scores zero. The turn is important.
 | $Y_2$ | 02 03 04 12 | $3,-1,0,1,1$ | Bob |
 | $Y_3$ | 02 03 04 05 06 12 | $3,-1,0,1,1,1,-1$ | Bob |
 
+**Update.** [The proof of L](twelveL.md) gives [R](twins12.md). The [fresh-spoke proof](sevenY.md) and [alternative 16](y3.md) each give $Y_3$. Thus W and D alone on twelve suffice for twenty.
+
 Indeed V is R followed by red 03, using the new order $0,3,1,2$.
 Similarly $Y_2$ is the path P of the mixed rule followed by red 04,
 in order $0,3,1,2,4$. Since the path is available from W, these two
