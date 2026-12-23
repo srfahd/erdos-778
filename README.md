@@ -16,6 +16,8 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
+[Fewer exceptional vertices by a flow argument](flowprojection.md) sharpen the sufficient condition to $M>D_n+(1+\varepsilon)\sqrt t$ when $t\to\infty$ and $t=o(n)$. [A short list of witnesses](lowprojection.md) is insufficient below $D_n$ by a smaller error at almost every order. [For a star](sharpenstar.md) we have a separate bound.
+
 [A small game above a large lead](peakprojection.md) gives the exact winner using only vertices near the largest absolute lead. [An exchange of two blue edges](switchpeaks.md) changes the winner while preserving both color degrees at every vertex.
 
 **[Guaranteed degrees and the choice of a threshold](peaks.md)** · [Submitted together](SUBMISSION25.md) with receipt [xw4fd9](https://erdosproblemaday.com/submission/xw4fd9). [Two simultaneous lower bounds](bothpeaks.md) transfer across two orders with the roles exchanged. [After a triangle](neighborpeaks.md) even the parity of the winning degree must remain open in a hypothetical winning strategy for Alice.
