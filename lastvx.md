@@ -23,7 +23,7 @@ The heavy case is unchanged. For the light case again increase all core scores t
 
 If the number of split rows is even the [eight original groups](lastv.md#retaining-at-most-five-rows) apply. In particular with $b=0$ there are at least three fresh rows since there are at least two and their count is now odd.
 
-If that number is odd, retain one split row with score zero and only its spoke free. Use the same groups but with **one fewer fresh row** retained. This requires two fresh rows if $b=0$ and none otherwise. The removal of open rows and the large-$|t|$ proof are unchanged. Any full row scores at most one.
+If that number is odd, retain one split row with score zero and only its spoke free. Use the same groups but with **one fewer fresh row** retained. This requires two fresh rows if $b=0$ and none otherwise. The removal of open rows and the proof for $|t|$ large are unchanged. Any full row scores at most one.
 
 Run `python3 -B lastvx.py` with assertions enabled to reproduce the additional 152 games using [the same recursion](lastv.py). This uses the same labels with a final ordinary vertex and its lone edge at 0. The number of visits for each triple, summed over its nineteen choices of $j,t$, is as follows.
 

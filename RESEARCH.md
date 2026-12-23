@@ -1575,3 +1575,7 @@ The [C table](after89.md) now includes the verified replies 07 to 78 and 36 to 1
 ### Combining the second-move types
 
 [The transfer for arbitrary early choices up to a linear bound](earlygap.md) combines the new [case III strategy](thirdcore.md) with [earlier splits in II](lastvx.md). A red move at an ordinary spoke in III is met by the blue special spoke. Taking the special spoke in red instead can lead to II, where the revised reader handles a single pending spoke. Two fresh ordinary rows suffice for this change. The independent reviewers checked the reductions, the 152 additional positions and all 72 comparisons in III including six failures with an already full exceptional row. Both alternatives left over by this strategy require more than half of the ordinary rows rounded down in early ordinary red moves. Try to exploit the unfinished core when the last ordinary spoke is taken in II.
+
+### After the last ordinary spoke
+
+[An exact exterior criterion](lastfight.md) narrows the exceptional attack in II to at most three completed positive rows, and often fewer. The necessity proof pairs negative rows with positive rows and also handles an extra blue move spent inside the core. The test reproduced 238 positions and 38 failures of the criterion, with and without a single pass, over 260,921 states. The independent reviewer found no remaining objections. One direction is to allow a row to exceed one while using information about the eventual core extremes.
