@@ -15,7 +15,7 @@ A red move adds one at each endpoint and blue subtracts one. Bob requires $\max 
 | [Marked eight](certificates/degree/P8.blue.gz) | None. Add two at 0 | 28 |
 | [Q and four H games](win16.md) | Q removes 01. H removes 01/02/12/23. Add one at each missing-edge endpoint and in H also add $2,-2$ at 0,1 | 44 |
 | [S, F, P, R](win16.md) | S,F remove $S_3$ and start at $(1,1,-1,1),(3,-1,-1,1)$. P,R remove 010213 and start at $(2,0,1,-1),(2,0,-1,1)$ | 42 |
-| [Seven $T_k$](doublecenter.md) | For $2\le k\le8$ remove 01 and both spokes from 0,1 to each label 2 through $k+1$. Start at $(3,-1)$ for even $k$, $(2,0)$ for odd $k$ | $44-2k$ |
+| [Seven cases](doublecenter.md) $T_k$ | For $2\le k\le8$ remove 01 and both spokes from 0,1 to each label 2 through $k+1$. Start at $(3,-1)$ for even $k$, $(2,0)$ for odd $k$ | $44-2k$ |
 | [Final C](checkcenters.sh) | Remove 0102031214. Start at $(1,-1,0,1,1)$ | 40 |
 
 ## 236 fixed degree requirements
