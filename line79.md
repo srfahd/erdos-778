@@ -13,7 +13,7 @@ Use [the auxiliary ten-vertex game T](responses.md) for [Erdős 778(iii)](https:
 * On red 39 consider instead blue 17. Here Alice must take **67**. Bob wins after every one of the other 27 moves, including 37 which he answers by 38.
 * After V and 39/17 67/27, Alice wins with **37**, her unique winning reply. All 25 other red moves lose.
 
-The last result rules out 27. These restrictions do not decide V. The [solution at order sixteen](win16.md) does not depend on V.
+The last result rules out 27. The [full reply table](win39.md) completes the proof that 39 wins in V. The [solution at order sixteen](win16.md) does not depend on V.
 
 ## Verification
 

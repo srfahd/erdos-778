@@ -171,6 +171,10 @@ struct R : G {
     int n = order(list, true);
     for (int i = 0; i < n; ++i) {
       R z = *this;
+#ifdef FIRST_RED
+      if (depth == limit && 10 * list[i].j + list[i].i != FIRST_RED)
+        continue;
+#endif
       z.play(list[i].i, list[i].j, 1);
       if (z.all(depth)) {
 
@@ -280,6 +284,11 @@ const char *start[] = {"345605066768692616", "34565768692616",
                        "34563568066916",     "34563568066936",
                        "345635683669896706", "34560506676869"};
 int main(int argc, char **argv) {
+#ifdef FIRST_RED
+  // Restrict only the initial proposal in one search. Check its
+  // actual value as well, including when a direct target is available.
+  assert(argc == 2);
+#endif
   if (argc < 2)
     return 2;
   for (int a = 1; a < argc; ++a) {
@@ -301,6 +310,9 @@ int main(int argc, char **argv) {
       return 1;
     }
     int m = h.propose();
+#ifdef FIRST_RED
+    assert(10 * min(m / 10, m % 10) + max(m / 10, m % 10) == FIRST_RED);
+#endif
     printf("%s red %d%d calls %lu fixed %llu time %.2f\n", argv[a],
            min(m / 10, m % 10), max(m / 10, m % 10), calls, cc, clock() / 1e6);
     fflush(stdout);
