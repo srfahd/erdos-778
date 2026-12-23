@@ -1227,3 +1227,7 @@ The [complete order-eighteen proof](win18.md) uses the 17-to-18 lifting only for
 All components passed in separate runs. The [combined script](check18.sh) checks four groups. The table group passed, including the independent table of the 27 branch. I started an additional repeat of the three computational groups. D and E drivers now also signal any unsuccessful search by a nonzero exit status. I discontinued the separate W10 search after 54 billion calls with no conclusion. Its result has become unnecessary. The published problem, [formal wording](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/%C2%AB778%C2%BB/) and [working report](https://erdosproblemaday.com/report/778) were consulted again. No priority claim is made.
 
 Next isolate the reductions still valid at larger orders. The 27/17 construction relies on marked and single-edge games at the two smaller sizes. Requiring an absolute ceiling of three on a core of unbounded size would be a separate and much stronger condition.
+
+### Independent reconstruction
+
+An independent reviewer used all eighteen labels directly in a further check of 2,119 red choices across 15 representative nodes. The 84 unchanged choices after 07/05 give 70 P10 and 14 Q12. The reader also agreed with the 70 retained rows on the other side. There were no remaining objections to the composition. Specify Python 3.10 or later because the table code compares counters with absent zero entries. The table group also passed from the downloaded public source.

@@ -68,7 +68,7 @@ This proves the theorem.
 
 ## 6. Reproduction
 
-Run from the repository root with Python 3, gzip and a 64-bit C++17 compiler supporting unsigned 128-bit integers. Keep assertions enabled. Allow several hours for a complete serial run on a single core.
+Run from the repository root with Python 3.10 or later, gzip and a 64-bit C++17 compiler supporting unsigned 128-bit integers. Keep assertions enabled. Allow several hours for a complete serial run on a single core.
 
 ```sh
 sh check18.sh win
