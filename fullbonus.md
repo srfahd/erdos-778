@@ -32,7 +32,7 @@ under the following conditions.
 The pair in item 3 need not be the same in different rows.
 A free link is thus charged whenever the link to its partner
 is already occupied. This includes the case $b=0$ of
-[the balanced criterion](exactpairs.md).
+[the balanced criterion](exactpairs.md). See the [component structure](bonustrees.md) for trees and matching histories.
 
 **Sufficiency.** The total of row scores is $2b-S=2b$.
 At each pair of labels the remaining free degree sum is even
