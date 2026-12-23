@@ -1591,3 +1591,7 @@ The [C table](after89.md) now includes the verified replies 07 to 78 and 36 to 1
 ### Selective protection in II
 
 [Allowing triple red contributions on selected rows](criticalrows.md) gives an exact exterior test with at least one such permission. It proves the transfer in this continuation when at most $(m-3)/3$ core edges remain. The six-edge example rules out classifying all remaining cores by which of the two kinds of strict wins can be forced as first player. The independent reviewer found no remaining objections. A new run reproduced the 295 exterior comparisons, 2,040 checks of equality and the two lists of the example. Next exploit both colors in possible light outcomes to improve the bound on active vertices.
+
+### A bound from playing first with a prescribed edge
+
+[The active-vertex argument](criticaltime.md) improves the bound in II to $(m-3)/2+T$ free core edges. The simulated coloring is exact on this even board, so avoiding a heavy win does not need to be monotone. The independent reviewer also found the active-vertex count and the obstruction at equality. Test which residual graphs can pass both strategy conditions.
