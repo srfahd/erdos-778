@@ -34,7 +34,7 @@ Two general results delimit possible strategies in (iii). In some [legal positio
 
 ### Part (iii) at order 18
 
-**[Bob wins against every legal play by Alice](win18.md).** The final change is to [answer 27 by 17](branch27.md), with four edges still available to the withdrawn pair. It covers the last two lines of the earlier strategy. The first unclassified order here is 19.
+**[Bob wins against every legal play by Alice](win18.md).** The final change is to [answer 27 by 17](branch27.md), with four edges still available to the withdrawn pair. It covers the last two lines of the earlier strategy. The first unclassified order here is 19. By [preserving one last link](lean27.md), the branch ending in `46/16 27/17` also works on **19 and 20**.
 
 ```sh
 sh check18.sh win
