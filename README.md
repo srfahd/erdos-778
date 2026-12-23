@@ -16,6 +16,8 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
+**[Guaranteed degrees and the choice of a threshold](peaks.md)** · [Two simultaneous lower bounds](bothpeaks.md) transfer across two orders with the roles exchanged. [After a triangle](neighborpeaks.md) even the parity of the winning degree must remain open in a hypothetical winning strategy for Alice.
+
 [The two guaranteed maximum degrees agree at almost every order](singlepeak.md) when each player is considered separately against an opponent minimizing that player's maximum. For the original comparison, [a late switch](latepeak.md) forces any successful Alice strategy to leave its winning degree undecided through $r(n)$ red moves for almost all orders, for every $r(n)=o(\sqrt{n/\log n})$.
 
 [The same agreement holds with a margin of one](marginpeak.md) or larger on the allowed loss. On regular graphs [a convex penalty](walkpeaks.md) forces a linear number of large degrees. A [quartic potential](quartic.md) forces many scores of **both signs in the same play**, so even if Bob waits until the end he needs linearly many pairs to cover the scores above any fixed ceiling. [Declaring pairs and ceilings together](ceilingpairs.md) with a fixed ceiling requires a quadratic number of moves in the worst case, even with a sublinear budget of positive margins.
