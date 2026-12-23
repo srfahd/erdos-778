@@ -212,7 +212,7 @@ Assume such a pairing. Each row other than $a$ contributes zero
 at every pair. Indeed each nonfresh one now has a red and a
 blue, and these must meet partners by the even multiplicities.
 Thus the internal score sum on each pair must be canceled
-by row $a$, so it belongs to $\{-2,0,2\}$.
+by row $a$, so it belongs to $`\{-2,0,2\}`$.
 
 An internal sum of two requires an isolated red edge in the
 graph of colored internal edges. In fact if the pair edge is

@@ -176,7 +176,7 @@ in reality. This proves the assertion.
 
 ## Using the reserve after a positive sum
 
-Write the positive pair as $P=\{y,z\}$. Use only the retained
+Write the positive pair as $`P=\{y,z\}`$. Use only the retained
 and surplus rows untouched by Bob during the simulation. At
 most $E$ reserve rows are excluded. Outside the rows now being
 used, the total contribution to the final score at each label,
@@ -266,7 +266,7 @@ label $l$ in the $4B$ argument we can afford first to play
 rounds on distinct zero rows counted by $n_{yl}$, taking the
 unique free link to $y,l$ in each. Bob must reply in that
 row, giving an increase of one in the sum each time.
-Use the finishing rule with $Q=\{y,l\}$. This costs at most
+Use the finishing rule with $`Q=\{y,l\}`$. This costs at most
 $2D+1+k$ per label besides the initial scores, within $M$
 in total. If no exceptional label is needed use any $Q$.
 As before any $C_y<N-M$ gives a win immediately. In all
@@ -305,7 +305,7 @@ sum of all exterior scores is $S=b+I$, and the sum of all row
 scores is $b-I$. The stronger pairing implies $S\le0$, so
 $b\le I\le-b$. There are at most $I-b$ negative rows.
 The number of zero rows containing an unpaired link is at
-most $\sum_{\{i,j\}\in P}n_{ij}\le-S$. This gives at most
+most $`\sum_{\{i,j\}\in P}n_{ij}\le-S`$. This gives at most
 $I-b-S=2w$ retained nonfresh rows as claimed. In the case
 $k=2$ all other nonfresh rows are complete, so playing the
 fresh rows first as above and then the residual game now
@@ -319,7 +319,7 @@ strategy.
 
 ### Retaining unequal numbers of rows
 
-Return to $k\ge4$. For each pair $\{i,j\}\in P$ keep **all**
+Return to $k\ge4$. For each pair $`\{i,j\}\in P`$ keep **all**
 the $m_{ij}+m_{ji}$ openings answered at the partner. Close
 the exceptional rows exactly as before. Their number is
 ```math
@@ -348,7 +348,7 @@ more than $G$ rounds.
 
 Use the matched rows and surplus fresh rows untouched during
 the simulation. Then finish everything else by the finishing
-rule for the positive pair $Q=\{y,z\}$. The final contribution
+rule for the positive pair $`Q=\{y,z\}`$. The final contribution
 per label outside the rows used in the attack is at least
 $-W$, where $W=M+w+G$. Indeed before the finishing rule,
 charge the initial scores, at most $w$ closed exceptional rows,

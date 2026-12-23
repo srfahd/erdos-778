@@ -13,7 +13,7 @@ in $d_i+d_j$, replaced by $+\infty$ if any nonfresh row finishes
 positive. Denote the minimax value by $v_{ij}$. The values may
 use different strategies for different pairs. A finite value lies
 in $[0,2h]$, since Alice can greedily maximize the number of
-endpoints in $\{i,j\}$ at every turn. An empty residual board
+endpoints in $`\{i,j\}`$ at every turn. An empty residual board
 has value zero if all rows are nonpositive.
 
 **Theorem.** Put $M=D+h$. Suppose
