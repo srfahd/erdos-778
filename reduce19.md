@@ -10,7 +10,7 @@ For [Erdős 778(iii)](https://www.erdosproblems.com/778) use the [signed game](w
 ```
 Now add **one** red edge, 13 or 17, including its score at both endpoints. Bob moves next. Each hypothesis permits arbitrary subsequent play.
 
-This is a sufficient condition. Failure in one of these positions would leave other choices earlier in the game. The [progress on 13](twored213.md) and [17](next215.md) addresses parts of the hypotheses. The third position in the original reduction, with 9A in red, is [settled](line46.md).
+This is a sufficient condition. Failure in one of these positions would leave other choices earlier in the game. The [progress on 13](split19.md) and [17](next215.md) addresses parts of the hypotheses. The third position in the original reduction, with 9A in red, is [settled](line46.md).
 
 ## Why these two positions suffice for the auxiliary games
 
