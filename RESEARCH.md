@@ -1681,3 +1681,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### Projecting rows of score zero
 
 [Four possible defects](neutralfour.md) require both a positive and a negative row in the other part. An edge at a certain center and the reply there can be taken in either order while preserving both second-player strategies. Iterating exhausts this center. The adverse review and a new run both cleared the ten configurations, including the 131 reduced positions after a putative reply elsewhere. Next consider rows of opposite signs with all four neighbors.
+
+### Two restrictions on the opposite part
+
+[Up to four rows of degree three](fewtriples.md) are allowed with no bound on the number of degree-two rows or centers in a bipartite residual game. For four triples the new run gave 42,096 boards, 298 reaching minimax, 24 strict strategies and zero survivors. [Four possible defects with even row degrees](evenfour.md) would require at least eighteen rows of each nonzero sign. The independent reviews checked both claims and the computations were repeated. Study how to handle arbitrarily many rows sharing three or four neighbors.
