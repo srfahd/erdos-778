@@ -1703,3 +1703,7 @@ In [the position after 38](pressure38.md) there are three nonadjacent low vertic
 ### An obstruction before the interruption
 
 [An immediate pair withdrawal](cut.md) with nonpositive pair sum and nonpositive crossings at other leaves is impossible in all six signed stars $U_0$ through $U_5$. A separate review checked the interleavings, forced moves and the transfer to nine vertices. The reader reproduced 30 tests and 13,892,192 responses. This covers the earlier attempt to withdraw the positives as well as alternative first blue moves and pair choices. Later withdrawals and less restrictive limits remain possible.
+
+### Four possible sites with all degrees even on the opposite side
+
+[The remaining even cases](evendone.md) are impossible. A run at the lowest column forces Bob to reply there after at most two initial blocks. The combined column test and a last selection of triples contradict strictness. Independent review and reruns checked 1,036 deviations, 30 finishes, eight triple games and 96 plus 12 block tests, the latter two batches using 26,022,679 evaluated states. Try splitting rows of degree three with the same support and opposite scores.
