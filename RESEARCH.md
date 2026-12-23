@@ -1521,3 +1521,7 @@ The independent verification traversal [after X18](extra34.md) completed in 18,7
 ### Turn order in the obstruction
 
 [The transfer and star construction](columnorder.md) answers the scheduling question for the two-copy column obstruction. The first solution used alternating cycles at fifty or more leaves. Taking transfers from two candidate centers instead gives a direct argument from six leaves and allows every spare. The review checked the two kinds of final move, the boundary at six and the counts. The script reproduced 8,100 schedules. The obstruction still assumes the requirement of splitting every column and the prescribed cross-board replies.
+
+### Allowing the exterior comparison to depend on the play
+
+The initial minimax experiments on the three positions in the density proof failed to give a uniform comparison even at small odd sizes. [The direct obstructions and the 130 reduced positions](variable.md) now cover every odd size from seven and every early choice leaving a single blue and no red in the core. The reviewer checked the opening matching, projection, parity and search. We reproduced counts 5, 30, 25, 58 and 12 on odd boards of sizes one through nine. This rules out the exterior-only target tested here. A more promising direction is to use the extra information about which core vertices have a negative row when the core strategy is chosen, or to change which edge of the core is being simulated.
