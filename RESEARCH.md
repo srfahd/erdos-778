@@ -1615,3 +1615,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### Cases 313 and 314
 
 [Answering 13 and 14 by 9A](triangle314.md) reduces these two cases to four prefixes, up to permutations and a possible split on row 0. The independent audit and a new run reproduced 179 ordinary exits, three extra exits, 31 stronger withdrawals, 81 fixed tests and 345,058 fixed replies. Start with the two possibilities 15 and 25 after 14.
+
+### The exchange graph
+
+[Alternating trails](defectcover.md) connect every pair of possible negative sites by exchanges. These sites meet every edge of their component, which is bipartite exactly when the sites are independent. This holds without a size restriction. The reviewer found no remaining objections. Look for an occupation strategy on either the independent part or a component containing a direct edge between sites.
