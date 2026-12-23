@@ -1659,3 +1659,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### Iterated projections
 
 [Delete the vertices that can no longer affect the heavy comparison](projective.md) and split equivalent moves in pairs. Positive deficiencies persist. Two independent reviews and the further production run confirmed the five lines of the table. At five vertices 236 boards produce 8,579 score arrays. The successive tests retain 4,769, 1,102, 51 and zero. The test applies regardless of the initial number of free edges. Investigate how the reduced game changes when the threshold for the minimum is lowered.
+
+### End of 313
+
+[The red triangle](final313.md) is covered by 23/45 and, if needed, 14/56. The reviewer and another run reproduced 333 ordinary withdrawals, ten additional ones and one with the stronger requirement, 9,317,614 calls and 24,902 fixed replies. This resolves five of the nine types. At the third stage only the two fresh leaves joined to each other remain. Try taking a spoke there and keeping the other as a single edge.
