@@ -4,7 +4,7 @@ Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
 Use [position C of the triangle game](responses.md#3-c-d-and-e) for [Erdős 778(iii)](https://www.erdosproblems.com/778). The position is reached by 34/56 35/68 06/69 16 and Bob is next. As in the previous policy, take 08.
 
-**After red 89, play 18. Bob wins from here against every continuation.** In contrast, the [earlier response 67](c89.md) loses to 18. The switch leaves one ordered pair of red moves outside the blue proof, among $34\cdot32=1088$. That pair is red 18 followed, after blue 19, by red 89. At that point [79 loses to 39](win39.md).
+**After red 89, play 18. Bob wins from here against every continuation.** In contrast, the [earlier response 67](c89.md) loses to 18. The switch leaves one ordered pair of red moves outside the blue proof, among $34\cdot32=1088$. That pair is red 18 followed, after blue 19, by red 89. At that point [all replies lose](after89.md), including [79 against 39](win39.md). Thus a winning strategy through 08 would have to change the answer to 18.
 
 The root stream covers 26 fifth red moves. Of the eight exceptions, the continuations after 36, 58, 78, 28, 38 and 48 already cover every sixth red move. Use the same stream and continuations after 18, with the single exception 89. Replace the old subtree after 89 in its entirety. This also covers the former gaps at the sixth red moves 18, 26 and 36.
 

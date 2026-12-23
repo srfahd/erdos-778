@@ -1599,3 +1599,7 @@ The [C table](after89.md) now includes the verified replies 07 to 78 and 36 to 1
 ### End of case 317
 
 [The 1A/14 strategy](leaf317.md) now covers the remaining continuation of 317. A second agent and the production run agreed on all 954 table entries, 120 internal exits and 30 further withdrawals. Of the 932 ordinary withdrawals in the table, 914 grant one interior edge. The checks use 32,453,498 calls and 255,141 fixed replies. This resolves the third of the nine types from the 11-vertex game. Next try 314 and 313.
+
+### The last blue move after 18/19 89 in C
+
+The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the final entry. In the checking traversal this added 117,718,346 visits and 416,726,650 blue moves. The two batches together reached 924,244,175 visits and 3,311,548,010 blue moves. The independent reviewer confirmed the correspondence with the published reader, both transfers, the 31 replies and the 28 direct tests a round earlier. The earlier failed blue search on 18/89 now has a red refutation by 13. After C 08 18 try the four remaining replies touching 1. The proof for the complete board on sixteen already avoids C.
