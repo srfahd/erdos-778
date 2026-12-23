@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 python3 -B -c 'import sys; sys.exit(0 if __debug__ else "Enable Python assertions")'
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-for name in smallset treecharge coverconstant twoloops rectangles degreesix upto21 onesingle
+for name in smallset treecharge coverconstant twoloops rectangles degreesix upto21 onesingle twins12
 do
     echo "$name"
     python3 -B "$name.py"
