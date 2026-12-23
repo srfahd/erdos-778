@@ -29,6 +29,7 @@ Each row below gives a sufficient hypothesis for the two-center conclusion.
 | $D\le3$, scores at least minus two, at most two scores of minus two | [Up to two zeros, with a further case for three](threezeros.md) |
 | $D\le4$, scores at least minus two, at most one score of minus two | [A choice of opening and the last cyclic case](fourzero.md) |
 | $D\le5$ and all scores at least minus one, with a condition on the edges joining scores of minus one | [The link test](fivetest.md) |
+| $D\le6$ and scores at least minus one, with independent negative vertices after at most one edge's endpoints are deleted in the smallest maximizer | [Independent negative vertices](sixindependent.md) |
 
 Here $d(V)=2r+2-2n$ on the active set. This explains why the final row only needs $n\ge r-1$.
 
@@ -39,6 +40,8 @@ Here $d(V)=2r+2-2n$ on the active set. This explains why the final row only need
 * For [three](threefailure.md) and [four](fourabove.md) units under positive slack, [both sets of links](intactpair.md) survive intact in the only possible two-vertex ending. An opening across appropriate subsets prevents this. With one fewer vertex than rounds the proof also uses [a single unassigned move](onefree.md) and [a small deficient board](smallboard.md). [The last step](fourbelow.md) treats the order of the exterior moves.
 
 At deficiency five with positive slacks, [a local acyclicity argument](lowforest.md) handles the new [first blue move](thirdboard.md) when the scores of minus one induce a pseudoforest. [The proof for five units](fiveforest.md) also allows breaking the extra cycles with an opening. [Allowing a cycle at the zero](lowcycle.md) gives the more general link test above.
+
+At deficiency six [the count for several boards](counttasks.md) and [the fourth local board](fourthboard.md) treat independent negative vertices under the hypothesis above.
 
 ## What remains at deficiency two
 
