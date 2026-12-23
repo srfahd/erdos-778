@@ -144,6 +144,8 @@ sh check16.sh win
 
 The command checks all the required transitions, replays the marked eight-vertex certificate, and generates and checks every ten-vertex proof with two readers. See [the reproduction notes](win16.md#4-checking-the-remaining-tasks).
 
+[A cost for repeated withdrawals](starprice.md) bounds the number of replies missing the marked vertex in a winning strategy during a run of red spokes. This rules out repeated reductions of bounded length with sublinear total score on the survivors, under the stated assumptions.
+
 **General limit on the opening.** The [sharp star bounds](star.md) determine how many pairs Bob can withdraw after Alice plays only at the mark, while guaranteeing nonpositive pair sums and keeping its exterior contribution at most two. Even if he chooses when to declare his pairs within the rounds Alice can force, the core must retain at least $`N-2\lfloor(3N-2)/8\rfloor`$ vertices. This limit is attained. Run `python3 -B star.py` to test the construction.
 
 The [submission of the proof for order sixteen and the sharp bounds](SUBMISSION15.md) was acknowledged under **bqfyx6** and is awaiting review.
