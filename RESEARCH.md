@@ -1651,3 +1651,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### Shortening the residual graph
 
 [Contraction of two neighbors](contraction.md) uses both second-player strategies on the graph after omitting pairs. A smallest exception cannot have two neighbors of the same vertex both with all possible scores between minus two and two. There is also at most one edge with both ends of this type. The independent reviewer checked the projection and the return from a smaller two-center graph. Examine configurations with no contractible vertices.
+
+### A bipartite component with degree two on the opposite side
+
+[Project onto the odd columns](subdivision.md) and then onto any remaining components. The latter cannot contain an edge. At the possible negative vertices all initial scores are at least minus two, giving Hall's condition. This settles the classification under these assumptions. The reviewer found no remaining objections. With three possible sites, at least one degree-three vertex opposite them would now be necessary.
