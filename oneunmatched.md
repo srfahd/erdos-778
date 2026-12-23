@@ -15,7 +15,7 @@ Exactly as in the matched proof all center scores $c_k$ lie between minus four a
  b_k=2\sum_{h\ne k}n_h+t+2-[i=k]-[j=k],\qquad
  d_k=b_k+((c_k-b_k)\bmod 2).
 ```
-For $d_k>0$ the same comparison gives $-d_k\le c_k\le d_k-2$. At $d_k=0$ we need $c_k\in\{-2,0\}$.
+For $d_k>0$ the same comparison gives $-d_k\le c_k\le d_k-2$. At $d_k=0$ we need $`c_k\in\{-2,0\}`$.
 
 The [reader](oneunmatched.py) sorts the centers by score, choosing the first available representatives for $i$ then $j$ in tied blocks. Keep both unmatched rows and $u=t\bmod 2$ neutral rows. As before test Bob second for strictness and Bob first for failure to force strictness with minimum at most minus six. Of 230 cases 44 survive. Testing the necessity of the strict outcome with one additional matched pair rules out the excluded columns below in 60 further tests. The table gives restrictions on the missing columns of the **positive** rows including all matched pairs.
 
