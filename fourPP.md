@@ -2,7 +2,7 @@
 
 Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
-Use [the position $U_4$ on thirteen](sixlow.md) for [Erdős 778(iii)](https://www.erdosproblems.com/778). Bob takes a fresh spoke. Now the center $c$ scores three, leaves 0 through 4 score minus one, leaves 5,6,7 are fresh and leaves 8,9,A,B score one. Only the spokes to the nonfresh leaves are used. Suppose Alice plays **89**.
+Use position $U_4$ of [the thirteen-vertex game](sixlow.md) for [Erdős 778(iii)](https://www.erdosproblems.com/778). Bob takes a fresh spoke. Now the center $c$ scores three, leaves 0 through 4 score minus one, leaves 5,6,7 are fresh and leaves 8,9,A,B score one. Only the spokes to the nonfresh leaves are used. Suppose Alice plays **89**.
 
 Take **01**. If the next red move $g$ takes a spoke, take another spoke in blue. Concede the last spoke to Alice. Ignoring the center, we now have [the six-negative game with an extra red between positives](sixplus.md#an-extra-red-edge-between-positives) after its first move 01, as may also be seen from [the first record](sixplus.txt). This wins, since the center finishes at most four.
 
@@ -19,10 +19,10 @@ If $g,h$ avoid both 1 and 2, take **12** and withdraw 1,2 at sum minus six. Both
 In either case at most one spoke has already been taken in these rounds. Split two free spokes and concede a third if necessary. Thus the center finishes at most four, and each previously fresh leaf counts at most one before the leaf moves. The ten remaining leaves have at most three holes from 89 and $g,h$. With Alice next get three blue incidences at each by [the four-hole lemma](paths18.md#four-holes), adding disjoint holes on unused vertices to reach four. Every leaf outside the pair finishes at most $1+9-2\cdot3=4$.
 
 Suppose $h$ misses 0 and neither rule applied. Then $g,h$ together touch both 3 and 4 and at least one of 1,2. Up to exchanging 1,2 and 3,4 separately and reordering $g,h$, the possibilities are
-~~~text
+```text
 13 with 14 24 34 45 48 4A
 34 with 12 15 18 1A
-~~~
+```
 using the symmetries of 5,6,7 and of the two kinds of positives. In particular neither red is a spoke. Use $w=4$ for 24 and $w=\mathrm B$ otherwise, with B untouched. Take **$0w$** and withdraw $2,w$ except in 12 where we withdraw 1,2. Both edges to 0 are blue. In 24 and 12 the sum is minus two with the internal edge already red. Otherwise the sum is minus two before conceding $2w$. Split all crossings by their surviving endpoints.
 
 Leaf 0 now scores minus four. Split its remaining eight edges, charging one at each of their other endpoints. This leaves nine leaves and the center, with Alice next. At each surviving leaf $i$ the score before the surviving red edges is bounded by the initial score plus one, except at 1 where the change is minus one from 01, or at B in place of 1 after 12. The [fixed tests below](#verification) verify the ceiling four with the three spokes still free.
@@ -30,9 +30,9 @@ Leaf 0 now scores minus four. Split its remaining eight edges, charging one at e
 ## Two successive contacts
 
 We now have
-~~~text
+```text
 89/01 1x/02 0y/03
-~~~
+```
 where 3 was untouched by the red moves. Exclude the repeated contact case in the statement.
 
 If $k$ misses 2 and 3, take **23** and withdraw 2,3 at sum minus six. Their edges to 0 were both blue. Split all other crossings by their surviving ends. Handle the three spokes as before. On the ten remaining leaves treat 01 as free. A simulated blue 01 can use a spare move in reality. The red holes 89, $1x,0y$ and possibly $k$ have maximum degree at most three by the exclusion. Apply the four-hole lemma again.
@@ -51,10 +51,10 @@ For the surviving nine leaves and the center require enough blue incidences for 
 
 Run the [fixed checker](fourPP.cpp) with assertions enabled.
 
-~~~sh
+```sh
 work=$(mktemp -d)
 c++ -O3 -std=c++17 fourPP.cpp -o "$work/check"
 "$work/check"
-~~~
+```
 
 The first loop verifies the last section. The endpoint $x$ of the additional hole or of the increased requirement uses representatives 4,5,8,A. In the case $j=1$, both choices at 8,9 are tested when $x=8$ and otherwise they are equivalent. In the last case exclude 8. This gives twelve tests. The second loop checks the ten positions from the first two rounds. All tests use [the fixed recursion](replay15.cpp) with Alice next, preserving the three spokes in the boards. Our run gave 47,215,838 replies and 4,399,770 cache misses in the first loop and 62,792,683 replies and 6,142,316 cache misses in total.

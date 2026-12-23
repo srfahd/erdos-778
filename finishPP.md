@@ -9,9 +9,9 @@ Use [the position with red 89](fourPP.md) on thirteen vertices for [Erdős 778(i
 ## Both remaining negatives touched
 
 On the first line take **12**. The prefix in red/blue order is
-~~~text
+```text
 89/01 13/02 04/12
-~~~
+```
 Use the rules below as long as Alice keeps making the indicated contacts. At her first departure, including any red move after the last instruction, switch immediately to a finish.
 
 1. On $2u$, if $u$ is outside 8,9, choose the first $w$ in 5,6 different from $u$. Play $0w$. On any contact at 0 play $2w$. End the line here.
@@ -22,13 +22,13 @@ For example, after 04/12 the score of 2 is minus three. If Alice plays 34 Bob ca
 ## Repeated contact at a positive leaf
 
 By interchanging 8 and 9 if necessary the second line is
-~~~text
+```text
 89/01 18/02 08/03
-~~~
+```
 and the next red meets 8. While Alice keeps playing at 8, Bob responds at 8 using the first available other endpoint in
-~~~text
+```text
 3 2 4 5 6 7 A B
-~~~
+```
 This keeps the score at 8 at four. It has eight free incidences initially. On the first subsequent red off 8, switch to a finish.
 
 ## Finishes
@@ -50,11 +50,11 @@ Play the fixed game with Alice next. Use [interleaving](adaptive.md#1-a-stronger
 
 Run the [reader](finishPP.cpp) on [the list of finishes](finishPP.txt) with assertions enabled and a C++17 compiler supporting unsigned 128-bit integers.
 
-~~~sh
+```sh
 work=$(mktemp -d)
 c++ -O3 -std=c++17 finishPP.cpp -o "$work/check"
 "$work/check" < finishPP.txt
-~~~
+```
 
 Each line names a history and a finish. The history starts with z for the first prefix and e for the second. It gives the subsequent moves through the red move requiring the finish, smaller endpoint first. The labels a,b denote ten and eleven. The finish uses [the three fields of the earlier list](third07.md#verification).
 
