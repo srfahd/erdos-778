@@ -1845,3 +1845,7 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 ### A refutation on eleven vertices
 
 [The losing continuation](fatal49.md) after 38/49 14/39 13/59 15 is a genuine win for Alice. The direct red reader independently passed on the Mac with six stages, 187 early commitments, 10,810,794 calls, 406,159 floor tests and 6,868,236 fixed replies. The proof and code passed adversarial review. This rules out that continuation, leaving 49 itself open. Next change the answer to 13 or to 14.
+
+### Classification with two missing assignments
+
+[The three unassigned moves](nopending.md) force at most two vertices with any remaining demand after the second saving. Every edge between them must go blue, and only one of the three unassigned edges goes red. The [intersection argument](borderhall.md) excludes the remaining case. Any two possible surviving pairs must meet. Alice chooses a first edge hitting all of them. Only a pair of universal vertices could survive. She can change her second red edge to meet that very pair, contradicting the necessary number of incident edges. The joint proof passed independent adversarial review, including the second choice after a fixed blue response. This finishes the classification for maximum deficiency at most two with all scores at least minus one. Next allow vertices of zero slack or larger deficiencies.
