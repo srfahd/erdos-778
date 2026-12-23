@@ -24,11 +24,10 @@ Indeed the final bound follows from simplicity up to size four and from eight th
 
 For $X$ as above or empty let $Q(X)$ be the current deficiency for the targets on $`X\cup\{v\}`$ minus one. Taking an edge at $v$ gives precisely this upper bound, improved by a further two if the other endpoint is in $X$. Write $N$ for the current free neighbors of $v$. Then
 ```math
-\begin{aligned}
- Q(X)&\le d(X)-2m+|N\cap X|+5-t_v-a+j\\
- &\le \binom m2-2m+2,\\
- Q(X)&\le d(X\cup\{v\})+5-2m-a+j\le14-2m.
-\end{aligned}
+ Q(X)\le d(X)-2m+|N\cap X|+5-t_v-a+j\le \binom m2-2m+2,
+```
+```math
+ Q(X)\le d(X\cup\{v\})+5-2m-a+j\le14-2m.
 ```
 For the first line add $v$ to the present set, using the current free edges. For the last line use the original set, crediting at least one per red move at $v$. Also $Q(\varnothing)=5-t_v-a\le0$, and $Q(X)>0$ requires $X$ to meet $N$ by the estimate without $v$. The bounds show that a positive value is at most two and requires $m=5$ or $6$.
 
