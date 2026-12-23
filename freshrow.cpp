@@ -7,8 +7,8 @@ struct Option {
   bool operator<(const Option &x) const { return priority > x.priority; }
 };
 int choices(const Board &b, Option *out, bool blue) {
-  int w[9], n = 0;
-  for (int i = 0; i < 9; i++) {
+  int w[Board::slots], n = 0;
+  for (int i = 0; i < b.n; i++) {
     int d = b.s[i], f = countBits(b.a[i]);
     if (blue) {
       if (d >= 5) w[i] = 100000;
@@ -29,7 +29,7 @@ int choices(const Board &b, Option *out, bool blue) {
       else w[i] = 400 + f;
     }
   }
-  for (int i = 0; i < 9; i++)
+  for (int i = 0; i < b.n; i++)
     for (int j = 0; j <= i; j++)
       if (b.freeMove(i, j))
         out[n++] = {w[i] + (i == j ? 0 : w[j]), i, j};
@@ -41,7 +41,7 @@ int choices(const Board &b, Option *out, bool blue) {
 bool goal(const Board &b, int t) {
   Board h = b;
   int low = 20;
-  for (int i = 0; i < 9; i++) {
+  for (int i = 0; i < b.n; i++) {
     h.s[i] = t - b.s[i];
     low = min(low, b.s[i]);
     if (h.s[i] < 0)
@@ -49,7 +49,7 @@ bool goal(const Board &b, int t) {
   }
   if (low > 1 - t)
     return false;
-  for (int i = 0; i < 9; i++) {
+  for (int i = 0; i < b.n; i++) {
     if (b.s[i] > 1 - t)
       continue;
     if (b.s[i] <= -t) {
@@ -58,14 +58,14 @@ bool goal(const Board &b, int t) {
       if (x.fixed())
         return true;
     }
-    for (int j = 0; j < 9; j++) {
+    for (int j = 0; j < b.n; j++) {
       if (j == i)
         continue;
       int margin = 2 - 2 * t - b.s[i] - b.s[j];
       bool edge = b.freeMove(i, j);
       if (margin < edge)
         continue;
-      for (int k = -1; k < (edge ? 9 : 0); k++) {
+      for (int k = -1; k < (edge ? b.n : 0); k++) {
         Board x = h;
         x.s[i] = margin;
         if (edge) {
@@ -80,7 +80,7 @@ bool goal(const Board &b, int t) {
             x.s[k]--;
           }
         }
-        for (int v = 0; v < 9; v++)
+        for (int v = 0; v < b.n; v++)
           if ((x.a[j] >> v) & 1)
             x.flip(i, v);
         x.forget(j);
@@ -104,7 +104,7 @@ bool solve(const Board &b, bool quick = false) {
     return it->second == Passed;
   if (it == seen.end()) {
     int lo = 30, hi = -30;
-    for (int i = 0; i < 9; i++) {
+    for (int i = 0; i < b.n; i++) {
       int upper = b.s[i] + countBits(b.a[i]) + b.single(i);
       lo = min(lo, upper);
       hi = max(hi, upper);
@@ -115,9 +115,9 @@ bool solve(const Board &b, bool quick = false) {
     }
     seen[k] = NeedPlay;
   }
-  if (quick || *max_element(b.s, b.s + 9) > 4)
+  if (quick || *max_element(b.s, b.s + b.n) > 4)
     return false;
-  Option rs[45], bs[45];
+  Option rs[Board::maxMoves], bs[Board::maxMoves];
   int n = choices(b, rs, false);
   if (!n)
     return false;
@@ -153,6 +153,7 @@ Board opening(int f, bool spoke = false) {
   return x;
 }
 
+#ifndef FRESH_REDUCTION
 int main() {
   for (int f : {13, 14, 34}) {
     Board x = opening(f);
@@ -204,3 +205,4 @@ int main() {
   printf("After spoke, states %zu calls %lld fixed replies %lld\n",
          seen.size(), trials, fixedResponses);
 }
+#endif

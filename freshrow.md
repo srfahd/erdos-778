@@ -6,6 +6,8 @@ Work in [the third star stage](lowstar.md) $R_3$ for [Erdős 778(iii)](https://w
 
 **Result.** In 334 Bob now wins against 42 of the 44 next red choices, with no restriction thereafter. The remaining two are 13 and 23, equivalent by symmetry. A single move in the core also answers certain row attacks in 313 and 314.
 
+The [complete proof for 334](tree334.md) now covers the remaining two choices.
+
 A row is the pair of links from a core vertex to $u,v$. Use the following table to designate active rows. Ignore any earlier openings of other rows, replying by the mate. On the first move in an active row or in the core the table specifies the cases covered. After such a move and the indicated blue answer all later play is unrestricted.
 
 | Case | Active rows | Red core moves covered |
