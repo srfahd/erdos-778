@@ -1711,3 +1711,9 @@ In [the position after 38](pressure38.md) there are three nonadjacent low vertic
 ### Alice wins after 03 in D
 
 [The last verification](extra34.md) gave red 37 against blue 78 after 03/89, checking 882,469,637 visits and 3,123,193,987 more blue choices. Independent review reconstructed the 33 free edges, checked the logs and applied the swap of 8 and 9 for 79. This completes the 29 moves avoiding 6, supplementing [the four spokes](d89.md). Hence 89 wins after 03 regardless of Bob's later choices. This leaves eight representatives in D before 03. Start with 04.
+
+### One early round and opposite triples
+
+[The restriction after 38](once38.md) still gives a red win with one early blue move on the eight at any time. Independent review and reruns checked 240 profiles, 233 successful, 338 ordered pairs at the root and 2,803,221 low states. Allow more early entries or change the preceding blue sequence.
+
+[Matching triples by support](matchedfour.md) extends the four-site argument. The independent review checked the two different objectives required when deleting opposite rows and restoring them. Under this matching all degree-four rows must be neutral. Study the case with matched triples but no degree-four rows.
