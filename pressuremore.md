@@ -14,7 +14,7 @@ Suppose Bob's reply $vz$ violates the conclusion. As in that proof, Alice has a 
 
 Set $`J=\{x,u,w\}`$. By (2) of [the link test](pressure.md#capacity-on-the-original-graph),
 ```math
-  2p+2k-6\ \le\
+  2p+2k-6\le
   \sum_{i\in C}\left(\deg_A(i)-t_i-2\mathbf1_{i\in J}\right)
    \ \le\ 2p+2\min(2,k-3)-2\eta.
 ```
