@@ -4,6 +4,8 @@ Erdős Problem a Day acknowledged receipt under [wv5a5f](https://erdosproblemada
 
 **Review of 23 December** · PARTIAL. The reviewer ran part of the checks and read the reductions. Some long computations remain unverified externally.
 
+[The requested list of terminal games](k20games.md) gives the 254 inputs with their sizes and requirements.
+
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 
 ## Links sent

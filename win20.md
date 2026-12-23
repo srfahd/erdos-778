@@ -75,6 +75,8 @@ D in [the earlier route to twenty](upto21.md).
 
 ## Reproduction
 
+[The list of finite games](k20games.md) specifies all 254 terminal inputs and their sizes.
+
 Run `sh check20.sh` in this directory with Python 3.10 or later,
 a C++17 compiler supporting unsigned 128-bit integers and assertions
 enabled. The [script](check20.sh) also accepts one group per run.
