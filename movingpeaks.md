@@ -238,8 +238,9 @@ bound in terms of just the edge count on an arbitrary simple
 graph.
 
 [The matching lower bound up to the logarithmic factor](clocklower.md)
-holds on complete graphs for every sufficiently large prescribed
-time $T$.
+holds on complete graphs for every prescribed time $T$. There is
+also a [single strategy for all times](allclock.md) with a smaller
+absolute constant.
 
 ## Either player can delay a declaration
 
