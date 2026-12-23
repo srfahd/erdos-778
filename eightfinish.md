@@ -25,7 +25,7 @@ Indeed when $m$ vertices have a requirement, at each of these split its edges to
 
 Run `python3 -B eightfinish.py` with assertions enabled for the [check](eightfinish.py). It asks for some red choice and success against every blue choice, alternating until no moves remain. The cache uses the complete list of remaining moves and the vector of unmet demands. The counts including terminal positions are 19,910, 11,070 and 30 respectively.
 
-## The group reaching $H$
+## The group attaining the maximum
 
 Choose one such group $L$. In every group the fifth smallest score is at least $-3H/5$, since the three largest sum to at most $3H$ and the group sum is zero. In $L$ choose the vertex scoring $H$ and the four smallest vertices, taking ties so that these five are distinct. Use the first or second internal check according as the group admits the first or second profile in condition 2. In the indicated order of the five vertices, the first check adds at least $(1,1,-3,-3,-3)$ and the second at least $(1,-1,-1,-3,-3)$ in signed scores. Thus the maximum reaches at least $H+1$ and the minimum at least $1-H$ for large $n$, since any other vertex loses at most seven.
 
@@ -39,7 +39,7 @@ The two marked rows lose at most $\epsilon$ each. Put positive weights $w_i$ on 
 
 For the four upper vertices use the same rule with the first $\ell=\min(q'-\epsilon,2\lceil\sqrt n\rceil)$ columns, where $q'$ is this rectangle's available width, paired vertically in two pairs per column. Each row loses at most $\ell+\epsilon$. This leaves every grouped score at least $1-H-\epsilon$ for large $n$. The cost of the horizontal pairs in the upper rows is at most $2\sum_i w_i/\sqrt n$ by the same telescoping bound. These pairs interleave with the marked lists exactly as in [the protected-column argument](topcolumns.md).
 
-## The scores on $Q$
+## Scores on the remaining vertices
 
 If $Q$ is empty there is nothing more to prove. Otherwise accumulate the contributions of these $h-1$ ordinary rectangles at $i\in Q$ as $z_i$, starting at zero. Put $w_i=\exp(-\lambda z_i)$ at the start of each rectangle, with $\lambda=\sqrt{(\log n)/n}$. Its changes $a_i$ on $Q$ are zero on missing columns, have absolute values at most eight and
 ```math

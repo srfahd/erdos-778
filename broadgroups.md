@@ -237,8 +237,8 @@ $H+1+\epsilon$ and each active vertex at least $1-H-\epsilon$.
 For the unmarked vertices the loss bound $2\lceil\sqrt n\rceil+\epsilon$
 suffices by the preceding estimate and $H\ge h-1$.
 
-If $Q$ is nonempty, use the [weighted bound and residual play on
-$Q$](topcolumns.md#weighted-bound-in-the-columns). Missing columns
+If $Q$ is nonempty, use the [weighted bound and residual play](topcolumns.md#weighted-bound-in-the-columns)
+on $Q$. Missing columns
 have zero change and positive weight, so the inequality on available
 columns implies the same one over all of $Q$. The designated rectangle
 costs each column at most four. The final minimum on $Q$ is at least

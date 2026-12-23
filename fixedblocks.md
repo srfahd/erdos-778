@@ -78,8 +78,8 @@ The invariants allow the next crossing. Indeed
 ```
 Use primes for the quantities after sorting at the end of the crossing.
 We know $p'=p+\delta$ with $\delta\ge t\ge0$, and safety persists.
-If the new inequalities fail, choose $j$ minimizing $F'_j-a_jp'$.
-The endpoints are nonnegative by safety and the formula for $F_{r+1}$,
+If the new inequalities fail, choose $j$ minimizing $`F'_j-a_jp'`$.
+The endpoints are nonnegative by safety and the formula for $`F_{r+1}`$,
 so $4\le j\le r$. Hence
 ```math
  x'_{j+1}-x'_j
@@ -87,7 +87,7 @@ so $4\le j\le r$. Hence
  \ge \frac{p'}{(r-2)^2}>2r .
 ```
 The first inequality holds because the other term of the second
-difference is $x'_{2r+2-j}-x'_{2r+3-j}\le0$. Thus the lowest $j$
+difference is $`x'_{2r+2-j}-x'_{2r+3-j}\le0`$. Thus the lowest $j$
 vertices are the same before and after the crossing.
 
 Let $D_i$ be the new score of the vertex originally of rank $i$ and

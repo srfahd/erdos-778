@@ -61,8 +61,8 @@ Two kinds of positions arise after a withdrawal.
    [seven-spoke case](hseven.md). In one line Bob keeps
    [two playable crossings](mobile.md) until he knows how
    two red edges among the leaves intersect.
-2. With no such negative score guaranteed, three particular
-   comparisons on twelve remain. [Alternating a leaf between
+2. To supplement earlier wins on twelve when no such negative
+   score is guaranteed, three further comparisons arise. [Alternating a leaf between
    two centers](doublecenter.md) settles all three. Every
    repetition increases the number of common leaves. The last
    ten vertices admit finite strategies that may choose their
