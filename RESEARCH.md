@@ -1481,3 +1481,7 @@ Two independent reconstructions checked the local minimax. A separate review of 
 ### Allowing one more red pair in the final block
 
 [The three-line rule](threelines.md) lets Alice use both edges of one selected row or column as well. A first priority rule overlooked the different paths of allowed red pairs in the two plays. For example, with labels from the proof, opening I2 and then playing I0, II0, II2, I3, I1 leaves two legal red choices. The corrected strategy changes the reply on exactly two ordered prefixes. An independent reviewer reconstructed the exception and checked the argument in both labelings. The script reproduced 1,602 histories and both exceptional prefixes. Next consider two arbitrary columns whose endpoints already have a red edge between them.
+
+### Four forbidden orders
+
+[The ordered variant](fourarrows.md) requires only four of the twelve ordered pairs of distinct links in the final square to be excluded until the last spoke. A reviewer examined the least-type priority, the two exceptional prefixes and the exchanged order lists. The independent test reproduced 1,476 local histories, 72 early spoke decisions and 44 third-link decisions. Removing all restrictions in this ten-move comparison did not give a sufficient linked inequality.
