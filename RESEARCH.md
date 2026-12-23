@@ -1271,3 +1271,9 @@ The new grouped `sh check18.sh ten` run also finished with exit zero. The cumula
 ### Triangle completion with the two separated leaves
 
 The [triangle extension](covertriangle.md) preserves the strategy until the third interruption in the smaller set. It uses a prescribed sign on one redirected edge in two cases. The four-leaf ending needs a direct argument. The independent review checked the two debts and the choice of which linked play opens at the prescribed edge. I reproduced 16 four-vertex terminal vectors and eight linked sums using `python3 -B covertriangle.py`. The next objective is a corresponding result for even orders.
+
+### Two centers with an unbounded star of interruptions
+
+The [two-center theorem](doublehub.md) splits the spokes separately at both ends of the first edge, pairing the two remaining spokes at an odd fixed leaf if needed. The key change is to wait to prevent a fixed red edge until **every other edge** at the hub has been taken. Thus prevention never interferes with triangle closure. An unmatched edge can meet the fixed leaf because its incidence cancels at that leaf under redirection. The strategy also handles a fixed first interruption before the hub is known. The independent reviewer found no objection including the last exchange at five leaves. Besides reproducing all seven counts, the reviewer varied the auxiliary choices at five through nine leaves and obtained 141, 681, 1,505, 5,257 and 11,033 states. Next try allowing two disjoint interruptions under this spoke rule.
+
+The earlier verification group for `sh check18.sh win` finished with exit zero. The four component commands of the combined run have therefore all passed. In particular these reruns regenerate the six large direct tests and check the marked-twelve dependencies.
