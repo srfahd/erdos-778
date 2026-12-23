@@ -1923,3 +1923,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 [The continuation at 58](piece27.md) and its [two endings](last58.md) close the entire branch. Review and separate builds confirmed 552 and 878 ordinary exits, 99 and 27 direct tests and six strong exits, with 138,056 and 13,032 fixed replies. Only 26 and 57 remain after 13/9A 27/14 24/25.
 
 [The incidence guide](incidence.md) collects the exact hypotheses, dependencies, tests and remaining gaps. The index separates this residual problem from the unrestricted game on complete graphs. Local link checks found no missing files in either index.
+
+### One blue choice left in B
+
+[In position B after 17](extra34.md), red 06 wins. The verifier added 1,792,159,308 visits and 7,129,256,738 subsequent blue choices to the earlier B13 and B15 counts. Independent review confirmed the executable logic, the 33 immediate blue options, and the cumulative verification log. B19 is now the sole blue opening left in B. Keep checking B19 and X23, which have no verified result yet.
