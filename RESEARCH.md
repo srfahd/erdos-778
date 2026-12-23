@@ -1855,3 +1855,7 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 [The 27 reply](red27.md) and [the following table](other27.md) reduce this case to seven continuations of 24/25 and one of 47/24. Both passed adversarial review. The separate replay yielded 38 and 526 ordinary exits with 18 additional direct tests and 593,399 and 594,283 fixed replies. Continue with the remaining eight paths.
 
 [The extended refutation](fatal49.md) also covers 69 after 14/39 13, with 16 in red. The reviewed extension retains the six earlier stages and adds nine stages with 281 direct commitments. The fresh local run confirmed 21,793,122 fixed replies in total. Neither 59 nor 69 is viable at this turn.
+
+### Zero slack
+
+[The zero-slack argument](zeroslack.md) excludes deficiency one with arbitrary nonnegative slacks and deficiency two with one zero slack and more vertices than rounds. The three-move argument also applies after just one red move with a saving. The same two vertices survive every qualifying opening, which forces universal adjacency. The proof passed independent review. Next investigate a negative slack of minus one with its vertex isolated from the other positive demands.
