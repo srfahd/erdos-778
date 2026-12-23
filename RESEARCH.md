@@ -1807,3 +1807,7 @@ In the 9A branch a separate screen tried ten inequivalent blue replies, includin
 ### Four possible defects
 
 [The last case with two unmatched triples](positivepair.md) also fails. The new proof handles a surplus negative full row and both unmatched triples positive. The adversarial review and a separate run of the final enumerator confirmed the 15 delayed tests, 15,071 distinct minimax queries and 248,232,178 cache misses. At least four unmatched triples are therefore necessary. The next cases include more than one surplus negative row.
+
+### Converging paths at stage two
+
+The responses [involving 8](among17.md) and [the last two paths](last17.md) settle 13/9A 17/14 with or without prior splits of rows 0 and 1. This covers the reverse order of the two red moves under the same conditions. The [triangle at the second stage](red23.md) also closes with optional prior splits on 0, 1 and 2. Adversarial review covered the transfers, and separate builds and reruns passed. There were 846, 388 and 819 ordinary exits respectively, with 27 and 8 strong exits in the first two readers and 36 direct tests in the third. Continue with the remaining moves after the 9A response and the late 38 in the other branch.
