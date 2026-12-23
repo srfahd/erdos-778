@@ -2,16 +2,16 @@
 
 Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
-## Question and known ranges
+## Classification
 
-In [the three-vertex transfer](earlygap.md), one difficulty arises when Alice takes the last ordinary spoke before a core game finishes. The following question concerns only that residual position. A complete answer would strengthen the transfer. It would still leave the question of a Bob win on every complete graph of order greater than three.
+In [the three-vertex transfer](earlygap.md), one difficulty arises when Alice takes the last ordinary spoke before a core game finishes. The following question concerns only that residual position. [The classification](linked.md) now answers this for every size. The question of a Bob win on every complete graph of order greater than three remains.
 
 Use [the signed game](twoactive.md) on any simple graph with $2r>0$ edges and $n$ active vertices. Scores $s_i$ sum to minus two and have the parity of the free degrees $l_i$. Each red or blue edge adds or subtracts one respectively at its ends. The final vector is $z$. Assume both conditions.
 
 1. Bob can force $\max z+\min z\le-2$ as second player.
 2. As first player Bob cannot force that inequality together with $\min z\le-4$.
 
-Is the active graph necessarily $K_{2,r}$ with zero at all noncenters, and initial center scores $(-1,-1)$ for odd $r$ or $(-2,0)$ in either order for even $r$? This family always works. A light win has one final score minus two and all others zero.
+Is the active graph necessarily $K_{2,r}$ with zero at all noncenters, and initial center scores $(-1,-1)$ for odd $r$ or $(-2,0)$ in either order for even $r$? **Yes.** See the [induction with a second board](linked.md) for necessity. This family always works. A light win has one final score minus two and all others zero.
 
 Define $b_i=(l_i-s_i)/2-1$ and $t_i=s_i+2$. Reaching $b_i$ red incidences at every active vertex prevents a minimum below minus two. Write $I(X)$ for the number of moves incident with $X$ and $e(X)$ for its internal edge count. Measure the failure of Hall's condition for assigning $2b_i$ moves at each vertex by
 ```math

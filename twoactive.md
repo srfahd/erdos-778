@@ -66,4 +66,4 @@ Read the last line at each size. Counts allow repeated isomorphism types. The th
 | 12 | 132,381 | 6,765,646 | 611,576 | 2,178 | 2 |
 | 14 | 2,327,669 | 314,701,630 | 24,570,499 | 141,376 | 1 |
 
-Whether the necessity holds for arbitrarily many free edges remains open here.
+[The comparison of two boards](linked.md) extends necessity, and hence the application above, to arbitrarily many free edges.
