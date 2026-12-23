@@ -6,6 +6,8 @@ Erdős Problem a Day acknowledged receipt under [vqh3bh](https://erdosproblemada
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 
+The [standalone exposition](vqh3bh.md) was added following the review and includes the proof and complete crossing program.
+
 ## Links sent
 
 * [groups.md](https://github.com/srfahd/erdos-778/blob/a2ab4a63fcdf0c46c706e31d2d7b4bbaaf4440bf/groups.md)
