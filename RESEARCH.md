@@ -1787,3 +1787,9 @@ Two independent reviews checked the response order, virtual edge and reductions.
 ### Allowing two more negative full rows
 
 [The weaker test](fourbound.md) works even if the negative count exceeds the positive count by one or two. Augmenting to two more negatives throughout preserves the same surviving center vectors. The wider version passed independent review and gave 160 projected games and 22,006,080 misses on a repeat. The stronger lower bound of eight unmatched triples still uses the original comparison.
+
+### Combining the strategy on nineteen
+
+[The composition](reduce19.md) reduces order nineteen to **three positions on eleven** with Bob next. From the second star stage the exceptional orbits are 13, 17 and 9A with sizes 8, 8 and 6. The four spoke openings transfer to the completed third stage. This is a sufficient condition for the chosen strategy. No conclusion about a loss follows from a failure in one of these positions.
+
+The independent reviewer checked the dependencies, turns, pending sums, return of the two extra fresh vertices and every table count. All five scripts passed on a new run. The nine stage totals were 167, 133, 165, 163, 161, 159, 157, 157 and 157. The 46/12 alternative has 149 exits and twelve instances of 67. The final 07/05 branch has 91 direct exits and 11 and 55 instances of 78 and 89. Next look for a different reply to 9A or 57 before the failure of the restricted policies at 38.
