@@ -1673,3 +1673,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### Two additional checks after 34
 
 [The adaptive red verifier](extra34.md) passed B15 with 58 and X03 with 18. The independent review checked the two sets of 33 legal next blue moves, the cumulative counts and the relabelings. The new traversals alone checked 14,388,836,893 and 6,249,242,139 blue moves, respectively. Test B17, B19 and the remaining sixteen representatives in X. These tests are independent of the proof for order sixteen.
+
+### The third stage is complete
+
+[The final interruption 378](cross378.md) is answered by 78. A direct search on all eleven vertices stalled after 26 billion fixed calls in the initial high-center search. A short sequence of threshold commitments leaves the branch 47/58 68. Playing 89 and changing the pair withdrawn according to the next red moves works. The reviewer and another run checked 434 initial commitments, 1,080 later ones and 113 reductions to nine vertices. This finishes the third stage and the positive interruption with three positive leaves. At the second stage try 56 against an edge joining two fresh leaves, or a fresh blue spoke on a move from a positive leaf.
