@@ -1231,3 +1231,7 @@ Next isolate the reductions still valid at larger orders. The 27/17 construction
 ### Independent reconstruction
 
 An independent reviewer used all eighteen labels directly in a further check of 2,119 red choices across 15 representative nodes. The 84 unchanged choices after 07/05 give 70 P10 and 14 Q12. The reader also agreed with the 70 retained rows on the other side. There were no remaining objections to the composition. Specify Python 3.10 or later because the table code compares counters with absent zero entries. The table group also passed from the downloaded public source.
+
+### Intake status for the proof
+
+The form returned its daily intake cap for [the new submission](DRAFT21.md) on 23 December at 00:11 UTC. The [public proof snapshot](https://github.com/srfahd/erdos-778/tree/2c8acecbd46c69f9d29daf16cd04d307ef2c0d40) includes the version clarification. All 500 files of the earlier snapshot matched the archive and both changed documents were then compared against the public raw files at this revision. The site receipt 9mmbud belongs solely to the previous two-line reduction. Retry the form after the daily intake resets. No separate email was sent.

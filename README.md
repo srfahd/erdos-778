@@ -38,6 +38,8 @@ sh check18.sh win
 
 For the fast table checks alone run `sh check18.sh tables`. The [reproduction notes](win18.md#6-reproduction) give the full list of computer-assisted steps.
 
+The [draft for the complete order-eighteen proof](DRAFT21.md) is awaiting intake. The form reached its daily limit. The earlier acknowledgement 9mmbud covers the two-line reduction only.
+
 ### Earlier approaches at order 18
 
 [One sufficient game](corner18.md#consequence-for-eighteen) in the earlier reduction was W10. In W10 two adjacent red edges have been played and Alice moves next. The [earlier reduction](pad18.md#eliminating-m-for-every-order-in-the-theorem) also used D10, with one preplayed red edge and an extra two at a vertex off that edge. The same proof gives a conditional reduction at every order from seventeen onwards, with two more hypotheses for the general case. The [even auxiliary games](even14.md) supply those hypotheses at eighteen. Use `python3 -B pad18.py` and `sh check_even14.sh`.
