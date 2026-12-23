@@ -12,7 +12,7 @@ in the eleven-vertex game. In particular 49 is blue.
 ```text
 13   34   37   39   3A   14/39 13/59 15   4A/39 3A/59 5A
 ```
-The second part of the proof gives a further reduction to eighteen specific continuations. The checks do not determine the winner on those paths.
+The second part of the proof gives a further reduction to eighteen specific continuations. A [separate check](fatal49.md) proves that Alice wins the long path starting with 14. Bob must change the policy on the way to it.
 
 ## The first choice
 

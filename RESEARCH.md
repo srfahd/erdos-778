@@ -1841,3 +1841,7 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 ### Peeling after two red savings
 
 [The six-vertex bound](thirdsaving.md) handles the borderline case of two missing assignments with as many active vertices as rounds and all scores at least minus one. The second red move can follow a shared endpoint of the blue reply. If it leaves no positive deficiency, assigning pairs at zero slack traces a single chain, apart from the isolated case. Two surviving eligible edges would then allow a third saving. This gives a weighted sum bound of five after two limited deletions. The proof passed independent adversarial review. Next investigate the geometry of the chain and the three moves left over from an assignment.
+
+### A refutation on eleven vertices
+
+[The losing continuation](fatal49.md) after 38/49 14/39 13/59 15 is a genuine win for Alice. The direct red reader independently passed on the Mac with six stages, 187 early commitments, 10,810,794 calls, 406,159 floor tests and 6,868,236 fixed replies. The proof and code passed adversarial review. This rules out that continuation, leaving 49 itself open. Next change the answer to 13 or to 14.
