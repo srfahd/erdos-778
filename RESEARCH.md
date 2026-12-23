@@ -1459,3 +1459,7 @@ Two independent reviews examined the priority changes, hub identification, the t
 ### Balanced domination
 
 [Five final moves](balance.md) extend the single-center theorem at odd orders from nine. If every triangle is a component, only a dominating loose pair needs a degree test. At its positive end either half the leaves or one fewer suffices. The equal-degree case includes the complete balanced bipartite graph. Two independent checks of the inference about the last column and of the final reversal found no remaining objection. The local script checks 306 ordered windows, 1,572 exchanges and eight final degree exclusions. Next explore the effect of replacing balance by a restriction only on the last links.
+
+### Fifteen exclusions facing Bob after C 08 18 19 89
+
+[The new table](after89.md) uses thirteen direct replies, the transposition at 67 and the unique win at 79. The checking traversals with additional progress logging verified 186,958,928 visits and 681,534,615 blue replies for the thirteen. The reviewer recompiled the instrumented reader, compared the executable byte for byte, checked the active macros and compared all moves. Sixteen blue moves remain outside the table. The next two in the search order are 27 and 13.
