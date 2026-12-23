@@ -27,7 +27,7 @@ For a numerical bound take an integer $B\ge1$ bounding the initial absolute scor
  L=kB(B-1)/2,\qquad
  \tau=\begin{cases}0&L=0,\\L(1+\lfloor\log_2 L\rfloor)&L>0.\end{cases}
 ```
-The negative parts $a_j=(-T_j)_+$ have sum at most $L$ initially, $a_0=0$ and $a'_j\le\lfloor(a_{j-1}+a_{j+1})/2\rfloor$ for $j\ge1$. Their sum cannot increase. If their nonzero sum stays constant all these averages must be exact, since even before rounding their sum is at most the old sum. The rightmost nonzero entry then advances one index and halves. This can happen at most $\lfloor\log_2 L\rfloor$ times consecutively before the sum drops. Thus all $T_j$ are nonnegative by time $\tau$.
+The negative parts $`a_j=(-T_j)_+`$ have sum at most $L$ initially, $a_0=0$ and $`a'_j\le\lfloor(a_{j-1}+a_{j+1})/2\rfloor`$ for $j\ge1$. Their sum cannot increase. If their nonzero sum stays constant all these averages must be exact, since even before rounding their sum is at most the old sum. The rightmost nonzero entry then advances one index and halves. This can happen at most $\lfloor\log_2 L\rfloor$ times consecutively before the sum drops. Thus all $T_j$ are nonnegative by time $\tau$.
 
 After a further $s$ rows we have $T_j>0$ for every $0\le j\le s$. This follows by induction from the fixed positive boundary $T_0$ and the ceiling in the inequality. In particular the maximum is greater than $s$.
 
