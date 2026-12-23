@@ -53,7 +53,7 @@ Suppose a component $C$ of $G$ contains two adjacent $P$ vertices. Include all i
 
 We show that Alice as first player on $C$ can give some $P$ score at least two while covering every negative vertex in $C$.
 
-* On an all-$P$ cycle take any edge and pair the other two moves at one end.
+* On a cycle entirely of type $P$ take any edge and pair the other two moves at one end.
 * If $C$ contains the path of the preceding section, it is the exceptional cycle, with at least two consecutive $P$ vertices. Open on the edge from $F_0$ to its $P$ neighbor. Pair that neighbor's single move with its edge to the next $P$. Pair the two edges at $F_1$ and pair each $Q_i$ single move with its edge toward $F_0$. These pairs are disjoint.
 * Otherwise each maximal consecutive run of negative vertices has at most one $F$. Open on an edge joining a negative vertex to the end of a run of at least two $P$ vertices. Pair the single move at that end with its edge to the next $P$. Ignore the negative vertex just covered. In every remaining negative run, if an $F$ occurs pair its two moves. On each side of it pair each $Q$ single move with the edge pointing away from the $F$. In a run with only $Q$ use one common direction. All these pairs exist, since the endpoints of a path component are of type $F$. The edge to the ignored negative vertex on the other side from the opening, if needed, is still available.
 
