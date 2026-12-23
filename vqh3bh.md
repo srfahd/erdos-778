@@ -58,17 +58,17 @@ at least
                          pD-p\sqrt{2D}-2
 ```
 moves. To see this, run a virtual game on the $pD$ edges joining
-each vertex of a cyclic ordering of $P$ to the nearest $D$ vertices
-in each direction. For virtual blue minus red degrees $x_i$ use
-$\Phi=\sum_i(x_i)_+^2$, with $x_+=\max(x,0)$. Take a free virtual
-red edge maximizing the sum of endpoint weights $(x_i)_+$.
-Each round increases $\Phi$ by at most four, since
-$(x+s)_+^2-x_+^2\le2s x_++1$ for $s=\pm1$ and the red move
+each vertex of a cyclic ordering of $`P`$ to the nearest $`D`$ vertices
+in each direction. For virtual blue minus red degrees $`x_i`$ use
+$`\Phi=\sum_i(x_i)_+^2`$, with $`x_+=\max(x,0)`$. Take a free virtual
+red edge maximizing the sum of endpoint weights $`(x_i)_+`$.
+Each round increases $`\Phi`$ by at most four, since
+$`(x+s)_+^2-x_+^2\le2s x_++1`$ for $`s=\pm1`$ and the red move
 cannot raise a weight. A final red move alone cannot increase
-$\Phi$.
+$`\Phi`$.
 
 Play a proposed red edge in reality whenever both endpoints have
-real red degree below $D$. Record Bob's actual reply virtually if
+real red degree below $`D`$. Record Bob's actual reply virtually if
 available, otherwise any free virtual reply. If skipping the red
 edge in reality, advance only the virtual game, with arbitrary
 blue reply. Omit a virtual reply if no edge remains. Every real
@@ -76,14 +76,14 @@ move in the chosen graph has been recorded as occupied before
 the next proposal, so proposed edges are free. The real board
 has room for all replies.
 
-At completion $\Phi\le2pD$ and $`\sum x_i\in\{0,-2\}`$. By
+At completion $`\Phi\le2pD`$ and $`\sum x_i\in\{0,-2\}`$. By
 Cauchy–Schwarz,
-$\sum(-x_i)_+\le2+\sum(x_i)_+\le2+p\sqrt{2D}$.
-Charge each skipped red to a saturated endpoint. If $R_i$
-is its final virtual red degree, at most $(R_i-D)_+$ skips
-are charged there. By regularity $2R_i=2D-x_i$, so the total number
-of skips is at most $\tfrac12\sum(-x_i)_+$. There are
-$\lceil pD/2\rceil$ virtual reds. Counting a real reply for
+$`\sum(-x_i)_+\le2+\sum(x_i)_+\le2+p\sqrt{2D}`$.
+Charge each skipped red to a saturated endpoint. If $`R_i`$
+is its final virtual red degree, at most $`(R_i-D)_+`$ skips
+are charged there. By regularity $`2R_i=2D-x_i`$, so the total number
+of skips is at most $`\tfrac12\sum(-x_i)_+`$. There are
+$`\lceil pD/2\rceil`$ virtual reds. Counting a real reply for
 each actual red proves the opening bound.
 
 ## 3. Pairs
