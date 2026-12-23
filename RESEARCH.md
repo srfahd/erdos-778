@@ -1631,3 +1631,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### Three possible sites
 
 [The component with three sites](threecover.md) has those three vertices on one side of a bipartition. Any internal edge would require either a path of two edges or a triangle in the site set. Exchange of the defect excludes the path. Separate play on the rest excludes an isolated triangle. The proof passed independent review. Examine degree-three vertices on the opposite side.
+
+### First of the four prefixes
+
+[The 14/9A 15/16 line](fork314.md) in 314 is closed. The independent review and another run checked 338 ordinary withdrawals and 57 strong ones, with 6,484,270 calls and 603,757 fixed replies. The remaining choices are 14 plus 25, 13 plus 14 and 13 plus 23.
