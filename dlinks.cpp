@@ -19,5 +19,6 @@ int main() {
     printf("D%d %s %lld %lld\n", k, ok ? "verified" : "unclear", fixedResponses,
            fixedMisses);
     fflush(stdout);
+    if (!ok) return 1;
   }
 }
