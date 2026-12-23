@@ -1,8 +1,12 @@
-# Five-step exclusion for odd orders and the reduction to a fixed pairing
+# Review request on the five-step exclusion for odd orders
+
+**Sent on 23 December 2026 at 16:52 UTC.** Following the suggestion in [the review of 4xv7mx](https://erdosproblemaday.com/submission/4xv7mx), the author requested review of just [the five-step theorem](gapfive.md) by email using the address offered by the form. The message included the first four links below, the statement for every odd starting order at least three, the use of Perez-Valseca’s theorem, the six test counts and AI disclosure. Sending was confirmed. No verdict is implied. The other results in the earlier draft below were outside this request.
+
+## Earlier form attempt
 
 The submission form declined this partial result on 23 December 2026 because it had reached its daily intake cap. No submission reference was issued for that attempt. The proposed public attribution is Fahd AfwAllah. The contact address is omitted from this public record.
 
-## Links
+## Links from the earlier draft
 
 * [gapfive.md](https://github.com/srfahd/erdos-778/blob/473e0a312d9a1aecd42173f784b262619a614df1/gapfive.md)
 * [gapfive.py](https://github.com/srfahd/erdos-778/blob/473e0a312d9a1aecd42173f784b262619a614df1/gapfive.py)
@@ -27,7 +31,7 @@ The submission form declined this partial result on 23 December 2026 because it 
 * [checku4.sh](https://github.com/srfahd/erdos-778/blob/473e0a312d9a1aecd42173f784b262619a614df1/checku4.sh)
 * [vqh3bh.md](https://github.com/srfahd/erdos-778/blob/473e0a312d9a1aecd42173f784b262619a614df1/vqh3bh.md)
 
-## Text prepared for review
+## Original form text
 
 Erdős 778(iii), partial results. The main claim for review is the five-step exclusion in gapfive.md, a short argument using a previous reader's theorem. For every odd m ≥ 3, if Alice wins the maximum-degree game at m, Bob wins at m+5. This leaves the general winner open and does not increase the known lower density bound by itself.
 
