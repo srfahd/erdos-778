@@ -1,0 +1,46 @@
+# Guide to the residual game in problem 778(iii)
+
+Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
+
+## Question and known ranges
+
+In [the three-vertex transfer](earlygap.md), one difficulty arises when Alice takes the last ordinary spoke before a core game finishes. The following question concerns only that residual position. A complete answer would strengthen the transfer. It would still leave the question of a Bob win on every complete graph of order greater than three.
+
+Use [the signed game](twoactive.md) on any simple graph with $2r>0$ edges and $n$ active vertices. Scores $s_i$ sum to minus two and have the parity of the free degrees $l_i$. Each red or blue edge adds or subtracts one respectively at its ends. The final vector is $z$. Assume both conditions.
+
+1. Bob can force $\max z+\min z\le-2$ as second player.
+2. As first player Bob cannot force that inequality together with $\min z\le-4$.
+
+Is the active graph necessarily $K_{2,r}$ with zero at all noncenters, and initial center scores $(-1,-1)$ for odd $r$ or $(-2,0)$ in either order for even $r$? This family always works. A light win has one final score minus two and all others zero.
+
+Define $b_i=(l_i-s_i)/2-1$ and $t_i=s_i+2$. Reaching $b_i$ red incidences at every active vertex prevents a minimum below minus two. Write $I(X)$ for the number of moves incident with $X$ and $e(X)$ for its internal edge count. Measure the failure of Hall's condition for assigning $2b_i$ moves at each vertex by
+```math
+ D=\max_X d(X),\qquad d(X)=2\sum_{i\in X} b_i-I(X)=e(X)-\sum_{i\in X}t_i.
+```
+
+Each row below gives a sufficient hypothesis for the two-center conclusion.
+
+| Hypothesis | Where to start |
+| --- | --- |
+| At most fourteen edges | [Direct enumeration](twoactive.md#exhaustion) |
+| At most three possible locations for the negative score in light wins | [Two locations](twodefect.md) and [exclusion of three](ternaryrows.md) |
+| At most five vertices left by projection | [Deleting small vertices](projective.md) |
+| $D\le1$ | [Arbitrary initial scores](allone.md) |
+| $D\le2$, $n>r$, at most one score of minus two and all others at least minus one | [One zero slack](zeroslack.md) |
+| $D\le4$ and all scores at least minus one | [At least as many vertices as rounds](fourabove.md) and [one fewer vertex](fourbelow.md) |
+
+Here $d(V)=2r+2-2n$ on the active set. This explains why the final row only needs $n\ge r-1$.
+
+## Proof routes
+
+* Start with [Hall's argument and timing](hallactive.md). A strategy meeting all demands in at most $r-2$ moves contradicts strictness. The [one-unit lemma](almosthall.md) applies against Bob starting. With more zero slacks the [exact obstruction is a tree](tightpath.md). The [minimal board of deficiency two](secondboard.md) gives another saving under positive slack.
+* With [one unit missing](onefailure.md), an internal opening and a second saving suffice when slacks are positive. [Two units](twofailure.md) work the same way when $n>r$. For $n=r$, [an initial bound of six](thirdsaving.md) is sharpened by [the three unassigned moves lemma](nopending.md), which forces at most two vertices still demanding after two savings. The [choice of opening](borderhall.md) then rules out even these last two. [Allowing a zero](zeroslack.md) and [isolating a negative slack](allone.md) remove the score bound for one unit.
+* For [three](threefailure.md) and [four](fourabove.md) units under positive slack, [both sets of links](intactpair.md) survive intact in the only possible two-vertex ending. An opening across appropriate subsets prevents this. With one fewer vertex than rounds the proof also uses [a single unassigned move](onefree.md) and [a small deficient board](smallboard.md). [The last step](fourbelow.md) treats the order of the exterior moves.
+
+## What remains at deficiency two
+
+[Changing the demands](upperhall.md) bounds all initial scores by two. With minimum at least minus three, the vertices of score two are independent. If the minimum is at least minus two, the smallest set attaining maximum deficiency must consist of two disjoint trees, both when [there are more vertices than rounds](twotrees.md) and when [the counts agree](cyclicboard.md). Each tree vertex has slack equal to its degree in that tree minus one. With lower scores, singleton components and a single vertex of slack minus two also require attention. These are necessary conditions only.
+
+## Reproducing the checks
+
+The proof of the incidence lemmas is combinatorial. Run `python3 -B hall_mini.py` and `python3 -B tightpath.py` with assertions enabled for independent small minimax tests. The graph enumeration used for the finite base cases has [separate C++ instructions](twoactive.md#exhaustion), as does [the five-vertex projection](projective.md#checking-at-most-five-retained-vertices).
