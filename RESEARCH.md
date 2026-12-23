@@ -1451,3 +1451,7 @@ Two independent reviews examined the priority changes, hub identification, the t
 ### Forests of stars
 
 [The forest argument](forest.md) handles disjoint stars of arbitrary sizes by preventing the last edge of a possible spanning star, then protecting a single payment at a previously touched leaf. The sole unprotected mark needs three different responses to an ordinary contact. One has the comparison data of a different blue payment. An independent adversarial review examined those three cases and the timing of the earlier prevention. The script reproduced 614, 2,988 and 16,791 local comparisons. The remaining forest case for the degree criterion is a tree with a dominating edge and nontrivial branches at both ends.
+
+### Two moves in the nine-vertex core
+
+[The two-row strategy](tworows.md) handles the direct link attack in every one of the nine types. In 313 with two negative leaves it gives a sharp threshold for the policy otherwise splitting rows, in view of the one-move obstruction. Six types use a different pair for withdrawal. The checker and independent review cover both versions of 313, 796 positions in total, 19,556 third red moves and 1,836 fixed replies. Early red moves in the core that do not pass the two tests are still open under this policy. The next experiment is to test the first active row on its own with a negative blue target already in the core.
