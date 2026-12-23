@@ -53,6 +53,8 @@ At deficiency two with nonnegative slacks, [three successive cuts](pathseven.md)
 
 With the [extra slack hypothesis](outsidepeaks.md), equality at total positive score three forces [three exterior vertices of score one](peaklinks.md), each with exactly one neighbor in the two trees. They must be [independent](peakfree.md), and each two must have [a common neighbor](peaknear.md) in the exterior. A [unique common neighbor](peakunique.md) forces an induced configuration with four edges on four to six additional vertices. The proofs use [local incidence bounds](fourlocal.md) and [separation of small slacks](isolow.md).
 
+A [minimum exception](sparelength.md) to the two-center classification cannot have a mutually admissible first round in the two opposing strategies. More generally the first return to identical colored edge sets must take at least $(r-1)/5$ rounds.
+
 ## Reproducing the checks
 
 [Cutting the trees](cuttrees.md) also gives a [local strategy with one zero and extra slack](secondzero.md). [Counterexamples for local boards](limitboard.md) show why increasing the deficiency or permitting another zero slack can invalidate the strategy. Run `python3 -B limitboard.py` for the finite examples.
