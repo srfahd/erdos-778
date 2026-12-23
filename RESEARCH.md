@@ -1619,3 +1619,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### The exchange graph
 
 [Alternating trails](defectcover.md) connect every pair of possible negative sites by exchanges. These sites meet every edge of their component, which is bipartite exactly when the sites are independent. This holds without a size restriction. The reviewer found no remaining objections. Look for an occupation strategy on either the independent part or a component containing a direct edge between sites.
+
+### Changing the protected set during play
+
+[Allowing a single positive row to reach three](adaptivecrit.md) gives two further tests. In a tight heavy outcome a row matters if it is maximal or the unique minimum. One can count these across outcomes of a single strategy, or count rows that cannot be avoided across all strict continuations at each prefix of one path. The second test permits a different continuation after an interruption in an unprotected row. The independent reviewer found no remaining objections. Look for an intrinsic bound on the number of these unavoidable rows.
