@@ -1919,3 +1919,5 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### Cyclic boards with arbitrary zeros
 
 [The cyclic board lemma](cyclicboard.md) extends the small board test by keeping a cyclic side of each bridge. At maximum deficiency two it reduces the case of equal numbers of active vertices and rounds to two trees if the slacks are nonnegative. With negative slack a sole vertex or a cycle accompanied by an isolated negative slack in the demanded graph still needs attention. Adversarial review confirmed the induction and the link from a singleton outside the cyclic part. Next try to exclude these alternatives or play directly on the two trees.
+
+[The continuation at 58](piece27.md) and its [two endings](last58.md) close the entire branch. Review and separate builds confirmed 552 and 878 ordinary exits, 99 and 27 direct tests and six strong exits, with 138,056 and 13,032 fixed replies. Only 26 and 57 remain after 13/9A 27/14 24/25.
