@@ -1957,3 +1957,5 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 [Short paths](positivepaths.md) excludes scores of three or more and paths of up to three edges between scores of two through positive vertices, assuming positive slack and deficiency at most eight. Audited independently, including the case of six other vertices in which the extremal deficiency determines the first two rounds. Next test how far the argument extends with negative scores, or with more rounds before the final attack.
 
 [Changing 34 to 34/69](line34.md) and [37 to 37/16](line37.md) finishes both rows after 38/49. Independent builds after adversarial review gave 33 immediate cases, three double and two single withdrawals in the first, and 2,491,635 exact states in the second. Continue with 13, 39 and 3A.
+
+[Four missing assignments](fourzero.md) now permits nonnegative slacks with one zero in the smallest maximizer. The reviewed proof uses the isolated-demand argument after a bridge. Next try to extend the choice of opening to two zeros or a larger maximum.

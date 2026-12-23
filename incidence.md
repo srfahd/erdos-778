@@ -27,7 +27,7 @@ Each row below gives a sufficient hypothesis for the two-center conclusion.
 | At most five vertices left by projection | [Deleting small vertices](projective.md) |
 | $D\le1$ | [Arbitrary initial scores](allone.md) |
 | $D\le3$, scores at least minus two, at most two scores of minus two | [Up to two zeros, with a further case for three](threezeros.md) |
-| $D\le4$ and all scores at least minus one | [At least as many vertices as rounds](fourabove.md) and [one fewer vertex](fourbelow.md) |
+| $D\le4$, scores at least minus two, at most one score of minus two | [A choice of opening and the last cyclic case](fourzero.md) |
 
 Here $d(V)=2r+2-2n$ on the active set. This explains why the final row only needs $n\ge r-1$.
 
