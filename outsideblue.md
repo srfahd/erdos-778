@@ -12,17 +12,17 @@ Here $\Delta_i\ge0$ by [deficiency subtraction](twotrees.md#separating-the-parts
 
 Among the vertices of positive blue demand take the maximum deficiency
 ```math
- D_*=\max_X\left(e(X)-\sum_{i\in X}q_i\right)
+ D_{\ast}=\max_X\left(e(X)-\sum_{i\in X}q_i\right)
 ```
 and its smallest maximizing set $M$. Put $h=\sum_i\max(0,\min(s_i,\Delta_i))$ on the exterior vertices under consideration.
 
 **Theorem.** We have
 ```math
- 2\le D_*\le2h,\qquad h\ge2.
+ 2\le D_{\ast}\le2h,\qquad h\ge2.
 ```
-If $D_*=2$, either $M$ consists of just one vertex of score two with exactly two links to $K$, or $M$ is the disjoint union of two trees with $q_i=\deg_M(i)-1$ throughout, including possible singletons.
+If $D_{\ast}=2$, either $M$ consists of just one vertex of score two with exactly two links to $K$, or $M$ is the disjoint union of two trees with $q_i=\deg_M(i)-1$ throughout, including possible singletons.
 
-There are stronger bounds when all slacks $q_i$ on $M$ are nonnegative and at most one is zero. Then $D_*\ge5$. If the vertices of slack at most one in $M$ induce a pseudoforest then $D_*\ge6$, and if they are independent then $D_*\ge7$.
+There are stronger bounds when all slacks $q_i$ on $M$ are nonnegative and at most one is zero. Then $D_{\ast}\ge5$. If the vertices of slack at most one in $M$ induce a pseudoforest then $D_{\ast}\ge6$, and if they are independent then $D_{\ast}\ge7$.
 
 ## Why these demands
 
@@ -32,19 +32,19 @@ Bob cannot meet all the $p_i$ even as first player in the exterior game. In [the
 ```
 hence no more than in I. These are precisely the two sufficient comparisons in that test, so Bob would obtain a heavy win.
 
-Relative to the feasible red demands the total of all positive demand increases is $h$, which gives $D_*\le2h$. In particular every set of positive blue deficiency includes an increased demand.
+Relative to the feasible red demands the total of all positive demand increases is $h$, which gives $D_{\ast}\le2h$. In particular every set of positive blue deficiency includes an increased demand.
 
-For the rest use the [local incidence game](almosthall.md) with colors exchanged. Give $M$ all its incident moves and pair the remaining demands outside it on the other moves, by deficiency subtraction. Each connected component of $M$ is minimal for its own positive deficiency, meaning every proper subset has strictly smaller deficiency. Their deficiencies sum to $D_*$. These boards have no moves in common and Bob can combine a first-player strategy on one with second-player strategies on the others by [interleaving](connected.md#combining-strategies). All local objectives are monotone in blue.
+For the rest use the [local incidence game](almosthall.md) with colors exchanged. Give $M$ all its incident moves and pair the remaining demands outside it on the other moves, by deficiency subtraction. Each connected component of $M$ is minimal for its own positive deficiency, meaning every proper subset has strictly smaller deficiency. Their deficiencies sum to $D_{\ast}$. These boards have no moves in common and Bob can combine a first-player strategy on one with second-player strategies on the others by [interleaving](connected.md#combining-strategies). All local objectives are monotone in blue.
 
 ## At most two units
 
-Hall already rules out $D_*=0$. At one unit Bob can open on any move incident with $M$ and pair thereafter, since every maximum set contains $M$. A singleton has an incidence by the definition of the exterior vertices.
+Hall already rules out $D_{\ast}=0$. At one unit Bob can open on any move incident with $M$ and pair thereafter, since every maximum set contains $M$. A singleton has an incidence by the definition of the exterior vertices.
 
-For $D_*=2$ a singleton must have $q_i=-2$. Since $q_i=\Delta_i-2\min(s_i,\Delta_i)$ at positive demand, $\Delta_i\ge0$ and [scores are at most two](upperhall.md), this forces $\Delta_i=s_i=2$. Thus $\deg_K(i)=2$.
+For $D_{\ast}=2$ a singleton must have $q_i=-2$. Since $q_i=\Delta_i-2\min(s_i,\Delta_i)$ at positive demand, $\Delta_i\ge0$ and [scores are at most two](upperhall.md), this forces $\Delta_i=s_i=2$. Thus $\deg_K(i)=2$.
 
 Here and below use the following opening in a connected minimal board of deficiency $d\ge2$ on at least two vertices. A block is a maximal set whose deletion costs one unit of deficiency. These blocks are disjoint by [submodularity](threefailure.md#choosing-the-opening), and each is proper. An internal edge lying in no block therefore exists. Opening on it decreases the maximum by at least two. The whole set loses three and any proper set of deficiency $d-1$ meets the edge. For $d=2$ this gives a pairing, ruling out connected $M$ of size at least two.
 
-The two components remaining at $D_*=2$ have deficiency one each. In a component of size at least two all slacks are nonnegative by minimality. If either component has a cycle, Bob second there meets its demands by [the cycle criterion](tightpath.md) and can initiate the other component. Thus both are trees, and their slacks are the tree degrees minus one by [the tree characterization](tightpath.md). This also holds for a singleton. Each tree contains an increased demand, and the alternative singleton of deficiency two had an increase by two. This proves $h\ge2$ in all cases.
+The two components remaining at $D_{\ast}=2$ have deficiency one each. In a component of size at least two all slacks are nonnegative by minimality. If either component has a cycle, Bob second there meets its demands by [the cycle criterion](tightpath.md) and can initiate the other component. Thus both are trees, and their slacks are the tree degrees minus one by [the tree characterization](tightpath.md). This also holds for a singleton. Each tree contains an increased demand, and the alternative singleton of deficiency two had an increase by two. This proves $h\ge2$ in all cases.
 
 ## At most one zero
 
@@ -57,5 +57,5 @@ On a connected minimal board with at most one zero and deficiency $2\le d\le L+2
 
 In the first case all remaining positive demands have positive slack. In the second, for $d>2$, the new smallest maximizer omits the zero. Indeed even if a demand was exhausted its deletion cannot lower deficiency, so a maximizer outside the block still exists. With no zero the unrestricted opening above already suffices. In all cases take a pairing if possible, otherwise the new smallest maximizing set has positive slacks and deficiency at most $L$. Its vertices of slack one belong to the previous set of vertices of slack at most one, since a blue move only increases slacks at still demanded vertices. Thus the relevant sparsity condition is inherited. Invoke the second-player result there and pair separately off that set.
 
-Finally if $D_*\le L+2$, at most one original component can need the first move. A component with positive slacks needs it only above $L$, and a component containing the zero only from two units up. Give this component the opening, or start any second-player strategy with an extra move if none needs it. This meets all demands, a contradiction.
+Finally if $D_{\ast}\le L+2$, at most one original component can need the first move. A component with positive slacks needs it only above $L$, and a component containing the zero only from two units up. Give this component the opening, or start any second-player strategy with an extra move if none needs it. This meets all demands, a contradiction.
 
