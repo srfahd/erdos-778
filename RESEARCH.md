@@ -1699,3 +1699,7 @@ An alternative at the preceding star would join two positive leaves in blue and 
 ### Where to change play in 38 and 215
 
 In [the position after 38](pressure38.md) there are three nonadjacent low vertices. If Bob postpones all moves on the other eight vertices until the lows are exhausted, Alice wins by controlling the resulting eight scores. The new run and independent review reproduced 240 vectors with 218 certified. On the other hand [case 215](next215.md) reduces to seven prefixes and the link to 213. The reader reproduced 1,917 commitments and 1,641,500 fixed replies. Several of these seven lines lead to the same three low vertices as 38. Try entering the eight earlier.
+
+### An obstruction before the interruption
+
+[An immediate pair withdrawal](cut.md) with nonpositive pair sum and nonpositive crossings at other leaves is impossible in all six signed stars $U_0$ through $U_5$. A separate review checked the interleavings, forced moves and the transfer to nine vertices. The reader reproduced 30 tests and 13,892,192 responses. This covers the earlier attempt to withdraw the positives as well as alternative first blue moves and pair choices. Later withdrawals and less restrictive limits remain possible.
