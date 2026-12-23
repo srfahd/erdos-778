@@ -1623,3 +1623,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### Changing the protected set during play
 
 [Allowing a single positive row to reach three](adaptivecrit.md) gives two further tests. In a tight heavy outcome a row matters if it is maximal or the unique minimum. One can count these across outcomes of a single strategy, or count rows that cannot be avoided across all strict continuations at each prefix of one path. The second test permits a different continuation after an interruption in an unprotected row. The independent reviewer found no remaining objections. Look for an intrinsic bound on the number of these unavoidable rows.
+
+### A sufficient Hall condition for classification
+
+[The assignment proof](hallactive.md) gives the classification whenever the incoming demands $2(W_i-1)$ can be met by disjoint sets of edges. If Alice can eliminate the possibility of a heavy win with at least four moves left, the remaining free edges would need to use more vertices than their residual demands permit. The two boundary counts require additional arguments about orientations and tight sets. The reviewer found no remaining objections. For the other graphs consider minimal violations of Hall and the effect of two red choices within them.
