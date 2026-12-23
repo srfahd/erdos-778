@@ -1563,3 +1563,7 @@ A possible failure of the three-vertex transfer leaves a signed clique for which
 ### The only remaining reply after 89 in C
 
 The [C table](after89.md) now includes the verified replies 07 to 78 and 36 to 15. The first verification group has finished. The two groups together reached 806,525,829 visits and 2,894,821,360 blue replies. Including the two earlier arguments for 67 and 79 leaves only 17, with 30 of 31 replies excluded. This would concern the position after 19 even if completed.
+
+### Down to the last ordinary spoke after the two adjacent second moves
+
+[The new strategy in II](lastv.md) answers a crossing at a fresh or negative row by immediately taking an ordinary spoke. If the core fills first, the small ending can be checked even after raising every core score to zero. This removes any issue with the location of the minimum. The independent reviewer confirmed the strategy and all eight totals for 152 checks. The first open case is a red last ordinary spoke while the core has free edges. There are then many negative rows to attack but a player who exhausts the exterior first may be able to balance the two other exterior scores.
