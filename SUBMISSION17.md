@@ -4,6 +4,8 @@ Erdős Problem a Day acknowledged receipt under [sdsahj](https://erdosproblemada
 
 **Review of 23 December** · PARTIAL. All steps of the order-seventeen check ran successfully. The reviewer requested an independent implementation of the coverage tests for the tables.
 
+**Follow-up.** [The independent table audit](audit17.md) now checks the original five input files and the current versions. It also rejects eight separate corruptions. The published review predates this new implementation.
+
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 
 ## Links sent

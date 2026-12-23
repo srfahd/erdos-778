@@ -52,6 +52,8 @@ No splits have been promised on this path. [Withdraw 02, 19, 34, 56 simultaneous
 
 ## 4. Checking the proof
 
+[The independent audit](audit17.md) checks table coverage directly from legal moves. The original readers below are still needed for the binary continuations.
+
 From the repository root use Python 3.10 or later, gzip and GCC or Clang with C++17 and unsigned 128-bit integer support. Keep assertions enabled.
 
 ```sh
