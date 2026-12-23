@@ -1611,3 +1611,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### Two possible sites for the negative score
 
 [An exchange argument](twodefect.md) now gives the same classification for arbitrary free graphs if at most two vertices can receive the unique negative score of a light outcome. This uses all colorings of the indicated sizes. Two reviewers checked the component argument and both interleavings. A fixed negative isolate is impossible by swapping the last pair of moves. At two sites their component must be complete bipartite, and any nontrivial remainder would give a heavy strategy. Investigate three or more sites.
+
+### Cases 313 and 314
+
+[Answering 13 and 14 by 9A](triangle314.md) reduces these two cases to four prefixes, up to permutations and a possible split on row 0. The independent audit and a new run reproduced 179 ordinary exits, three extra exits, 31 stronger withdrawals, 81 fixed tests and 345,058 fixed replies. Start with the two possibilities 15 and 25 after 14.
