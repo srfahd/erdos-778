@@ -17,9 +17,9 @@ no score targets on the remaining vertices.
 More generally if $k=o(\sqrt{n/\log n})$, the worst-case time to
 such a withdrawal is at least
 ```math
-\left(\frac{1}{6\sqrt3}-o(1)\right)\frac{n^{3/2}}{\max(1,k)}
+\left(\frac12-o(1)\right)n^{3/2}
 ```
-moves. For $k=0$ the constant improves to $1/2$.
+moves.
 This is conditional on both a Bob win and the indicated withdrawals.
 Bob could use a different kind of strategy, retain more vertices, or
 make the commitment later.
@@ -50,7 +50,10 @@ choosing the smallest score among vertices with a free incidence.
 Call these moves repairs. On other turns she takes a free edge at a
 default centre, keeping this same centre for subsequent default turns
 until it has no free edge, when she chooses another available centre.
-Choices within these rules are arbitrary.
+The chosen vertex on either kind of move is the centre of that move.
+Count the number of times each vertex is the other endpoint. Whenever
+possible choose this other endpoint among those whose count is strictly
+below $Q=\lceil4\sqrt n\rceil$. Remaining ties are arbitrary.
 
 Fix a prefix of $r$ complete rounds. Let $H$ be the set of vertices
 whose score has been at most $-L$ at any time up to this point. These
@@ -99,7 +102,7 @@ procedure. An edge whose later endpoint has number $j$ costs at
 most $1/j$ and there are at most $j-1$ such edges. Thus the original
 deficit was at most
 ```math
-\sum_{i=1}^{t}\frac1i+\sum_{j=2}^{t}\frac{j-1}{j}=t\le h.
+\sum_{i=1}^{t}\frac1i+\sum_{j=2}^{t}\frac{j-1}{j}=t\le |H|\le h.
 ```
 Since only blue moves can increase a deficit, this proves the claim.
 
@@ -156,54 +159,78 @@ $b_K=b_J+d_J$. Thus
 ```
 Rearranging gives $j^2+4D\ge n$, as required.
 
+## Keeping scores small away from default centres
+
+Assume $r\le n^{3/2}$. Every vertex has served as the other endpoint
+of at most
+```math
+P=Q+8\sqrt n
+```
+red moves. Indeed, after its first $Q$ uses it can be chosen only
+when every available neighbour of the centre has already been used
+at least $Q$ times. There are at most $r/Q\le n/4$ such neighbours.
+Thus at that time the centre has at least $n-1-n/4\ge n/2$ occupied
+incidences. At most $8r/n\le 8\sqrt n$ distinct vertices can reach
+this number among the $4r$ occupied incidences. Each can be joined to
+the vertex under consideration at most once.
+
+Let $C$ be the set of default centres and $c=|C|$. Every vertex outside
+$C$ has score at most $P$. Indeed a repair at that vertex never brings
+it above $-L$. Moreover every vertex in $H\setminus C$ has score at most
+$-L+P$ by considering only moves since its first visit to a score at
+most $-L$.
+
 ## Consequence for the deadline
 
-Suppose first $1\le k=o(\sqrt{n/\log n})$. Use
-$L=\lceil n/(6k)\rceil$. Consider the first complete round at
-or after commitment along the specified play. It suffices to consider
-$r\le n^{3/2}/k$, since longer play already gives the result. Thus
+Take $k=o(\sqrt{n/\log n})$. Choose integers $L$ so that
 ```math
-h=O(\sqrt n),\qquad
-a=O(\sqrt n),\qquad D\le n/6+o(n).
+\sqrt{n\log n}=o(L),\qquad L=o(n/(k+1)).
 ```
-The cut estimate $j^2+4D\ge n$ gives
-$j\ge (1/\sqrt3-o(1))\sqrt n$.
+For instance take the ceiling of the geometric mean of the two outer
+quantities. At the first complete round at or after commitment it
+suffices to consider $r\le n^{3/2}$, since longer play already gives
+the bound. Thus $c=O(\sqrt n)$ by saturation of previous centres.
 
-In fact every vertex in $U$ except possibly one already has at least
-$L$ blue incidences. This is true on $H$ by definition. Every exhausted
-default centre has at least
-$(n-1-L-h-2B)/2$ blue incidences by the bound on the maximum score,
-which is at least $L$ for large $n$ since $L\le n/6+1$.
-Counting blue edges with both endpoints in $U$ twice gives
+Put $h'=|H|$. The proved bounds on the minimum and maximum give the
+sharper upper bound
 ```math
-(|U|-1)L\le r+\binom{|U|}{2}=r+O(n).
+D'=k(L+h'+2B)
 ```
-Consequently
+on the uncovered score sum and hence on the total deficit of the
+guaranteed pairs. Let $q$ count pairs meeting $H$ but disjoint from
+$C$. Each contributes at least $L-2P$ to this deficit. Also $H$
+lies among the uncovered vertices, the at most $c$ pairs meeting
+$C$ and the $q$ further pairs. Thus
 ```math
-j\le 2|U|+k\le 12kr/n+o(\sqrt n).
+q(L-2P)\le k(L+h'+2B),\qquad
+h'\le 2c+2q+k.
 ```
-Together these give
-$r\ge (1/(12\sqrt3)-o(1))n^{3/2}/k$ rounds, proving the bound
-on moves.
+Since $P,B=o(L)$ and $k=o(L)$ these inequalities give
+$h'\le O(\sqrt n)+o(1)h'$, so $h'=O(\sqrt n)$. Returning to the
+first inequality gives $q=o(\sqrt n)$ and $D'=o(n)$.
 
-For $k=0$ take $L=n$. No repair ever occurs. Since $j^2\ge n$, Alice
-must have used at least $\sqrt n/2$ distinct default centres. Every
-edge incident to the first $t=\lceil\sqrt n/2\rceil-1$ of these
-was played by commitment time, up to a possible single extra move to
-finish a round. This gives
-$tn-\binom{t+1}{2}-1\ge (1/2-o(1))n^{3/2}$ moves.
+The same cut estimate with $D'$ now yields
+```math
+(1-o(1))\sqrt n\le j\le 2c+2q+k=2c+o(\sqrt n).
+```
+Hence Alice has used at least $(1/2-o(1))\sqrt n$ distinct default
+centres. Every edge at the first $c-1$ of them has been played, giving
+at least
+```math
+(c-1)n-\binom c2-1\ge (1/2-o(1))n^{3/2}
+```
+moves by commitment, allowing one extra move to finish the round.
 
 ## Nonnegative initial scores
 
 The same estimates hold on the complete board with arbitrary
-nonnegative initial scores $x_v$ included in the comparison and in
+nonnegative integer initial scores $x_v$ included in the comparison and in
 every pair sum, provided Alice still moves first. This includes the
 [marked game](adaptive.md) with a bonus of two at one vertex.
 
 Use the current scores including the bonuses when applying the rule.
 A vertex in $H$ still has at least $L$ blue incidences. All initial
-deficits are negative, and the bound on blue incidences of an exhausted
-default centre only improves. In the cut count let $x_J$ denote the
+deficits are negative and the count of occupied incidences is unchanged. In the cut count let $x_J$ denote the
 sum of bonuses in $J$. Then
 ```math
 0\le -d_K\le d_J\le D,
@@ -212,7 +239,14 @@ sum of bonuses in $J$. Then
 The first inequality chain uses the nonnegative total score, and the
 identity uses the cancellation of cut edges in $d_J-d_K$. The number of
 remaining free internal edges of pairs in $K$ is still at most $d_J$,
-so the same finite and asymptotic bounds follow.
+so the same finite bound follows.
+
+For the asymptotic argument every vertex outside $C$ now has score
+at most $x_v+P$. The bound $-L+P$ on $H\setminus C$ is unchanged.
+Let $X$ be the sum of all bonuses. Thus the $q$ pairs contribute at
+least $q(L-2P)-X$ to the total deficit. The deficit itself is at most
+$D'-X$ by the total score identity, so $q(L-2P)\le D'$ as before.
+This proves the same asymptotic result.
 
 ## Small independent checks
 
@@ -220,7 +254,8 @@ Run `python3 -B adaptivecover.py` with assertions enabled. At orders
 four and five it enumerates all choices in the rule and all replies
 up to the last complete round. It checks the minimum and covering
 estimates and tries all disjoint pair families satisfying the two
-necessary current-score tests. The program checks the cut calculation
+necessary current-score tests. The other-endpoint limit exceeds the degree at both orders.
+The program checks the cut calculation
 with the actual value of $d_J$. A state key includes the sets of red
 and blue moves, the current default centre, the set of default centres
 and the threshold history before adding the present scores. These tests
