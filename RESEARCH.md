@@ -1505,3 +1505,7 @@ The audited responses in [the C table](after89.md) now include 27 to 37, 28 to 1
 Applying the comparison on all the spokes of the opening edge at once runs into [an obstruction](columnlimit.md). Thinking of a column split as a signed unit vector in three coordinates suggested keeping the product of those coordinates nonpositive and their absolute values small in the balanced case. The stronger color-count obstruction permits every distribution on the second board. A reviewer examined the auxiliary strategy, opposite exterior assignments and counts, and the script checked 5,141 choices. It remains to examine how much freedom over turn order such an obstruction needs.
 
 Blue 45 also loses to 17 in [the C table](after89.md). Across eighteen direct checks this gives 396,147,220 verification visits and 1,432,660,277 blue choices, reviewed including the additional row. Eleven choices remain after the two earlier arguments for 67 and 79.
+
+### Matchings in the two local copies
+
+[The matching obstruction](linkmatching.md) is sharp for identical symmetric conflicts when the last promised spoke misses the marked pair. Pairing conflicts across their own copies and then the leftover moves also works when the two matchings differ. The reviewer checked the red strategy and the application of the three-type rule. A local failure leaves room for using actual turn order or for controlling one of the extrema of each play.
