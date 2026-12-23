@@ -2,7 +2,7 @@
 
 Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
-Use [the position $R_3$](lowstar.md) with center 0, positives 1 through 3, negatives 4 through 8 and fresh leaves 9 and A. Edge 12 is already red. This is case 378 when Alice takes 9A. Take 78 in blue.
+Use [the third star stage](lowstar.md) $R_3$ with center 0, positives 1 through 3, negatives 4 through 8 and fresh leaves 9 and A. Edge 12 is already red. This is case 378 when Alice takes 9A. Take 78 in blue.
 
 **Theorem.** Bob wins this position without restrictions. Together with [the first reductions](lowstar.md) and the results for [313](final313.md), [314](final314.md), [317](leaf317.md), [334](tree334.md) and [337](path337.md), this gives a win for Bob in all of $R_3$.
 

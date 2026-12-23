@@ -1677,3 +1677,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### The third stage is complete
 
 [The final interruption 378](cross378.md) is answered by 78. A direct search on all eleven vertices stalled after 26 billion fixed calls in the initial high-center search. A short sequence of threshold commitments leaves the branch 47/58 68. Playing 89 and changing the pair withdrawn according to the next red moves works. The reviewer and another run checked 434 initial commitments, 1,080 later ones and 113 reductions to nine vertices. This finishes the third stage and the positive interruption with three positive leaves. At the second stage try 56 against an edge joining two fresh leaves, or a fresh blue spoke on a move from a positive leaf.
+
+### Projecting rows of score zero
+
+[Four possible defects](neutralfour.md) require both a positive and a negative row in the other part. An edge at a certain center and the reply there can be taken in either order while preserving both second-player strategies. Iterating exhausts this center. The adverse review and a new run both cleared the ten configurations, including the 131 reduced positions after a putative reply elsewhere. Next consider rows of opposite signs with all four neighbors.
