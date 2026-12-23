@@ -1749,3 +1749,9 @@ In [the position after 38](pressure38.md) there are three nonadjacent low vertic
 [Two links](diamond19.md) suffice for the diamond. Keep 36 and 37 after the 24 withdrawal. If one goes blue before the diamond there is already a reduced corner. If Alice completes all six corner edges, Bob can use both links in different ways to reach the earlier ten-vertex test. This also handles a game on fourteen with three holes and gives a bound of four outside nonpositive pairs on fifteen with up to four initial reds, or five of maximum degree two to four, or six of maximum degree four.
 
 Two independent reviews checked the strategy and the fifteen-vertex consequence. We clarified the exchange of 1 and 2 in the 04/05 case. Reruns checked the 66 prefixes and 21,824 histories on the four shapes, 4,374 further star states and a new ten-vertex test with 84,499,817 verified red choices. This closes both 78 and 89 in this branch of order nineteen. The next application to test is 46/12 67, using 24 before withdrawal with a score sum of minus six.
+
+### Completing the 14 reply branch in 213
+
+[The 25 branch](fork213.md) gave 741 ordinary and 1,052 flexible exits, 189 direct tests, 447,338 entries and 120,909 fixed replies. [The 16 branch](second213.md) gave 438 ordinary and 529 flexible exits, 36 direct tests, 42,174 entries and 74,870 fixed replies. Two red 18 positions remained.
+
+For [late 18](late213.md) and [immediate 18](end213.md), the extra withdrawal uses the lower bound of minus ten at every vertex of the eleven. Independent review and new runs checked 199 and 494 ordinary exits respectively, seven stronger withdrawals in each case, 17,424 and 1,832,097 entries and 13,569 and 284,514 fixed replies. This completes 13/9A 14/15 including prior splits. Next test 17 as the second red in this line.
