@@ -1909,3 +1909,5 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### Changing the losing policy at 14
 
 [Play 13 in place of 39](change14.md) after 14 following 38/49. The withdrawal of 0 and 6 after 39/16 keeps a single at 2. Adversarial review and the new local run confirmed 25 stages, 837 immediate commitments and 8,226,603 calls on nine vertices with 788,387 fixed replies. Together with 4A this leaves five first red choices after 49 up to symmetry, all meeting 3 or 5. Continue from 13, 34, 37, 39 and 3A.
+
+[The reply to 28](join27.md) also handles part of the 58 continuation. Review and a separate build checked 342 ordinary exits and 27 direct tests with 116,977 fixed replies. The remaining immediate moves after 24/25 are 26, 57 and 58. The last of these has a response covering all but 08, 26 and 57.
