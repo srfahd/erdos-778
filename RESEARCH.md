@@ -1915,3 +1915,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### Targeting a positive score
 
 [Changing the red demands](upperhall.md) to aim for four at a chosen vertex and minus four elsewhere shows that maximum deficiency two forces every initial score to be at most two. If the minimum is at least minus three, the vertices of score two must be independent. Adversarial review also checked the sharper version for minimum minus three, where Alice can hit all dangerous sets with one edge. Next try to combine these upper bounds with a direct attack on the deficient trees.
+
+### Cyclic boards with arbitrary zeros
+
+[The cyclic board lemma](cyclicboard.md) extends the small board test by keeping a cyclic side of each bridge. At maximum deficiency two it reduces the case of equal numbers of active vertices and rounds to two trees if the slacks are nonnegative. With negative slack a sole vertex or a cycle accompanied by an isolated negative slack in the demanded graph still needs attention. Adversarial review confirmed the induction and the link from a singleton outside the cyclic part. Next try to exclude these alternatives or play directly on the two trees.
