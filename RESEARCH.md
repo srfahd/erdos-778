@@ -1927,3 +1927,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### One blue choice left in B
 
 [In position B after 17](extra34.md), red 06 wins. The verifier added 1,792,159,308 visits and 7,129,256,738 subsequent blue choices to the earlier B13 and B15 counts. Independent review confirmed the executable logic, the 33 immediate blue options, and the cumulative verification log. B19 is now the sole blue opening left in B. Keep checking B19 and X23, which have no verified result yet.
+
+### Completing 27 after 13/9A
+
+[The 26 continuation](corner26.md), [15 and 17](other26.md), [57](last26.md) and [the final 57](final27.md) finish the 27/14 branch. A separate review checked the transfers and strong withdrawals. Fresh builds gave 356, 369, 194 and 260 ordinary exits, with 119,052, 20,235, 58,827 and 88,821 fixed replies respectively. Next address the red moves 19, 29, 34, 37, 39, 45, 47, 49, 78 and 79.
