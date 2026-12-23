@@ -2,7 +2,7 @@
 
 Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
-Consider [Erdős 778(iii)](https://www.erdosproblems.com/778). The [three-vertex transfer](degree.md) uses a strict first-player victory for Blue on an order-$m$ core. Write all scores as red degree minus blue degree. A row is the three edges joining one core vertex to the three exterior vertices. The exterior game includes all rows and the three edges within the exterior.
+Consider [Erdős 778(iii)](https://www.erdosproblems.com/778). The [three-vertex transfer](degree.md) uses a strict first-player victory for Blue on a core of order $m$. Write all scores as red degree minus blue degree. A row is the three edges joining one core vertex to the three exterior vertices. The exterior game includes all rows and the three edges within the exterior.
 
 A strict core win gives a maximum plus minimum of at most $-2$ there. For odd $m$ its minimum is at most $-2$. If every row has score at most one, the core comparison therefore remains nonpositive and some core score is at most $-1$. Write $H,L$ for the largest and smallest final exterior scores. It suffices that
 ```math

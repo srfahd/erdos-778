@@ -1525,3 +1525,7 @@ The independent verification traversal [after X18](extra34.md) completed in 18,7
 ### Allowing the exterior comparison to depend on the play
 
 The initial minimax experiments on the three positions in the density proof failed to give a uniform comparison even at small odd sizes. [The direct obstructions and the 130 reduced positions](variable.md) now cover every odd size from seven and every early choice leaving a single blue and no red in the core. The reviewer checked the opening matching, projection, parity and search. We reproduced counts 5, 30, 25, 58 and 12 on odd boards of sizes one through nine. This rules out the exterior-only target tested here. A more promising direction is to use the extra information about which core vertices have a negative row when the core strategy is chosen, or to change which edge of the core is being simulated.
+
+### Uniqueness after X18
+
+[The missing converse in X](extra34.md) passed both readers and independent review. An initial stream excluded all but 28, 38 and 48. A deeper search closed 38 and its image 48. The new combined stream in five.txt checks every first red choice except 28. It has 7,791,387 bytes after decompression, 1,705 open and 447,175 fixed entries. An independent reviewer enumerated the 33 replies directly in addition to the checks in branches.py. The two readers agree on 2,069 replies before commitment and 7,787,613 fixed replies. The next question in X is whether Bob can succeed by staying away from the links to 6 and 8.

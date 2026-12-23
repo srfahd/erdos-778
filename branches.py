@@ -89,7 +89,7 @@ def main(work):
     missing5 = 0
     missing = 0
     assert gaps[X + ("16",)] == {"26"} and gaps[X + ("26",)] == {"16"}
-    assert gaps[X + ("28",)] == {"18"}
+    assert gaps[X + ("28",)] == {"18"} and gaps[X + ("18",)] == {"28"}
     # If Bob enters both pairs at X and Alice takes the other edge of
     # each, the resulting position is one of two known red wins.
     targets = [board(A + ("18", "28")), board(A + ("28", "18"))]

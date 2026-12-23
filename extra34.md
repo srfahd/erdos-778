@@ -4,7 +4,7 @@ Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
 Use [the positions and rules for T](responses.md). The following results concern a specific earlier approach to [Erdős 778(iii)](https://www.erdosproblems.com/778). The [proof for sixteen](win16.md) works independently of these outcomes.
 
-**In X after blue 28, red 18 is the unique winning reply.** The positive strategy for Alice passed a separate verifying traversal over 5,058,964,989 blue moves counting repeated visits. For the other 33 choices the [x28 stream](five.txt) proves a Bob win. After 18, Alice wins by taking 28. The traversal verified 6,046,138,540 visits and 29,265,562,244 blue choices. This last assertion does not imply uniqueness. In total four blue moves in X are excluded, namely 16, 26, 28 and 18.
+**In X after blue 28, red 18 is the unique winning reply.** The positive strategy for Alice passed a separate verifying traversal over 5,058,964,989 blue moves counting repeated visits. For the other 33 choices the [x28 stream](five.txt) proves a Bob win. **After 18 in X, Alice wins uniquely by taking 28.** The traversal verified 6,046,138,540 visits and 29,265,562,244 blue choices. The [x18 certificate](certificates/five/x18.xz) excludes the other 33 moves, with 2,069 replies before commitment and 7,787,613 after commitment. Both readers check the exclusion. In total four blue moves in X are excluded, namely 16, 26, 28 and 18.
 
 In B, after any of **03, 04, 05, 06, 07, 08, 09** Alice wins with 18. After **23 or 24** she wins with 13 or 14 respectively. The swap of 3 and 4 preserves scores and available edges in B. It gives the results for 04 and 24 from those for 03 and 23. After 25, 27 and 29 the winning red replies used here are respectively 15, 17 and 18.
 
