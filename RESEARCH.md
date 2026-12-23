@@ -1207,3 +1207,11 @@ After 17/57 either 48 or 58 permits [29 with two pending links](linkmark.md#the-
 ### Avoiding the last marked triangle
 
 [Answer 48 by 68 and 58 by 78](reply48.md). Both replies reset vertex 8 after the withdrawals of 46 and 57. This leaves 86 red choices of five types. For a first edge at 0 three continuations reach exactly earlier positions. The other cases use 35 new terminal rows and no new tests. The adversarial reader checked all five types, the three identities with earlier positions, and the small games without the negative-slack shortcut. Only two W10 uses survive anywhere in the proof for order eighteen. They are 19 and 49 after 27/78. Try alternatives before the 02 withdrawal.
+
+## 23 December 2026
+
+### Submission 9mmbud
+
+After the previous intake limit the form accepted [the combined submission](SUBMISSION20.md) as partial at 00:00 UTC. Receipt 9mmbud was confirmed by email. All 494 files of the [public snapshot](https://github.com/srfahd/erdos-778/tree/26c6a6126acb7cd43a7c8c93b5a145592af5a099) matched the local files, and the final changed tables ran again from the public archive. No mathematical verdict was implied. The earlier unaccepted draft has been marked superseded.
+
+The search for C after 18/13 ended at the working limit of 50 million stored positive states after more than 15.5 billion calls, with no conclusion. The 18/15 search continues. For the main problem, examine the two remaining lines at eighteen, including an alternate reply to 27. In the general single-hub problem try a final comparison when the hub threatens a last fixed edge.

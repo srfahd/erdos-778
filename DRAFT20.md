@@ -1,6 +1,6 @@
 # A single sufficient game on ten and one repeated leaf in all odd orders
 
-This is a **pending draft**, not an acknowledgement. On 22 December 2026 the form reported its daily intake cap and did not accept the attempt. The public mathematical snapshot is [42f331d](https://github.com/srfahd/erdos-778/tree/42f331dc17ae493ce621855af72a43cd71c5e787). The last acknowledged submission remains [qgwv5g](SUBMISSION19.md).
+**Superseded by [the acknowledged submission 9mmbud](SUBMISSION20.md)**, which also includes later results. On 22 December 2026 the form reported its daily intake cap and did not accept the attempt. The public mathematical snapshot is [42f331d](https://github.com/srfahd/erdos-778/tree/42f331dc17ae493ce621855af72a43cd71c5e787). The previous acknowledged submission was [qgwv5g](SUBMISSION19.md).
 
 ## Proposed links
 
