@@ -1885,3 +1885,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### Exact obstruction in the local incidence game
 
 [The smallest deficient set](tightpath.md) gives a complete test for meeting demands as the second player when the maximum deficiency is one and slacks are nonnegative. It is necessary and sufficient that this set contain a cycle. Looking only for paths between zero-slack vertices misses branching trees. Adversarial review confirmed both alternatives and the bridge induction. Direct minimax confirmed 638 boards with a cycle and 1,235 with an obstructing tree through order four, allowing up to two singles at each vertex. Next use the criterion to handle several zero slacks under deficiency two.
+
+### Four missing assignments, first range
+
+[The minimal board of deficiency two](secondboard.md) allows a saving against either starting order for positive slacks. [The resulting classification](fourabove.md) now covers maximum four when the number of active vertices is at least the number of rounds and all initial scores are at least minus one. The proof passed independent adversarial review. The case with one fewer vertex than rounds requires a stronger counting argument with one unassigned move.
