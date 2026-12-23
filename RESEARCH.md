@@ -1647,3 +1647,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### One missing assignment
 
 [Deficiency one is impossible when all initial scores are at least minus one](onefailure.md). Start with an edge inside the smallest deficient set. This eliminates the deficiency and leaves every tight set disjoint from both ends. If a second saving is needed, the tight sets threatened by the blue response have a common tight intersection meeting that response. The independent reviewer checked this argument and the exceptional four-vertex shape. Next consider two missing assignments, or vertices with initial score minus two. The [regular-graph degree game](https://arxiv.org/abs/2608.11007) has separate degree targets for the players. Its minimum-degree guarantee alone does not give the comparison required here.
+
+### Shortening the residual graph
+
+[Contraction of two neighbors](contraction.md) uses both second-player strategies on the graph after omitting pairs. A smallest exception cannot have two neighbors of the same vertex both with all possible scores between minus two and two. There is also at most one edge with both ends of this type. The independent reviewer checked the projection and the return from a smaller two-center graph. Examine configurations with no contractible vertices.
