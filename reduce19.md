@@ -10,7 +10,7 @@ For [Erdős 778(iii)](https://www.erdosproblems.com/778) use the [signed game](w
 ```
 Now add the red edge **13**, including its score at both endpoints. Bob moves next. The hypothesis permits arbitrary subsequent play.
 
-This is a sufficient condition. Failure here would leave other choices earlier in the game. For [13](split19.md) use the withdrawal of 9 and A where possible. The [17 case](stage215.md) is settled. The third position in the original reduction, with 9A in red, is [settled](line46.md).
+**The hypothesis is now proved.** See [the full strategy](win19.md) including [29](red29.md) and [78](first78.md). For [13](split19.md) use the withdrawal of 9 and A where possible. The [17 case](stage215.md) is settled. The third position in the original reduction, with 9A in red, is [settled](line46.md).
 
 ## Why this position suffices for the auxiliary games
 

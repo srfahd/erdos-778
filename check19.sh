@@ -49,7 +49,7 @@ stage213(){
     run sym78 close78 last59 first78
 }
 tables(){
-    for file in reduce19 linked19 answer67 diamond19 oneround holes19 fiveholes \
+    for file in reduce19 verifyfull19 linked19 answer67 diamond19 oneround holes19 fiveholes \
         three15 lean27 pendingq
     do
         echo "Checking $file"

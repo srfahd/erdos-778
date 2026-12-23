@@ -2,7 +2,7 @@
 
 Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
-Use the [signed game](win18.md#1-scores) for [Erdős 778(iii)](https://www.erdosproblems.com/778). The result below closes the remaining [78 branch after 24](holes19.md#the-move-24-on-nineteen). It does not settle all of order nineteen.
+Use the [signed game](win18.md#1-scores) for [Erdős 778(iii)](https://www.erdosproblems.com/778). The result below closes the remaining [78 branch after 24](holes19.md#the-move-24-on-nineteen). For the rest of the proof see [order nineteen](win19.md).
 
 ## A game on fourteen
 

@@ -4,6 +4,8 @@ Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
 This is a continuation of the [nine-vertex reductions](preload.md) for [Erdős 778(iii)](https://www.erdosproblems.com/778). The 17 outstanding moves in three of those roots lead to two positions on eleven vertices. Bob moves next. There is a center of score four, $k$ positive leaves of score one, $k$ negative leaves of score minus one and $10-2k$ fresh leaves of score zero. The only occupied edges are the spokes to the positive and negative leaves. Call this $U_k$. Here $k=1$ or $2$ initially.
 
+Both interruptions below now have [complete responses](win19.md).
+
 **Reduction.** Bob has a winning continuation from $U_4$ and $U_5$. From each earlier $U_k$ one policy covers all replies except a specific interruption at stage two or three. In particular a win for Bob in the following two games would suffice for all five roots $U_k$.
 
 * On eleven vertices take a center of score three, $k$ positive and $k+1$ negative leaves as above, with the remaining $9-2k$ leaves fresh. All spokes to nonfresh leaves are occupied. Preplay one red edge joining two positive leaves, raising each to two. Bob moves next. The two games have $k=2,3$.

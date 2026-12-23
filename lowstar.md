@@ -4,7 +4,9 @@ Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
 Use the [signed game](win17.md) for [Erdős 778(iii)](https://www.erdosproblems.com/778). The [one-round reduction](oneround.md) leads to $U_1$. The [high-center argument](high17.md) leaves two interruptions joining positive leaves, at $k=2,3$ on eleven vertices.
 
-**Partial result.** Respond to such an interruption with a fresh blue spoke. The center now has score two. Call this $R_k$. There are $k$ positive leaves, $k+2$ negative leaves and $8-2k$ fresh leaves. Each positive or negative leaf has its spoke occupied, contributing one or minus one respectively. The only other occupied edge is the red edge joining two positives, giving those two score two.
+[The full strategy](win19.md) now answers all interruptions below.
+
+**Initial reduction.** Respond to such an interruption with a fresh blue spoke. The center now has score two. Call this $R_k$. There are $k$ positive leaves, $k+2$ negative leaves and $8-2k$ fresh leaves. Each positive or negative leaf has its spoke occupied, contributing one or minus one respectively. The only other occupied edge is the red edge joining two positives, giving those two score two.
 
 In $R_2$ this covers 22 of 48 next red moves and reduces four others to $R_3$. In $R_3$ it covers 22 of 46. No restriction is needed on later play after a covered move.
 
