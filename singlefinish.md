@@ -204,9 +204,9 @@ Indeed one can choose the side containing the zero if present,
 and an endpoint of positive slack or internal degree at least
 two allows an internal reply on that side. In the pendant case
 take a single at $z$ and pair off its other remaining incidences.
-The residual board on $Y\setminus\{z\}$ is minimal of deficiency
+The residual board on $`Y\setminus\{z\}`$ is minimal of deficiency
 one since each new deficiency on $X$ equals the previous one
-on $X\cup\{z\}$. All its slacks are now positive. In fact only
+on $`X\cup\{z\}`$. All its slacks are now positive. In fact only
 the neighbor on the last bridge suffered a decrease. That
 vertex was on neither $h$ nor $f$, as both met $z$ and the
 graph is simple.
