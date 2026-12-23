@@ -1387,3 +1387,7 @@ A [potential at multiple heights](heatrows.md) gives a bounded number of complet
 ### Three choices left in B
 
 [After blue 89 in B](extra34.md), red 18 wins. The full twenty-one checks reached 4,324,353,170 visits and 16,613,786,903 blue replies. A reviewer checked the completed traversal and totals. B15, B17 and B19 remain. The direct answer 79 to 89 after C 08 18 19 failed to yield a blue strategy after 2,459,094,287 calls. The red program pruned moves at the very next turn unless they covered a low score or touched a high one. Try removing that restriction here.
+
+### Why unrestricted mirroring fails
+
+[One internal interruption suffices against the fixed initial rule](mirrorlimit.md). Alice keeps one spoke free while taking two links at a common endpoint between pairs. By assigning these blocks and choosing the spoke signs she arranges a unique dominant pair and only then takes its internal edge. Even unrestricted Bob play from then on cannot save the comparison, both for the two-center strategy and for the odd-order single-center variant. A reviewer examined the minimum number of pairs, the singleton case, the response to a blue final spoke and both counts of the example generator. The script reproduced 32,936 and 270 first replies. The next step is to stop mirroring earlier, for instance by securing the internal edge of a uniquely dominant pair as the last links are taken.
