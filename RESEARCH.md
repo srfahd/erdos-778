@@ -1767,3 +1767,9 @@ For [late 18](late213.md) and [immediate 18](end213.md), the extra withdrawal us
 ### Positive full rows force at least eight unmatched triples
 
 [The new projection](tripledeficit.md) discards a positive full row and a negative triple together. If positive full rows are at least as numerous as negative ones and some are positive, this excludes two, four and six unmatched triples. The independent review and a repeat checked the six groups and gave 1,384 projected tests and 10,902,965 misses. Next try to leave additional negative full rows in the test.
+
+### Six red edges on fifteen
+
+[The three-center proof](three15.md) handles up to six initial red edges of maximum degree at most four on fifteen, giving a bound of four outside disjoint pairs of nonpositive sum. For seven red edges of maximum degree two with Bob next, the three games partition 29 shapes into 17, 10 and 2, using 74,004, 108,744 and 966,518 states respectively. Two reviewers checked the arguments. New runs reproduced these counts and the eleven-vertex test with 379,351,872 verified red choices and 16,696,170 misses.
+
+Consequently on seventeen with at most five initial red edges of maximum degree at most three we can take two untouched vertices after the next red move and apply the result. For 46/12 67/24 this works immediately if one of the other three links is answered with 26. The harder case has an additional red edge inside the seventeen. Next test three centers after one more fresh withdrawal, using the reduction at vertex 1.
