@@ -1725,3 +1725,7 @@ In [the position after 38](pressure38.md) there are three nonadjacent low vertic
 ### Matched triples without neutral rows of degree four
 
 [The five remaining center vectors](matched3.md) all fail if the degrees on the opposite side are two and three and the triples of each support balance in sign. The independent reviewer found a count of the second blue move that needed correcting. After correction both runs gave 14, 40 and 72 tests, 2,178 states of the three-column games and 1,826,527 states of the four other tests. Next combine the surviving rows with neutral degree-four rows.
+
+### Changing the first two blue replies in 213
+
+[After 13/9A 14/15](twored213.md), the remaining moves are 16, 19, 1A and 25, with 19 and 1A equivalent. The independent review and a new run reproduced 501 ordinary exits and 18 direct tests, with 942,221 entries and 411,297 fixed replies. This is separate from the 13/56 proof. Next try the branch 25.
