@@ -26,10 +26,10 @@ This works with Alice playing second for all 791 other sets. For the distinguish
 
 Run the [checker](minseven.cpp) with assertions enabled.
 
-~~~sh
+```sh
 work=$(mktemp -d)
 c++ -O3 -std=c++17 minseven.cpp -o "$work/check"
 "$work/check"
-~~~
+```
 
 The two floor tests use [the direct fixed recursion](replay15.cpp) and check 975,754 blue choices in total. The function `force` starts again from the original position and checks every reply for each proposed blue action, stopping when one action succeeds. It distinguishes the center from the seven leaves. Each cache key includes the remaining round count, all seven scores, the free spoke bits and the free graph. The cache is reset for each of the four prescribed openings. We obtained 2,838,765 calls and 174,467 stored positions over the four tests.
