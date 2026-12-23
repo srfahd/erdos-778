@@ -1587,3 +1587,7 @@ The [C table](after89.md) now includes the verified replies 07 to 78 and 36 to 1
 ### Changing the earlier answer to 46
 
 [The 46/27 line](endchain.md) closes 13 and 14 in 317. The reviewer and another run of the published code checked 368 ordinary exits, 243 final calculations and 81 transpositions with 585 more withdrawals and 1,494 direct continuations. The open line now begins 19/9A 1A. Test a new pair or an unrestricted eleven-vertex defense there, allowing the preceding splits.
+
+### Selective protection in II
+
+[Allowing triple red contributions on selected rows](criticalrows.md) gives an exact exterior test with at least one such permission. It proves the transfer in this continuation when at most $(m-3)/3$ core edges remain. The six-edge example rules out classifying all remaining cores by which of the two kinds of strict wins can be forced as first player. The independent reviewer found no remaining objections. A new run reproduced the 295 exterior comparisons, 2,040 checks of equality and the two lists of the example. Next exploit both colors in possible light outcomes to improve the bound on active vertices.
