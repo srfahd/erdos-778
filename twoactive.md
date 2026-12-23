@@ -1,4 +1,4 @@
-# Classification with at most twelve active edges
+# Classification with at most fourteen active edges
 
 Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
@@ -8,7 +8,7 @@ Consider any simple graph of $g>0$ free edges, with $g$ even. Each vertex $i$ ha
 ```
 It is heavy if $\min z\le-4$ and light otherwise. In a light win all scores are zero except one $-2$.
 
-**Theorem.** For $2\le g\le12$ the following two properties hold together exactly for the family below.
+**Theorem.** For $2\le g\le14$ the following two properties hold together exactly for the family below.
 
 1. Bob can force a strict win playing second.
 2. Bob cannot force a heavy win playing first.
@@ -26,7 +26,7 @@ Bob as second player splits the two edges at each noncenter on the side of size 
 
 Alice as second player pairs the edges separately at each center, leaving one at each when $r$ is odd. Pair the two leftovers together. She takes the mate of each blue edge. Each center finishes at least at minus two and every other vertex does too. This proves property 2.
 
-In [case II after the last ordinary spoke](criticalrows.md) of [Erdős 778(iii)](https://www.erdosproblems.com/778), assume the core order $m\ge11$ is three modulo four and Alice wins on $K_m$. **Bob wins this continuation whenever at most twelve core edges remain.** Indeed the case of zero is [already covered](lastv.md) and the remaining number is even. Bob has property 1. If property 2 fails, Bob starts in the core for a heavy win and splits the exterior pairs. Otherwise he uses the family strategy as second player in the core. In every heavy outcome the maximum and minimum are at the two centers. It suffices to protect their open positive rows. This works since there are at most two of them and $b+T\ge(m-3)/2>2$ in [the exterior criterion](criticalrows.md#an-exterior-criterion). If there are no permitted positive rows use [the earlier criterion](lastfight.md).
+In [case II after the last ordinary spoke](criticalrows.md) of [Erdős 778(iii)](https://www.erdosproblems.com/778), assume the core order $m\ge11$ is three modulo four and Alice wins on $K_m$. **Bob wins this continuation whenever at most fourteen core edges remain.** Indeed the case of zero is [already covered](lastv.md) and the remaining number is even. Bob has property 1. If property 2 fails, Bob starts in the core for a heavy win and splits the exterior pairs. Otherwise he uses the family strategy as second player in the core. In every heavy outcome the maximum and minimum are at the two centers. It suffices to protect their open positive rows. This works since there are at most two of them and $b+T\ge(m-3)/2>2$ in [the exterior criterion](criticalrows.md#an-exterior-criterion). If there are no permitted positive rows use [the earlier criterion](lastfight.md).
 
 ## Reducing to a finite list
 
@@ -48,7 +48,7 @@ Run with assertions enabled in the repository root.
 ```sh
 work=$(mktemp -d)
 c++ -O3 -std=c++17 twoactive.cpp -o "$work/check"
-for g in 2 4 6 8 10 12
+for g in 2 4 6 8 10 12 14
 do
     "$work/check" "$g"
 done
@@ -64,5 +64,6 @@ Read the last line at each size. Counts allow repeated isomorphism types. The th
 | 8 | 621 | 5,419 | 837 | 4 | 2 |
 | 10 | 8,443 | 173,157 | 19,080 | 34 | 1 |
 | 12 | 132,381 | 6,765,646 | 611,576 | 2,178 | 2 |
+| 14 | 2,327,669 | 314,701,630 | 24,570,499 | 141,376 | 1 |
 
 Whether the necessity holds for arbitrarily many free edges remains open here.
