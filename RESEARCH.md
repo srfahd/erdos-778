@@ -1895,3 +1895,5 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### Two trees in the remaining two-unit case
 
 [The two-tree reduction](twotrees.md) requires no score bound. When there are more active vertices than rounds, any opening inside the smallest maximum set that meets all deficient sets would give a pairing. This forces the two-center case or contradicts the available degrees. The remaining set is a singleton or splits into two parts. A cyclic part would allow an extra saving unless paired with a singleton, where the singleton forces the defect instead. Adversarial review confirmed the projection and bridge steps. Next consider two tree components or a single vertex of slack minus two.
+
+[The last two replies](round27.md) settle 15/26, including the earlier splits. The verified counts are 593 ordinary exits, 22 direct and two strong tests with 19,129 fixed replies. The proof passed adversarial review. This leaves 26, 28, 57 and 58 in the same branch.
