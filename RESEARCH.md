@@ -1721,3 +1721,7 @@ In [the position after 38](pressure38.md) there are three nonadjacent low vertic
 ### Two further exclusions in X
 
 [The answer 18](extra34.md) works after 07 and 09. The new checking traversal covered 504,983,079 visits and 2,270,675,004 blue choices. A separate review checked the log and the two independent swaps. Next test 23.
+
+### Matched triples without neutral rows of degree four
+
+[The five remaining center vectors](matched3.md) all fail if the degrees on the opposite side are two and three and the triples of each support balance in sign. The independent reviewer found a count of the second blue move that needed correcting. After correction both runs gave 14, 40 and 72 tests, 2,178 states of the three-column games and 1,826,527 states of the four other tests. Next combine the surviving rows with neutral degree-four rows.
