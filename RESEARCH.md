@@ -1493,3 +1493,7 @@ Two independent reconstructions checked the local minimax. A separate review of 
 ### Case 334 settled
 
 [The flexible withdrawal proof](tree334.md) handles the last two red moves after 34/9A in the third star stage. A direct eleven-vertex search after 23/35 25/26 was still open at 1.4 billion calls. Delaying withdrawal through branching combinations and calculating on eleven only on one line worked. This one line also passed a different search with 1,413,731 calls. An independent reviewer reconstructed all 56 tables and counted 667, 879, 122 and 16 withdrawals retaining zero, one, two and three singles. Verification from this repository passed with 1,684 withdrawals and one direct continuation, 11,616,714 cache entries, 105,908,848 calls and 323,389 fixed replies. The earlier 42-move check still gave the same counts after parameterizing its board size. Next try the other red choices in this stage including 337.
+
+### Four more exclusions after 89
+
+The audited responses in [the C table](after89.md) now include 27 to 37, 28 to 17, 29 to 09 and 13 to 79. The combined verification logs for 17 direct cases give 385,560,028 visits and 1,391,261,914 blue replies. Including 67 and 79 gives 19 of 31. Twelve choices remain to test, including 45 and 14.
