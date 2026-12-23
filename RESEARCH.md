@@ -1881,3 +1881,7 @@ After C 08 18 13 [the red move 89 wins](after89.md#one-round-earlier). The separ
 ### The long path through 4A
 
 On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A. All but 69 lose to a direct reply. After 69, play 0A to withdraw 6 and A. Adversarial review and a separate local build checked 34 victories for Alice, 33 for Bob and the last position in 2,082,959 calls. This closes the path, leaving the long path through 14 in need of a different blue response and sixteen shorter continuations to investigate.
+
+### Exact obstruction in the local incidence game
+
+[The smallest deficient set](tightpath.md) gives a complete test for meeting demands as the second player when the maximum deficiency is one and slacks are nonnegative. It is necessary and sufficient that this set contain a cycle. Looking only for paths between zero-slack vertices misses branching trees. Adversarial review confirmed both alternatives and the bridge induction. Direct minimax confirmed 638 boards with a cycle and 1,235 with an obstructing tree through order four, allowing up to two singles at each vertex. Next use the criterion to handle several zero slacks under deficiency two.
