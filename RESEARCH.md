@@ -1583,3 +1583,7 @@ The [C table](after89.md) now includes the verified replies 07 to 78 and 36 to 1
 ### Transfer from 14 in 317
 
 [Replacing the next reply after 14](second317.md) reduces all its remaining cases to the continuation already identified after 13. The independent review and a further production run checked the 277 ordinary exits and 108 last calculations, with 4,456,438 calls and 458,777 fixed replies. Reconsider the earlier answer to 46.
+
+### Changing the earlier answer to 46
+
+[The 46/27 line](endchain.md) closes 13 and 14 in 317. The reviewer and another run of the published code checked 368 ordinary exits, 243 final calculations and 81 transpositions with 585 more withdrawals and 1,494 direct continuations. The open line now begins 19/9A 1A. Test a new pair or an unrestricted eleven-vertex defense there, allowing the preceding splits.
