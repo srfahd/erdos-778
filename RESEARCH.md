@@ -1763,3 +1763,7 @@ For [late 18](late213.md) and [immediate 18](end213.md), the extra withdrawal us
 ### A reduction anywhere on ten
 
 [One reduction](reduced10.md) suffices with five holes of maximum degree at most three. For a corner of the diamond split a diagonal with a spoke. For an outside vertex the direct test and a repeat on the new driver gave 210,005,385 verified red choices and 9,327,347 misses. The independent reviewer checked all corner maps, input slacks, board representation and dependencies. Next try to preserve such a reduction by delaying some spoke splits in the 67 branch.
+
+### Positive full rows force at least eight unmatched triples
+
+[The new projection](tripledeficit.md) discards a positive full row and a negative triple together. If positive full rows are at least as numerous as negative ones and some are positive, this excludes two, four and six unmatched triples. The independent review and a repeat checked the six groups and gave 1,384 projected tests and 10,902,965 misses. Next try to leave additional negative full rows in the test.
