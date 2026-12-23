@@ -51,6 +51,8 @@ A [short path argument](positivepaths.md) works through deficiency eight when al
 
 At deficiency two with nonnegative slacks, [three successive cuts](pathseven.md) also constrain positive paths of length up to seven even in the presence of zero slacks. With two deficient trees, [the exterior must have at least six edges](outsidepair.md). Alice must be able to force a maximum of at least four as second player on the adjusted exterior, while keeping the sum of extremes nonnegative. [The resulting blue demands](outsideblue.md) have deficiency at least two. [Extra slack on exterior vertices](outsidepeaks.md) also bounds their total positive score from below.
 
+With the [extra slack hypothesis](outsidepeaks.md), equality at total positive score three forces [three exterior vertices of score one](peaklinks.md), each with exactly one neighbor in the two trees. They must be [independent](peakfree.md), and each two must have [a common neighbor](peaknear.md) in the exterior. A [unique common neighbor](peakunique.md) forces an induced configuration with four edges on four to six additional vertices. The proofs use [local incidence bounds](fourlocal.md) and [separation of small slacks](isolow.md).
+
 ## Reproducing the checks
 
 [Cutting the trees](cuttrees.md) also gives a [local strategy with one zero and extra slack](secondzero.md). [Counterexamples for local boards](limitboard.md) show why increasing the deficiency or permitting another zero slack can invalidate the strategy. Run `python3 -B limitboard.py` for the finite examples.
