@@ -1,6 +1,8 @@
 # General strategies and a lower bound for pair commitments
 
-Erdős Problem a Day acknowledged receipt under **9mr3hg** on 23 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/9mr3hg) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [9mr3hg](https://erdosproblemaday.com/submission/9mr3hg) on 23 December 2026.
+
+**Review of 23 December** · PARTIAL. The short checks passed. The general arguments were not audited. [A later bound](SUBMISSION23.md) improves the delay result. See the [priority note](SUBMISSION28.md) about the independent Lean proof of separation by three.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

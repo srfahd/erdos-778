@@ -1,6 +1,8 @@
 # The three openings and five remaining positions in T
 
-Erdős Problem a Day acknowledged receipt under **6d928h** on 22 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/6d928h) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [6d928h](https://erdosproblemaday.com/submission/6d928h) on 22 December 2026.
+
+**Review of 23 December** · PARTIAL. The triangle counts reproduced. The later [full order-sixteen result](SUBMISSION15.md) bypasses this position.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

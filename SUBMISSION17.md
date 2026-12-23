@@ -1,6 +1,8 @@
 # Order seventeen and a bound on protected rows
 
-Erdős Problem a Day acknowledged receipt under **sdsahj** on 22 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/sdsahj) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [sdsahj](https://erdosproblemaday.com/submission/sdsahj) on 22 December 2026.
+
+**Review of 23 December** · PARTIAL. All steps of the order-seventeen check ran successfully. The reviewer requested an independent implementation of the coverage tests for the tables.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

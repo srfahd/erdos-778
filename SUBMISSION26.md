@@ -1,6 +1,8 @@
 # Bounds during play and the gap of five
 
-Erdős Problem a Day acknowledged receipt under **4xv7mx** on 23 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/4xv7mx) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [4xv7mx](https://erdosproblemaday.com/submission/4xv7mx) on 23 December 2026.
+
+**Review of 23 December** · PARTIAL. The reviewer confirmed the lower bound $T^{1/4}/16$ at a prescribed time and reproduced three scripts. The upper, simultaneous and delay bounds and the five-vertex transfer remain outside this verdict.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

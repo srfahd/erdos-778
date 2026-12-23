@@ -1,6 +1,8 @@
 # Complete strategies on eighteen and nineteen vertices
 
-Erdős Problem a Day acknowledged receipt under **yajjvd** on 23 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/yajjvd) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [yajjvd](https://erdosproblemaday.com/submission/yajjvd) on 23 December 2026.
+
+**Review of 23 December** · PARTIAL. The checks reproduced with Clang and libc++. The reviewer identified eight programs that aborted with GCC 13 and libstdc++ and left coverage for further review.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

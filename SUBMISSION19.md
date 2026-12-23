@@ -1,6 +1,8 @@
 # Disjoint interruptions at all orders and sharp limits of a core comparison
 
-Erdős Problem a Day acknowledged receipt under **qgwv5g** on 22 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/qgwv5g) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [qgwv5g](https://erdosproblemaday.com/submission/qgwv5g) on 22 December 2026.
+
+**Review of 23 December** · PARTIAL. The invariant checks and the odd-order three-interruption search passed. The general involution argument was not audited.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

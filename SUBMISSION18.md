@@ -1,6 +1,8 @@
 # Three interruptions, two centers and the equality case
 
-Erdős Problem a Day acknowledged receipt under **fnhuu5** on 22 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/fnhuu5) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [fnhuu5](https://erdosproblemaday.com/submission/fnhuu5) on 22 December 2026.
+
+**Review of 23 December** · PARTIAL. The listed checks passed and the reviewer read the one-interruption proof. Other all-orders arguments were not fully audited.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

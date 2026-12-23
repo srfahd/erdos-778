@@ -1,6 +1,8 @@
 # Alternative openings for order seventeen and general restrictions on transfers
 
-Erdős Problem a Day acknowledged receipt under **adx9bq** on 22 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/adx9bq) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [adx9bq](https://erdosproblemaday.com/submission/adx9bq) on 22 December 2026.
+
+**Review of 23 December** · PARTIAL. The auxiliary checks passed. This reduction was superseded by the [full order-seventeen result](SUBMISSION17.md).
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

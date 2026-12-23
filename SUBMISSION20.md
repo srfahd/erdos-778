@@ -1,6 +1,8 @@
 # A repeated leaf and two remaining lines at eighteen
 
-Erdős Problem a Day acknowledged receipt under **9mmbud** on 23 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/9mmbud) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [9mmbud](https://erdosproblemaday.com/submission/9mmbud) on 23 December 2026.
+
+**Review of 23 December** · PARTIAL. The one-repeat and order-eighteen table scripts passed. The interruption proofs were not fully reviewed. See the [later result](SUBMISSION21.md) for eighteen.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

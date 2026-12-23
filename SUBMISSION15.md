@@ -1,6 +1,8 @@
 # Unconditional win on sixteen vertices and sharp star bounds
 
-Erdős Problem a Day acknowledged receipt under **bqfyx6** on 22 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/bqfyx6) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [bqfyx6](https://erdosproblemaday.com/submission/bqfyx6) on 22 December 2026.
+
+**Review of 23 December** · VERIFIED. The reviewer checked the reduction, the enumeration, the main reader and all groups of `sh check16.sh win`. The two readers rejected truncation, appended data and two tested byte changes in the Q certificate. A further change was accepted with the same counts, consistent with an equivalent choice. The Linux linker issue in the auxiliary `redT.cpp` is separate from the order-sixteen proof.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

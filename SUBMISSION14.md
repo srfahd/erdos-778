@@ -1,6 +1,8 @@
 # Adaptive thresholds and exterior strategies for Erdős 778(iii)
 
-Erdős Problem a Day acknowledged receipt under **rzs7rf** on 22 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/rzs7rf) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [rzs7rf](https://erdosproblemaday.com/submission/rzs7rf) on 22 December 2026.
+
+**Review of 23 December** · PARTIAL. The streams check reproduced. The converse was not audited. See the [subsequent order-sixteen result](SUBMISSION15.md).
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 
