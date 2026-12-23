@@ -1991,3 +1991,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 [On each deficient tree](dualforest.md) Bob playing first can force a vertex of score minus four while keeping all scores at most two. The proof maintains disjoint lists and two untouched components. This puts a second necessary test on the complement, including the case of one common neighbor. Adversarial review checked the induction and the strategy on disjoint boards. Next investigate the reversed attack from vertices scoring two.
 
 The [grouped checks for nineteen](check19.sh) now include the link, hole and earlier tables. All `tables` tests succeeded. During an initial run the file was extended between the last check of `stage215` and shell exit, so the shell then read a fragment of the new text as a command. Rerunning from a fixed copy.
+
+[Reversing the attack](dualattack.md) at a tree of scores three minus internal degree forces a test after every cut. With minimum at least minus three and deficiency at most two, vertices scoring two in the positive subgraph have distance at least the girth minus two, doubled if the minimum is at least minus two. The proof passed independent review. This approach still has to handle short cycles and boards with only one high vertex.
+
+The third-stage and fresh-leaf checks in `check19.sh` completed successfully. The [29 group](red29.md) goes through ordinary withdrawals at nine vertices, stronger withdrawals with a separate sum constraint and thresholds on eleven.

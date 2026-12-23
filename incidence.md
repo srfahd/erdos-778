@@ -47,7 +47,7 @@ At deficiency six [the count for several boards](counttasks.md) and [the fourth 
 
 [Changing the demands](upperhall.md) bounds all initial scores by two. With minimum at least minus three, the vertices of score two are independent. The smallest set attaining maximum deficiency among the demanded vertices is either a single vertex of slack minus two or two disjoint trees. This holds both when [there are more vertices than rounds](twotrees.md) and when [the counts agree](cyclicboard.md), by [excluding an isolated demand next to a cyclic board](lonelycycle.md). Each tree vertex has slack equal to its degree in that tree minus one, including for a one-vertex tree. [Attacking either tree](dualforest.md) imposes Hall inequalities within the tree and violations on its complement. These are necessary conditions only.
 
-A [short path argument](positivepaths.md) works through deficiency eight when all slacks are positive. Initial scores are then at most two and any two vertices with that score are at distance at least four in the positive subgraph.
+A [short path argument](positivepaths.md) works through deficiency eight when all slacks are positive. Initial scores are then at most two and any two vertices with that score are at distance at least four in the positive subgraph. For deficiency at most two and initial scores at least minus three, [the reversed tree attack](dualattack.md) gives a distance bound in terms of the girth.
 
 ## Reproducing the checks
 
