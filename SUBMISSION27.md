@@ -1,6 +1,8 @@
 # Projecting the comparison and reversing the compulsory move
 
-Erdős Problem a Day acknowledged receipt under **yjdak6** on 23 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/yjdak6) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [yjdak6](https://erdosproblemaday.com/submission/yjdak6) on 23 December 2026.
+
+**Review of 23 December** · PARTIAL. The reviewer checked finite results and left the analytic projection bounds unverified.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

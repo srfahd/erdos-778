@@ -1,6 +1,8 @@
 # Quadratic delay for adaptive commitments to small groups
 
-Erdős Problem a Day acknowledged receipt under **vqh3bh** on 23 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/vqh3bh) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [vqh3bh](https://erdosproblemaday.com/submission/vqh3bh) on 23 December 2026.
+
+**Review of 23 December** · VERIFIED for the three delay bounds as submitted, excluding the finite branches and side notes.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

@@ -20,6 +20,8 @@ Bob wins at every order greater than three, as predicted by
 [Cambie and Provoost](https://arxiv.org/abs/2505.03497),
 Conjecture 7.
 
+**Attribution.** The [review of this submission](https://erdosproblemaday.com/submission/c7w2e4) identifies [Alejandro Perez-Valseca's Lean proof](https://github.com/alejandroperezvalseca/erdos-778/blob/3edcb23958b9b50d3ae2adbf68756c5ac776e170/intervals/README.md) of the missing residue as an earlier submission on 23 December 2026. It builds on the earlier [three-quarter density argument](degree.md). The argument below is a separate proof. The reviewer reran the checks but did not verify the entire written argument.
+
 ## Proof
 
 The [earlier transfer](degree.md) proves the theorem unless

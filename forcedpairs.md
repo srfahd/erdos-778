@@ -371,3 +371,150 @@ does not decrease. This gives
 ```
 This proves both the threshold and the stated reduction
 of the test.
+
+## Bounding the remaining game in terms of the excess alone
+
+For **each proposed pairing**, the remaining test has an even
+smaller form. It can be decided by elementary checks followed,
+if necessary, by a game on at most
+```math
+                   3w\text{ vertices and }2w^2+w\text{ edges}.
+```
+This bound applies to the residual test itself, regardless of
+the number of fresh rows. It does not bound the number of
+candidate pairings.
+
+Use a vertex for each pair of labels and for each residual
+row. The score $s_x$ at such a vertex is its pair sum or
+its row score. A free edge joins its two corresponding
+vertices, allowing a loop within a label pair. A loop counts
+twice at its vertex. The goal for Bob is to finish with all
+scores nonpositive. We have
+```math
+           \sum_x s_x=2b,\qquad s_x\equiv\deg(x)\pmod2.
+```
+The first identity counts each previously colored outside
+edge twice. The parity follows from the even size of a row
+and the even sum of all initial degrees in a pair of labels.
+Removing entire fresh rows preserves both relations.
+
+**Cancel parallel edges in pairs**, including pairs of loops
+if present. This preserves the winner. Bob can extend a
+winning strategy on the smaller game by splitting the removed
+pairs. Conversely simulate his winning strategy on the larger
+game. Whenever it takes one of the removed edges respond with
+the other in the simulation. Thus it eventually plays in the
+smaller game whenever a reply there is required. After the
+smaller game finishes, any unused pairs can be played out
+with the simulated Alice ensuring at least one red edge per
+pair. On each pair still unused she answers a blue opening by
+its mate, moving freely otherwise. Any such contribution is
+nonnegative, so the scores on the smaller game must also be
+nonpositive. Both displayed relations persist after cancellation.
+
+On the resulting simple graph with possible loops, reject the
+pairing if any of the following necessary conditions fails.
+
+1. All scores are nonpositive. Indeed Alice can preserve any
+   one score by maximizing incidences there on each turn. In
+   particular $b\le0$.
+2. No edge has both ends among the vertices of score zero,
+   including a loop. After taking that edge Alice has at
+   least one positive score there even after a reply, since
+   no identical edge remains. She can then preserve it.
+3. For each negative vertex $x$, let $z_x$ count neighbors at
+   score zero and let $a_x$ be one if $x$ has a loop and zero
+   otherwise. Then
+   ```math
+                         z_x+a_x\le -s_x .
+   ```
+   Alice can take the edge from $x$ to each such neighbor in
+   turn. Bob has to respond at that neighbor, or Alice can
+   preserve its new positive score. By simplicity the response
+   misses $x$, and by the second condition it also misses every
+   other zero vertex. This gains $z_x$ at $x$. If a loop at
+   $x$ is present, take it next for a further net gain of at
+   least one. Again Alice can preserve what she has gained.
+
+4. No edge joins two vertices both of score $-1$ and both
+   carrying a loop. Alice would take that edge, leaving after
+   any reply one of the two vertices at zero with its loop
+   still available. Taking that loop gives a positive score
+   even after the next reply.
+
+There are at most $2w$ negative vertices, since the total
+deficit is $2w$. At most $2w$ edges meet the zero vertices by
+the second and third conditions. Every nonisolated zero vertex has
+degree at least two by parity, so at most $w$ of them remain
+after deleting isolated vertices. Edges between distinct
+negative vertices number at most $\binom{2w}{2}$. The edges
+to zero vertices and the loops together number at most $2w$,
+again by the third condition. Thus
+```math
+                    |E|\le 2w^2+w.
+```
+Now use ordinary minimax on the remaining graph. When $b=0$
+there is no remaining edge, recovering the
+[balanced criterion](exactpairs.md).
+
+
+### A core with exactly one more red edge
+
+When $b=-1$ the four checks are already sufficient. Delete
+isolated vertices of score zero. With a single negative vertex
+of score $-2$ only a possible loop there remains, which is safe.
+Otherwise there are two negative vertices $x,y$, both at $-1$.
+
+Any remaining zero vertex must be adjacent to both $x,y$.
+There can be only one such vertex, by the third condition,
+which also excludes both loops in this case. Parity excludes
+the edge $xy$, so Bob simply splits the two links.
+
+If no zero vertex remains, parity requires $xy$ and the
+fourth condition allows at most one loop. With no loop the
+only edge is safe, and with one loop Bob splits the two edges.
+Thus no game search is needed for either $b=0$ or $b=-1$
+once a pairing is proposed.
+
+### Two more red edges in the core
+
+For $b=-2$ one further round suffices. Apply the four checks
+above after cancellation and discard isolated zero vertices.
+If they pass, Bob wins precisely when for **every** red choice
+he has a blue reply after which the same four checks still
+pass. If there are fewer than two edges, test the final
+scores directly.
+
+We give a finite proof. Run the [enumerator](pairkernel.py)
+with Python 3.10 or later.
+
+```sh
+python3 -B pairkernel.py
+```
+
+Use deficits $-s_x$. The positive deficits form one of the
+five partitions of four. There are at most two nonisolated
+vertices with deficit zero, each with a nonempty even set
+of neighbors among the positive deficits. Enumerate these
+sets independently, then every subset of possible edges on
+the positive deficits, including loops. The preliminary
+check on the links alone uses only the bound on neighbors
+of deficit zero, which adding internal edges cannot repair.
+Check all four conditions and the parities of the degrees.
+Keep the lexicographically least sorted edge list under
+all permutations preserving deficits.
+
+On each representative compare unrestricted minimax with
+the one-round test. Both use a universal choice of red and
+an existential choice of blue. The former uses only final
+deficits to decide the game and has no pruning based on
+the four checks. The results agree on all cases.
+
+| Positive deficits | Representatives | Bob wins |
+| --- | ---: | ---: |
+| 4 | 2 | 2 |
+| 1,3 | 6 | 6 |
+| 2,2 | 7 | 7 |
+| 1,1,2 | 24 | 19 |
+| 1,1,1,1 | 30 | 15 |
+| Total | 69 | 49 |

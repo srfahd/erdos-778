@@ -1,6 +1,8 @@
 # Order twenty and commitments of arbitrary bounded size
 
-Erdős Problem a Day acknowledged receipt under **wv5a5f** on 23 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/wv5a5f) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [wv5a5f](https://erdosproblemaday.com/submission/wv5a5f) on 23 December 2026.
+
+**Review of 23 December** · PARTIAL. The reviewer ran part of the checks and read the reductions. Some long computations remain unverified externally.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 

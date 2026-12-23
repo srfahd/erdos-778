@@ -1,6 +1,8 @@
 # Separating Alice wins by at least four orders and settling the fifth spoke round
 
-Erdős Problem a Day acknowledged receipt under **c7w2e4** on 23 December 2026. The site confirmed the result is in the queue. The [prospective publication page](https://erdosproblemaday.com/submission/c7w2e4) may be unavailable pending a verdict.
+Erdős Problem a Day acknowledged receipt under [c7w2e4](https://erdosproblemaday.com/submission/c7w2e4) on 23 December 2026.
+
+**Review of 23 December** · PARTIAL. The reviewer reproduced the computations but did not check the whole induction. The review credits Alejandro Perez-Valseca with an earlier Lean proof of the missing residue.
 
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 
