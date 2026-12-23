@@ -1945,3 +1945,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 [The isolated demand argument](lonelycycle.md) excludes the remaining cyclic configuration at maximum deficiency two. The adversarial reader checked the restoration of exterior pairs and pointed out who opens the last suppressed pairs, now specified. With arbitrary scores, only the two trees or a singleton of slack minus two remain at this deficiency. Next try to force a positive extreme along paths in the dual demands.
 
 [Links to 7 and 8](outer213.md) leave exactly 19, 29 and 78 after 13/9A. [The 5A reply](nines49.md) covers both 13/59 and 34/59 after 38/49. After review, separate runs reproduced 411,558, 646,110 and 39,512 fixed replies. The 34/59 row has just 15 left.
+
+### One zero with additional slack
+
+[Cutting the tree obstructions](cuttrees.md) gives [a local strategy at deficiency two](secondzero.md) with one zero and at least two units of slack above one. The earlier examples show that neither smaller value suffices without more hypotheses. Both arguments received independent review. Next apply the cutting lemma directly to an opening at deficiency three.

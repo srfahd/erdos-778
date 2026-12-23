@@ -43,6 +43,6 @@ Here $d(V)=2r+2-2n$ on the active set. This explains why the final row only need
 
 ## Reproducing the checks
 
-[Counterexamples for local boards](limitboard.md) show why increasing the deficiency or permitting another zero slack can invalidate the strategy. Run `python3 -B limitboard.py` for the finite examples.
+[Cutting the trees](cuttrees.md) also gives a [local strategy with one zero and extra slack](secondzero.md). [Counterexamples for local boards](limitboard.md) show why increasing the deficiency or permitting another zero slack can invalidate the strategy. Run `python3 -B limitboard.py` for the finite examples.
 
 The proof of the incidence lemmas is combinatorial. Run `python3 -B hall_mini.py` and `python3 -B tightpath.py` with assertions enabled for independent small minimax tests. The graph enumeration used for the finite base cases has [separate C++ instructions](twoactive.md#exhaustion), as does [the five-vertex projection](projective.md#checking-at-most-five-retained-vertices).
