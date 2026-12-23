@@ -1395,3 +1395,7 @@ A [potential at multiple heights](heatrows.md) gives a bounded number of complet
 ### Leaving the mirror rule in time
 
 [Take the internal edge before closing the last orbit](premirror.md). For a unique leading pair Bob takes its internal edge and may need to split the remaining image with the internal edge at its other end. With two leaders he can take one internal edge on his next turn. This defeats all the preceding counterplays even with arbitrary later play. An earlier sufficient test allows links to remain and uses Hall's criterion. Independent review covered the odd-order single center as well as both parities with two centers, and the test reproduced 8,796 cases. Next consider the first internal interruption with several ordinary orbits not yet taken.
+
+### A triangle with three positive scores
+
+[Permuting just the triangle](tripcert.md) cannot give the required linked bound with two alternative payments and a single prescribed sign. Letting two further leaves enter the comparison gives four local certificates, two with the payment protected before the last spoke under the partner-orbit condition. A reviewer checked the obstruction, all four vectors and the assumptions needed for previous moves and protection. A red capture of an unprotected payment or additional occupied crossings at the five leaves still need separate treatment.
