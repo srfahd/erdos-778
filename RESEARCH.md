@@ -1509,3 +1509,7 @@ Blue 45 also loses to 17 in [the C table](after89.md). Across eighteen direct ch
 ### Matchings in the two local copies
 
 [The matching obstruction](linkmatching.md) is sharp for identical symmetric conflicts when the last promised spoke misses the marked pair. Pairing conflicts across their own copies and then the leftover moves also works when the two matchings differ. The reviewer checked the red strategy and the application of the three-type rule. A local failure leaves room for using actual turn order or for controlling one of the extrema of each play.
+
+### X after 18 and two more red wins in C
+
+The independent verification traversal [after X18](extra34.md) completed in 18,735 CPU seconds including search, with 29,265,562,244 blue choices. This fourth exclusion needs a separate proof because interchanging 1 and 2 does not preserve the position. We do not yet know whether 28 is forced. The [C table](after89.md) also excludes 46 via 36 and 47 via 17. A reviewer compared the instrumented sources and checked the commands, replies and verification counts. These two groups now give 427,821,375 visits and 1,553,521,530 blue choices in C. Nine replies in C remain after accounting for the two separate arguments.

@@ -4,7 +4,7 @@ Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
 Use [the positions and rules for T](responses.md). The following results concern a specific earlier approach to [Erdős 778(iii)](https://www.erdosproblems.com/778). The [proof for sixteen](win16.md) works independently of these outcomes.
 
-**In X after blue 28, red 18 is the unique winning reply.** The positive strategy for Alice passed a separate verifying traversal over 5,058,964,989 blue moves counting repeated visits. For the other 33 choices the [x28 stream](five.txt) proves a Bob win. In particular three blue moves in X have been ruled out. Alice must meet 16 with 26, 26 with 16, and 28 with 18.
+**In X after blue 28, red 18 is the unique winning reply.** The positive strategy for Alice passed a separate verifying traversal over 5,058,964,989 blue moves counting repeated visits. For the other 33 choices the [x28 stream](five.txt) proves a Bob win. After 18, Alice wins by taking 28. The traversal verified 6,046,138,540 visits and 29,265,562,244 blue choices. This last assertion does not imply uniqueness. In total four blue moves in X are excluded, namely 16, 26, 28 and 18.
 
 In B, after any of **03, 04, 05, 06, 07, 08, 09** Alice wins with 18. After **23 or 24** she wins with 13 or 14 respectively. The swap of 3 and 4 preserves scores and available edges in B. It gives the results for 04 and 24 from those for 03 and 23. After 25, 27 and 29 the winning red replies used here are respectively 15, 17 and 18.
 
@@ -20,6 +20,7 @@ The [verifier](redT.cpp) uses the [variable red thresholds](responses.md#1-adapt
 work=$(mktemp -d)
 c++ -O3 -std=c++17 redT.cpp -o "$work/red"
 "$work/red" X28
+"$work/red" X18
 "$work/red" B18
 "$work/red" B03 B05 B06 B07 B08 B09 B23 B25 B27 B29 B35 B36 B37 B38 B39 B58 B59 B67 B78 B79 B89
 "$work/red" B13
