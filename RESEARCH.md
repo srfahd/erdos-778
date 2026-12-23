@@ -1603,3 +1603,7 @@ The [C table](after89.md) now includes the verified replies 07 to 78 and 36 to 1
 ### The last blue move after 18/19 89 in C
 
 The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the final entry. In the checking traversal this added 117,718,346 visits and 416,726,650 blue moves. The two batches together reached 924,244,175 visits and 3,311,548,010 blue moves. The independent reviewer confirmed the correspondence with the published reader, both transfers, the 31 replies and the 28 direct tests a round earlier. The earlier failed blue search on 18/89 now has a red refutation by 13. After C 08 18 try the four remaining replies touching 1. The proof for the complete board on sixteen already avoids C.
+
+### The only simultaneous outcomes through twelve edges
+
+[The residual classification](twoactive.md) shows that a strict win as second player and failure to force a heavy win as first player occur together only on the indicated complete bipartite graphs for two through twelve free edges. This is a finite exhaustive argument. The two-center strategy itself works at every size. A separate agent audited the labeling, capacity encoding, both turn orders and the dummy isolate, and reproduced all six rows. At twelve edges 132,381 graphs with repetitions gave 611,576 capacity vectors passing both color tests, 2,178 second-player strict wins among them and two exceptions before quotienting by center exchange. Check fourteen and try to generalize via all possible locations of the negative entry in a light outcome.
