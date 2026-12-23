@@ -16,7 +16,7 @@ For any $1\le k\le t$, keep $k$ degree-three rows of each sign. Match the other 
 
 Use [projection by split pairs](contraction.md#removing-pairs) on the two second-player strategies. In each simulation the omitted pairs split between the colors. The scores of the centers and the retained rows are therefore exactly the reduced scores. Every omitted match has opposite final row scores. Degree-two rows always finish between minus two and two. The entire vector of omitted row scores lies between minus four and four.
 
-On the centers and retained rows, with minimum $a$ and maximum $b$, use this test for $h\in\{2,4,6\}$.
+On the centers and retained rows, with minimum $a$ and maximum $b$, use this test for $`h\in\{2,4,6\}`$.
 
 * Require $a+b\le-2$ and $a\le-h$.
 * If $a=-2$, require also that every retained row finishes at zero.
