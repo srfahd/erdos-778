@@ -45,7 +45,30 @@ stage213(){
     "$work/outer213" 47
     run box29 after29 red29
 }
+tables(){
+    for file in reduce19 linked19 answer67 diamond19 oneround holes19 fiveholes \
+        three15 lean27 pendingq
+    do
+        echo "Checking $file"
+        python3 -B "$file.py"
+    done
+}
+other(){
+    build pendingstar
+    gzip -dc certificates/split17/K401.gz > "$work/data"
+    "$work/pendingstar" "$work/data"
+    run early18 diamond19 holes19 six18 reduced10 links15
+    build fiveholes
+    "$work/fiveholes" 0112152324 0112153467 0104122435 0103122434 \
+        0112153446 0112344657 0112345678 0123456789
+}
+earlier(){
+    sh check17.sh win
+    sh check_preload.sh stored
+    sh check_stars17.sh
+    sh check18.sh ten
+}
 case "${1:-}" in
-    stage215|stage213|stage3|fresh) "$1" ;;
-    *) echo "Use stage215, stage213, stage3 or fresh" >&2; exit 2 ;;
+    stage215|stage213|stage3|fresh|tables|other|earlier) "$1" ;;
+    *) echo "Use stage215, stage213, stage3, fresh, tables, other or earlier" >&2; exit 2 ;;
 esac
