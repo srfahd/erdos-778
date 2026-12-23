@@ -1877,3 +1877,7 @@ The [complete two-strategy check](twoactive.md) finished at fourteen moves. The 
 ### One more reply in position C
 
 After C 08 18 13 [the red move 89 wins](after89.md#one-round-earlier). The separate replay with both red options enabled reached 625,286,931 visits and 2,294,213,394 blue replies. Independent review checked the source against the compiled variant and verified coverage of the 31 legal blue moves at the root. This leaves 14, 15 and 17 among the original 33 responses. The unconditional order-sixteen result avoids the position.
+
+### The long path through 4A
+
+On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A. All but 69 lose to a direct reply. After 69, play 0A to withdraw 6 and A. Adversarial review and a separate local build checked 34 victories for Alice, 33 for Bob and the last position in 2,082,959 calls. This closes the path, leaving the long path through 14 in need of a different blue response and sixteen shorter continuations to investigate.
