@@ -19,7 +19,7 @@ For a set $X$ of $m>0$ other vertices still requiring positive demand for the fl
 ```math
  Q(X)=d'(X)+\deg_X^{\rm free}(y),\qquad Q(\varnothing)=0.
 ```
-After taking $yz$ in red, the new deficiency on $X\cup\{y\}$ for the winning targets is at most $Q(X)$, improved by two if $z\in X$ and all vertices considered are still demanded. Indeed the target at $y$ alone had deficiency one and the red edge removes that unit. On $X$ alone the new deficiency is at most $d'(X)$.
+After taking $yz$ in red, the new deficiency on $`X\cup\{y\}`$ for the winning targets is at most $Q(X)$, improved by two if $z\in X$ and all vertices considered are still demanded. Indeed the target at $y$ alone had deficiency one and the red edge removes that unit. On $X$ alone the new deficiency is at most $d'(X)$.
 
 Thus if $d'(X)\le0$ and $Q(X)\le1$ for every $X$, Alice wins. For a positive maximum, take the free edge $yz$ into the smallest maximizer of $Q$. This hits every positive set by supermodularity, and such an edge exists by the bound on $d'$. Otherwise take any free edge at $y$. Apply Hall to the remaining targets.
 
@@ -48,11 +48,11 @@ If the maximum is two, let $C$ be a maximizing pair. Every positive set intersec
 
 Suppose a zero $u$ belongs to all three replies. It has no neighbor in $J$, so neither endpoint was hit by the last reply. While the latest blue move meets $u$, starting with $h_3$, play any remaining edge there in red. Such an edge exists since $u$ has even initial degree and an odd number of played edges there at each of these turns. Eventually a blue move misses $u$. It hits at most one endpoint of $J$, so choose the other as $y$ with score three.
 
-There were $z\ge3$ blue moves at $u$ and $z-2$ red moves there. For $X$ missing $u$, at most $e(X,\{u\})$ of these blue moves meet $X$, by simplicity, and
+There were $z\ge3$ blue moves at $u$ and $z-2$ red moves there. For $X$ missing $u$, at most $`e(X,\{u\})`$ of these blue moves meet $X$, by simplicity, and
 ```math
  d(X)+e(X,\{u\})=d(X\cup\{u\})\le2.
 ```
 Allowing for the last blue gives $d'(X)\le3-2m$ and $Q(X)\le3-m$, sufficient when $m\ge2$. For a singleton use $d(X)\le0$ and at most one link to $u$, giving $d'(X)\le0$ and $Q(X)\le1$.
 
-For $X$ containing $u$, the counted moves increase the deficiency by at most $z+1-(z-2)=3$. Thus $d'(X)\le d(X)-2m+3\le2-m$. Since $y$ misses $u$ this gives $Q(X)\le1$. For the singleton $u$ the last blue is irrelevant and $d'(\{u\})\le0$. The last attack again succeeds.
+For $X$ containing $u$, the counted moves increase the deficiency by at most $z+1-(z-2)=3$. Thus $d'(X)\le d(X)-2m+3\le2-m$. Since $y$ misses $u$ this gives $Q(X)\le1$. For the singleton $u$ the last blue is irrelevant and $`d'(\{u\})\le0`$. The last attack again succeeds.
 
