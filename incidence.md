@@ -39,7 +39,7 @@ Here $d(V)=2r+2-2n$ on the active set. This explains why the final row only need
 
 ## What remains at deficiency two
 
-[Changing the demands](upperhall.md) bounds all initial scores by two. With minimum at least minus three, the vertices of score two are independent. If the minimum is at least minus two, the smallest set attaining maximum deficiency must consist of two disjoint trees, both when [there are more vertices than rounds](twotrees.md) and when [the counts agree](cyclicboard.md). Each tree vertex has slack equal to its degree in that tree minus one. With lower scores, singleton components and a single vertex of slack minus two also require attention. These are necessary conditions only.
+[Changing the demands](upperhall.md) bounds all initial scores by two. With minimum at least minus three, the vertices of score two are independent. The smallest set attaining maximum deficiency among the demanded vertices is either a single vertex of slack minus two or two disjoint trees. This holds both when [there are more vertices than rounds](twotrees.md) and when [the counts agree](cyclicboard.md), by [excluding an isolated demand next to a cyclic board](lonelycycle.md). Each tree vertex has slack equal to its degree in that tree minus one, including for a one-vertex tree. These are necessary conditions only.
 
 ## Reproducing the checks
 

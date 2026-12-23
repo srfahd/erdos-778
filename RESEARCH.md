@@ -1939,3 +1939,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### An obstruction to extending the incidence lemma
 
 [Three families of local boards](limitboard.md) defeat a direct extension to deficiency two with a zero slack and to deficiency three with positive slacks. Review and a fresh minimax run checked the constructions through sixteen vertices, using separation for the joined examples. These do not settle the signed residual problem. The next local target is a positive result using the distribution of larger slacks.
+
+### Two trees or a single vertex
+
+[The isolated demand argument](lonelycycle.md) excludes the remaining cyclic configuration at maximum deficiency two. The adversarial reader checked the restoration of exterior pairs and pointed out who opens the last suppressed pairs, now specified. With arbitrary scores, only the two trees or a singleton of slack minus two remain at this deficiency. Next try to force a positive extreme along paths in the dual demands.
