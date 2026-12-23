@@ -1595,3 +1595,7 @@ The [C table](after89.md) now includes the verified replies 07 to 78 and 36 to 1
 ### A bound from playing first with a prescribed edge
 
 [The active-vertex argument](criticaltime.md) improves the bound in II to $(m-3)/2+T$ free core edges. The simulated coloring is exact on this even board, so avoiding a heavy win does not need to be monotone. The independent reviewer also found the active-vertex count and the obstruction at equality. Test which residual graphs can pass both strategy conditions.
+
+### End of case 317
+
+[The 1A/14 strategy](leaf317.md) now covers the remaining continuation of 317. A second agent and the production run agreed on all 954 table entries, 120 internal exits and 30 further withdrawals. Of the 932 ordinary withdrawals in the table, 914 grant one interior edge. The checks use 32,453,498 calls and 255,141 fixed replies. This resolves the third of the nine types from the 11-vertex game. Next try 314 and 313.
