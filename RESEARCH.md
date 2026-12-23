@@ -1849,3 +1849,7 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 ### Classification with two missing assignments
 
 [The three unassigned moves](nopending.md) force at most two vertices with any remaining demand after the second saving. Every edge between them must go blue, and only one of the three unassigned edges goes red. The [intersection argument](borderhall.md) excludes the remaining case. Any two possible surviving pairs must meet. Alice chooses a first edge hitting all of them. Only a pair of universal vertices could survive. She can change her second red edge to meet that very pair, contradicting the necessary number of incident edges. The joint proof passed independent adversarial review, including the second choice after a fixed blue response. This finishes the classification for maximum deficiency at most two with all scores at least minus one. Next allow vertices of zero slack or larger deficiencies.
+
+### Next response at 27
+
+[The 27 reply](red27.md) and [the following table](other27.md) reduce this case to seven continuations of 24/25 and one of 47/24. Both passed adversarial review. The separate replay yielded 38 and 526 ordinary exits with 18 additional direct tests and 593,399 and 594,283 fixed replies. Continue with the remaining eight paths.
