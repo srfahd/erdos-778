@@ -36,4 +36,4 @@ work=$(mktemp -d)
 c++ -O3 -std=c++17 close78.cpp -o "$work/check"
 "$work/check"
 ```
-Use [the two earlier recursions](late213.md#verification), clearing the open cache before the stronger test. One run gave 474 ordinary withdrawals and 24 strong ones, 128,166 and 19,443 open entries, 294,486 calls and 78,339 fixed replies.
+Use [the two earlier recursions](late213.md#verification), clearing the open cache before the stronger test. One run gave 474 ordinary withdrawals and 24 strong ones, 128,166 and 18,559 open entries, 293,349 calls and 78,339 fixed replies.

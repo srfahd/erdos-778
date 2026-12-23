@@ -1,4 +1,5 @@
 #define ELEVEN_BOUND
+#define ORDER_19_TIES
 #define FRESH_REDUCTION
 #include "freshrow.cpp"
 #include <sstream>

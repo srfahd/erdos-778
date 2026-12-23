@@ -4,7 +4,13 @@
 
 struct Option {
   int priority, i, j;
-  bool operator<(const Option &x) const { return priority > x.priority; }
+  bool operator<(const Option &x) const {
+#ifdef ORDER_19_TIES
+    if (priority == x.priority)
+      return i != x.i ? i < x.i : j < x.j;
+#endif
+    return priority > x.priority;
+  }
 };
 int choices(const Board &b, Option *out, bool blue) {
   int w[Board::slots], n = 0;

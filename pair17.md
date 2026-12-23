@@ -80,4 +80,4 @@ work=$(mktemp -d)
 c++ -O3 -std=c++17 pair17.cpp -o "$work/check"
 "$work/check"
 ```
-Use [the verification rules for late 18](late213.md#verification). One run gave 1,558 ordinary exits including 435 specifying a pair, and 88 stronger withdrawals, with 1,332,839 open entries, 2,873,994 calls and 279,982 fixed replies.
+Use [the verification rules for late 18](late213.md#verification). One run gave 1,558 ordinary exits including 435 specifying a pair, and 88 stronger withdrawals, with 1,296,825 open entries, 2,799,303 calls and 279,003 fixed replies.

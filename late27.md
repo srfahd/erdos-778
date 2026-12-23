@@ -34,4 +34,4 @@ work=$(mktemp -d)
 c++ -O3 -std=c++17 late27.cpp -o "$work/check"
 "$work/check"
 ```
-One run gave 309 ordinary withdrawals including 125 specifying the pair, and 15 strong withdrawals with 657,165 open entries, 1,382,450 calls and 81,456 fixed replies.
+One run gave 309 ordinary withdrawals including 125 specifying the pair, and 15 strong withdrawals with 638,957 open entries, 1,346,378 calls and 81,456 fixed replies.

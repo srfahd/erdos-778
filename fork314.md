@@ -60,4 +60,4 @@ c++ -O3 -std=c++17 fork314.cpp -o "$work/check"
 "$work/check"
 ```
 
-The [reader](fork314.cpp) checks the stage partitions, the subsequent replies and the triangle transfers. It verifies 338 ordinary and 57 strong withdrawals. The ordinary and strong tests and the eleven-vertex recursion are as in [the final 13 proof in case 317](endchain.md#verification), with disjoint keys of 91 and 122 bits for the latter two. One run recorded 688,966 and 231,758 open cache entries, 6,484,270 calls and 603,757 fixed replies.
+The [reader](fork314.cpp) checks the stage partitions, the subsequent replies and the triangle transfers. It verifies 338 ordinary and 57 strong withdrawals. The ordinary and strong tests and the eleven-vertex recursion are as in [the final 13 proof in case 317](endchain.md#verification), with disjoint keys of 91 and 122 bits for the latter two. One run recorded 688,965 and 271,939 open cache entries, 6,503,714 calls and 421,815 fixed replies.

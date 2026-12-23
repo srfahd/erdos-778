@@ -39,4 +39,4 @@ c++ -O3 -std=c++17 second317.cpp -o "$work/check"
 "$work/check"
 ```
 
-The [reader](second317.cpp) checks the transfers, the partition of red moves and the two types of withdrawals with the [same recursion](chain317.md#verification) as for 13. One run checked 277 ordinary exits and 108 final calculations. The two caches had 551,758 and 350,335 entries, with 4,456,438 calls and 458,777 fixed replies in total.
+The [reader](second317.cpp) checks the transfers, the partition of red moves and the two types of withdrawals with the [same recursion](chain317.md#verification) as for 13. One run checked 277 ordinary exits and 108 final calculations. The two caches had 551,845 and 267,803 entries, with 4,253,150 calls and 453,286 fixed replies in total.

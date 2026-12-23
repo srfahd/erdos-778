@@ -52,4 +52,4 @@ c++ -O3 -std=c++17 triangle314.cpp -o "$work/check"
 "$work/check"
 ```
 
-The [reader](triangle314.cpp) checks the partition of red moves at the five stages and verifies 179 ordinary exits and the three extra exits on 45 using [the fresh-row recursion](freshrow.md#verification). It clears the open cache before checking 31 withdrawals with the [stronger comparison](chain317.md#verification). The 81 direct tests use the fixed-margin reader after a threshold commitment. One run recorded 952,497 and 24,779 open cache entries, 7,708,938 calls and 345,058 fixed replies.
+The [reader](triangle314.cpp) checks the partition of red moves at the five stages and verifies 179 ordinary exits and the three extra exits on 45 using [the fresh-row recursion](freshrow.md#verification). It clears the open cache before checking 31 withdrawals with the [stronger comparison](chain317.md#verification). The 81 direct tests use the fixed-margin reader after a threshold commitment. One run recorded 951,828 and 26,261 open cache entries, 7,707,325 calls and 344,846 fixed replies.

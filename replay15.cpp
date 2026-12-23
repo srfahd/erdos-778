@@ -112,6 +112,10 @@ struct Board {
         list[length++] = {i, j, weight(i) + (i == j ? 0 : weight(j))};
       }
     sort(list, list + length, [](Choice l, Choice r) {
+#ifdef ORDER_19_TIES
+      if (l.priority == r.priority)
+        return l.i != r.i ? l.i < r.i : l.j < r.j;
+#endif
       return l.priority > r.priority;
     });
     return length;

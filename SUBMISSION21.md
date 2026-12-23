@@ -4,6 +4,8 @@ Erdős Problem a Day acknowledged receipt under [yajjvd](https://erdosproblemada
 
 **Review of 23 December** · PARTIAL. The checks reproduced with Clang and libc++. The reviewer identified eight programs that aborted with GCC 13 and libstdc++ and left coverage for further review.
 
+**Portability update.** All eight failures reproduced here with GCC 13.4. The [tie-breaking rule](chain317.md#verification) now orders moves of equal priority by their endpoints. We kept the three-move search limit. Run `sh checkorder19.sh g++-13 clang++`. The [test](checkorder19.sh) requires each program to complete successfully and compares the full outputs. They matched byte for byte with GCC 13.4 using libstdc++ and Apple Clang 21 using libc++ on arm64 macOS. This fix has not received a new external verdict.
+
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 
 ## Links sent
