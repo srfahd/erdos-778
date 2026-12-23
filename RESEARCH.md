@@ -1827,3 +1827,7 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 ### Sharp bound with Alice first outside
 
 [The matching obstruction](startsharp.md) gives the exact maximum number of protected rows for the exterior test with provisional zero core scores when Alice starts outside. It includes the free special pair and all possible shifts. This passed adversarial review. Further improvement in the full game may require using the actual core scores or a different interleaving.
+
+### Two missing assignments
+
+[The two-unit argument](twofailure.md) excludes maximum deficiency two at all sizes with positive slack at every vertex and more active vertices than rounds. Every maximum set contains any minimal positive set. Opening there reduces the maximum to at most one. Saving a second red move follows from the one-unit lemma or from the tight-set argument, except for a saturated four-clique ruled out by connectivity. Independent review confirmed the use of the earlier shape argument. With as many vertices as rounds, the same count needs a third saving or an extra positive score.
