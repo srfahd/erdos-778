@@ -1383,3 +1383,7 @@ A [potential at multiple heights](heatrows.md) gives a bounded number of complet
 ### Five choices left after D 03/89
 
 [After blue 48](extra34.md), red 18 wins. The symmetry also excludes blue 49 with reply 19. Both groups together now have 6,589,797,708 visits and 24,334,600,852 blue replies. A reviewer checked the completed traversal and totals. There are five blue moves left here. In C the attempt 18/17 hit the 50 million positive entry limit after over 8.7 billion calls. Trying to prove that 89 wins for Alice after 18/19 instead failed at Bob's reply 79, also with the red search threshold moved down to minus three. Neither failure proves the other player wins. The next step is a direct variable-threshold blue search on 89/79.
+
+### Three choices left in B
+
+[After blue 89 in B](extra34.md), red 18 wins. The full twenty-one checks reached 4,324,353,170 visits and 16,613,786,903 blue replies. A reviewer checked the completed traversal and totals. B15, B17 and B19 remain. The direct answer 79 to 89 after C 08 18 19 failed to yield a blue strategy after 2,459,094,287 calls. The red program pruned moves at the very next turn unless they covered a low score or touched a high one. Try removing that restriction here.
