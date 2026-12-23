@@ -1257,3 +1257,7 @@ The [odd increment argument](gapodd.md) starts with a matching chosen in respons
 ### Separating crossings independently
 
 In [the stronger odd-order result](coverhub.md), splitting each of the two unrestricted leaves' crossings at its other endpoint keeps these moves independent of the evolving pairing. This permits a star of arbitrary size and a disjoint matching in the rest. The first fixed interruption can use an ordinary assigned pair to make a correction. If the second fixed interruption uses the auxiliary pair, completing a blue orbit restores the comparison. The review checked timing, the split of the remaining crossings and the case of four ordinary leaves. Running `python3 -B coverhub.py` gave 831 nonterminal states, 540 closing moves at seven and 1,500 sampled plays with 25 completed orbits, 12 captures and 11 preventions followed by a fixed pool move. Next check what happens if a triangle closes instead.
+
+### Keeping a link with one red edge
+
+[The linked Q reduction](pendingq.md) uses Q two vertices down. It works for all three positions of an endpoint relative to the preplayed red edge, with the two equivalent positions handled by exchanging labels. Both orientations of the exceptional split satisfy the necessary inequalities. The proof passed review and I reproduced 13,555 cases of `python3 -B pendingq.py`. In particular linked Q15 and Q16 now follow. An ordinary Q15 with no negative correction remains separate.
