@@ -47,6 +47,8 @@ After 15/16 the remaining red moves also meet 6. Use the following procedure.
 
 ## The line 34/45
 
+[Withdrawing 35](row35.md) now solves this line outright. The original transfers follow.
+
 Use [the cycle](early213.md#responses-after-1756) to view this as 35/46. The remaining red choices now meet 6. On 36 take 26 and withdraw 3 and 5, splitting double links and retaining lone links as single moves. The reader verifies the nonpositive upper bound on the pair sum and [the comparison on the survivors](cross378.md#the-remaining-sequence).
 
 On any other move at 6 take 45. Exchange 3 with 4 and 5 with 6 simultaneously. The paired rounds become 46/35 and one of 15/36, 25/36, 57/36 and 58/36, allowing relabeling within 8 through A. Commuting them yields a listed prefix.

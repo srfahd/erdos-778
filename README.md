@@ -84,7 +84,7 @@ After [a prior split on row 1](spoke213.md) and [the reply to 17](fresh17.md), s
 
 After [27/14](red27.md), the [next reduction](other27.md) leaves eight continuations. The [47 branch](edge27.md) and [07 and 08 after 24](either27.md) leave five paths there. After [15/26](shift27.md), [both remaining moves lose](round27.md), completing the 15 branch. [The path through 28](join27.md) also closes and overlaps with one response to 58. [Two paths after 58](piece27.md) merge into [one solved ending](last58.md), leaving 26 and 57.
 
-After [26](corner26.md), [two moves](other26.md) and [the last 57](last26.md) also lose. [The other 57](final27.md) completes 13/9A 27/14. [Negative pairs](negative213.md) and [links to 9 and A](links213.md) together with [links to 7 and 8](outer213.md) leave three representatives after 13/9A. [Seven prefixes](next215.md) suffice for the move to a fresh leaf apart from the transfer to 213. [New responses to 46](two215.md) handle the 26 prefix and direct 58. [Withdrawal in Q](starq.md) with a small total allowance forces very particular marked games.
+After [26](corner26.md), [two moves](other26.md) and [the last 57](last26.md) also lose. [The other 57](final27.md) completes 13/9A 27/14. [Negative pairs](negative213.md) and [links to 9 and A](links213.md) together with [links to 7 and 8](outer213.md) leave three representatives after 13/9A. [Seven prefixes](next215.md) suffice for the move to a fresh leaf apart from the transfer to 213. [New responses to 46](two215.md) handle the 26 prefix and direct 58. [Withdrawal of 35](row35.md) closes 35/46 independently. [Withdrawal in Q](starq.md) with a small total allowance forces very particular marked games.
 
 ```sh
 sh check18.sh win

@@ -1967,3 +1967,5 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### New withdrawals after 17/56
 
 [Two changes](two215.md) avoid 46/35. After 15/16 26/36 46 use 13, withdrawing 06. The alternate route 15/16 36/46 26 uses 14. After 58/36 46 use 16, withdrawing 06 and 58. Review confirmed the label changes and the fresh builds gave 490,776 fixed replies followed by 356 more. The 35/46 route still needs its own response. The search also attempted an opening of 17/9A with an early withdrawal of 9 and A. Some moves passed bounded searches but no general withdrawal resulted. Continue the 17/56 route.
+
+[Withdrawing 35](row35.md) closes the whole 35/46 row independently, including 34/45 by permutation. The reviewed reader reproduced 44,262,148 recursive calls and 84,547 fixed replies. This also takes care of the indirect route to 58. From the seven prefixes the direct 15/36 was only needed for a transposition, and direct 58/36 and 15/16 26/36 have separate wins. The four remaining lines are 25/36, 57/36, 15/16 67/36 and 15/16 68/36 followed by 46. The transpositions within the 15/16 row must still be checked.
