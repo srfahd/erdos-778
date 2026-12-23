@@ -1759,3 +1759,7 @@ For [late 18](late213.md) and [immediate 18](end213.md), the extra withdrawal us
 ### Further restrictions on four possible sites
 
 [One unmatched triple of each sign](oneunmatched.md) is impossible if all full rows are neutral. Independent review and reruns checked the reductions from 230 to 44 and from 60 to 34, with 8,009 tests and 39,050,077 cache misses. [The bound on positive full rows](fourbound.md) applies even with arbitrary triples. If positives are at least as numerous as negatives among the full rows, there can be at most two positives. Reruns after review gave 66 additional checks, 160 projected games and 2,455,952 misses. Next address the asymmetric case with more negative full rows.
+
+### A reduction anywhere on ten
+
+[One reduction](reduced10.md) suffices with five holes of maximum degree at most three. For a corner of the diamond split a diagonal with a spoke. For an outside vertex the direct test and a repeat on the new driver gave 210,005,385 verified red choices and 9,327,347 misses. The independent reviewer checked all corner maps, input slacks, board representation and dependencies. Next try to preserve such a reduction by delaying some spoke splits in the 67 branch.
