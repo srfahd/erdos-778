@@ -1477,3 +1477,7 @@ Two independent reconstructions checked the local minimax. A separate review of 
 ### Two arbitrary repeated leaves in odd orders
 
 [The two-hub proof](twohubs.md) works even if the two repeated leaves are adjacent and may coexist with a disjoint matching. Its last cases replace the partner permutation by one fixing both hubs and exploit the small final score at the positive one. A reviewer examined the reassignment, the transferred debt, captures and the final exchange. The check reproduced 11,565 states on six leaves, 2,853 comparisons, 576 repairs, 96 isolations and 800 sample plays on larger boards. The fixed positive hub in the same approach at even order might have score three. Seek a different argument there or one that also permits paths and trees.
+
+### Allowing one more red pair in the final block
+
+[The three-line rule](threelines.md) lets Alice use both edges of one selected row or column as well. A first priority rule overlooked the different paths of allowed red pairs in the two plays. For example, with labels from the proof, opening I2 and then playing I0, II0, II2, I3, I1 leaves two legal red choices. The corrected strategy changes the reply on exactly two ordered prefixes. An independent reviewer reconstructed the exception and checked the argument in both labelings. The script reproduced 1,602 histories and both exceptional prefixes. Next consider two arbitrary columns whose endpoints already have a red edge between them.
