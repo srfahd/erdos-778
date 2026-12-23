@@ -98,7 +98,7 @@ At the start of this strategy and hence at the end the total weight is at most
 ```math
 m+2((3/2)^{a+8}-1)\le m+2(3/2)^{m/2-18}.
 ```
-Indeed, discarding the initial red moves only increases weights, and the $i$th blue edge then increases total weight by at most $(3/2)^{i-1}$. Also $a\le r\le m/2-26$.
+Indeed, discarding the initial red moves only increases weights, and blue edge number $i$ then increases total weight by at most $(3/2)^{i-1}$. Also $a\le r\le m/2-26$.
 
 At each vertex
 ```math
