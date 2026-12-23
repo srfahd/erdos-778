@@ -6,7 +6,7 @@ Use the [two-center game](doublethree.md) for [Erdős 778(iii)](https://www.erdo
 
 **Theorem.** For $n\ge18$ Bob may choose any pairing of the leaves with one singleton allowed for odd $m$. He can win if there are at most four interruptions, except possibly when they form a triangle with a pendant edge and **two of the interruptions join partners**. In particular four disjoint interruptions are covered. The theorem has no restriction after the spokes fill. For smaller orders down to four the [ordinary wins](win18.md) already cover all plays.
 
-This is a computer-assisted partial result. The fourth interruption sometimes requires a change in the permutation used for the final comparison.
+[The extension](allfour.md) handles the remaining graph by choosing the signs of both ends of a correction and comparing different blue payments. This earlier reduction is a computer-assisted partial result. The fourth interruption sometimes requires a change in the permutation used for the final comparison.
 
 ## Timing
 
