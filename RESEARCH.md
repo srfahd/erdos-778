@@ -1537,3 +1537,7 @@ The initial minimax experiments on the three positions in the density proof fail
 ### Down to three replies in the C table
 
 The [six further exclusions](after89.md) are 48 and 49 against 39, 57, 58 and 59 against 15, and 14 against 79. Both logs through those moves passed independent scrutiny. Together the 26 direct traversals give 688,447,817 visits and 2,477,587,931 blue choices. This leaves 15, 17 and 78 after using the previous two arguments as well.
+
+### Conditional transfer in the missing residue
+
+[The change of pairing](lightcore.md) uses the profile of the completed core. The first attempt kept every extra row of a light core within one. This missed the possibility of removing two unneeded rows with opposite scores three and minus three. Keeping the exceptional row instead gave all seven symmetry cases on three rows. Changing the response to 02 then removed case I. Every ordinary row can now be used once in the specified early splits. We can retain at most three ordinary rows, covering all such interleavings. The new reader proves the 120 cases at shifts from minus seven to seven. A reviewer also ran a separate minimax with shifts through ten and both locations of the exceptional row among equal rows, checking 210 cases and 561,231 states. For arbitrary shifts of absolute value at least eight, a pair with at most five incidences still free already provides the necessary minimum. The remaining difficulty includes an early second contact with the row where the light core will attain its minimum.
