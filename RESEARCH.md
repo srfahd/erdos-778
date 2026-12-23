@@ -1803,3 +1803,7 @@ In the 9A branch a separate screen tried ten inequivalent blue replies, includin
 ### Allowing light outcomes when starting in the core
 
 [The first-player test](startcore.md) permits Bob to start in the unfinished core even if he cannot force a heavy outcome. The exterior strategy allows at most one doubly red positive row, except for two when the special pair is free and the initial shift and completed count vanish. The proof passed independent review. An arithmetic check through 100 negative rows verifies 199,871 combinations, including 49 needing four blue incidences. This is a sufficient condition and does not settle all core positions. Next try to extend the Hall classification to larger deficits.
+
+### Four possible defects
+
+[The last case with two unmatched triples](positivepair.md) also fails. The new proof handles a surplus negative full row and both unmatched triples positive. The adversarial review and a separate run of the final enumerator confirmed the 15 delayed tests, 15,071 distinct minimax queries and 248,232,178 cache misses. At least four unmatched triples are therefore necessary. The next cases include more than one surplus negative row.
