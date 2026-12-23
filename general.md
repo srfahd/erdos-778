@@ -15,7 +15,7 @@ For every order from four, **each** of the following restrictions separately giv
 
 1. [At most four interruptions](allfour.md). The last exception is a triangle with a pendant edge. Delay the choice of one endpoint of a blue payment. Then compare two possible payments, or in one case two ways of playing after a common payment.
 2. [Any disjoint union of stars](forest.md). The centers of the stars need not be specified.
-3. [Maximum degree at most two in $R$](degreeduel.md). This allows any collection of disjoint paths and cycles.
+3. [Maximum degree at most two](degreeduel.md) in $R$. This allows any collection of disjoint paths and cycles.
 4. [One orbit per block](tenmoves.md). Fix a partition of the other vertices into pairs, with one singleton if necessary. Between any two pairs the red edges in $R$ must be a matching. Both edges of a perfect matching are allowed. Edges within pairs or at the singleton are unrestricted.
 
 These are separate strategies. A single policy handling an unknown union of the four classes is not asserted. The small orders follow from the [finite proofs](README.md#results-by-question). The orbit argument also has a version for odd orders from nine using only one center and two other unrestricted vertices. Its local step uses a game of ten moves on two copies. Blue is allowed to switch which play to continue when it is Blue's turn in both.
