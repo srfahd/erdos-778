@@ -95,7 +95,7 @@ struct Residual {
 struct Search {
   U red[32] = {}, blue[32] = {}, core, ext, pairMask[K];
   int degree[32] = {}, group[32], x[K], y[K], v;
-  int repeat = -1;
+  int repeat = -1, deletedExcess = 0;
   int initial = 0, next = 0, freshReds, allowance, remaining;
   bool coreMissing;
   vector<Edge> extra;
@@ -137,8 +137,8 @@ struct Search {
   // Overestimate by letting a still needed core opening be played at any time.
   bool chronology() const {
     U mask = bit(freshReds) - 1;
-    bool reach[128] = {true};
-    assert(mask < 128);
+    bool reach[2048] = {true};
+    assert(mask < 2048);
     vector<U> uses;
     for (auto [i, j] : extra) {
       U z = 0;
@@ -149,7 +149,7 @@ struct Search {
     }
     for (U used = 0; used < mask; ++used)
       if (reach[used]) {
-        int count = coreMissing;
+        int count = coreMissing + deletedExcess;
         for (U z : uses)
           count += !(z & ~used);
         if (count > sizeOf(used))
@@ -310,7 +310,9 @@ struct Search {
     if (count > 2 || negative > 1)
       return;
     coreMissing = !count;
-    remaining = freshReds + 1 - int(coreMissing);
+    remaining = freshReds + 1 - deletedExcess - int(coreMissing);
+    if (remaining < 0)
+      return;
     EACH(i, ext) {
       if (!red[i])
         continue;
@@ -329,13 +331,17 @@ struct Search {
     assert(prefix.size() % 4 == 2);
     for (int i = 0; i < int(prefix.size()); i += 2)
       play(label(prefix[i]), label(prefix[i + 1]), i % 4 == 0);
+    extend((prefix.size() + 2) / 4, 0, s);
+  }
+  void extend(int keptRed, int d, int s) {
+    deletedExcess = d;
     initial = next;
     for (int i = 0; i < initial; ++i)
       if (sizeOf(red[i]) > 1) {
         assert(sizeOf(red[i]) == 2 && repeat == -1 && blue[i]);
         repeat = i;
       }
-    freshReds = s - int((prefix.size() + 2) / 4);
+    freshReds = s - keptRed;
     for (int i = 0; i < freshReds; ++i)
       play(next, next + 1, true);
     for (U sel = 0; sel < bit(initial); ++sel)
@@ -358,6 +364,98 @@ struct Search {
 map<string, string> moves;
 long long matched[11] = {}, repeated[11] = {}, tested[11] = {}, passed[11] = {};
 int total = 0;
+
+bool allEven = false;
+long long projections = 0, projectedTests = 0, projectedPasses = 0;
+
+// The deleted four-vertex components meet the prefix in some red
+// edges and possibly in blue crossings between two of those reds.
+void projection(const string &path, int n, int top, U omit,
+                const set<string> &candidates) {
+  const int reds = (path.size() + 2) / 4;
+  int owner[22], mate[11], crossings[11] = {};
+  fill(owner, owner + 22, -1);
+  fill(mate, mate + 11, -1);
+  U removed = 0;
+  EACH(i, omit) for (int j : {0, 1}) {
+    int a = label(path[4 * i + j]);
+    if (owner[a] != -1)
+      return;
+    owner[a] = i;
+    removed |= bit(a);
+  }
+
+  string kept;
+  int d = sizeOf(omit);
+  set<string> occupied;
+  for (int k = 0; k < int(path.size()); k += 2) {
+    string e = path.substr(k, 2);
+    occupied.insert(e);
+    int i = owner[label(e[0])], j = owner[label(e[1])];
+    if (i < 0 && j < 0) {
+      kept += e;
+      kept += k % 4 == 0 ? 'r' : 'b';
+    } else if (k % 4 == 0) {
+      if (!(omit & bit(k / 4)))
+        return;
+    } else {
+      if (i < 0 || j < 0 || i == j)
+        return;
+      if ((mate[i] >= 0 && mate[i] != j) || (mate[j] >= 0 && mate[j] != i))
+        return;
+      mate[i] = j;
+      mate[j] = i;
+      if (++crossings[i] > 2 || ++crossings[j] > 2)
+        return;
+      --d;
+    }
+  }
+  assert(d >= 0);
+  ++projections;
+
+  // Identify possible first blues among omitted moves. A red edge
+  // with no prior blue contact may be grouped with any other such edge.
+  set<string> first;
+  EACH(i, omit) EACH(j, omit) if (i < j) {
+    if (mate[i] != int(j) && (mate[i] >= 0 || mate[j] >= 0))
+      continue;
+    for (int a : {0, 1})
+      for (int b : {0, 1}) {
+        string e = {path[4 * i + a], path[4 * j + b]};
+        sort(e.begin(), e.end());
+        if (!occupied.count(e))
+          first.insert(e);
+      }
+  }
+
+  int to[24], from[24], size = 0;
+  for (int i = 0; i < n + 2; ++i)
+    if (!(removed & bit(i))) {
+      to[i] = size;
+      from[size++] = i;
+    }
+  const int keptRed = reds - sizeOf(omit);
+  const int keptBlue = keptRed - 1 + d;
+  for (int s = max(keptRed, keptBlue); s <= top; ++s) {
+    Search t;
+    for (int k = 0; k < int(kept.size()); k += 3)
+      t.play(to[label(kept[k])], to[label(kept[k + 1])], kept[k + 2] == 'r');
+    assert(t.next == size - 2);
+    t.extend(keptRed, d, s);
+    projectedTests += t.tested;
+    projectedPasses += t.passed;
+    if (!t.passed)
+      continue;
+    assert(s > keptRed);
+    for (const string &e : t.firstBlues) {
+      int i = from[label(e[0])], j = from[label(e[1])];
+      assert(i < j && j < n + 2);
+      first.insert(string(1, alphabet[i]) + alphabet[j]);
+    }
+    for (const string &e : first)
+      assert(candidates.count(e));
+  }
+}
 
 void audit(const string &path) {
   assert(path.size() % 4 == 2);
@@ -395,6 +493,9 @@ void audit(const string &path) {
       assert(!t.passed);
     candidates.insert(t.firstBlues.begin(), t.firstBlues.end());
   }
+  if (allEven)
+    for (U omit = 1; omit < bit(reds); ++omit)
+      projection(path, n, top, omit, candidates);
   if (reds == 2) {
     assert(path == "010234");
     const set<string> alternatives = {"03", "04", "13", "14",
@@ -416,7 +517,11 @@ void audit(const string &path) {
   }
 }
 
-int main() {
+int main(int argc, char **argv) {
+  if (argc > 1) {
+    assert(argc == 2 && string(argv[1]) == "--all-even");
+    allEven = true;
+  }
   string h;
   while (cin >> h) {
     assert(h.size() >= 10 && h.size() % 4 == 2);
@@ -431,4 +536,7 @@ int main() {
     cout << i << " " << matched[i] << " " << repeated[i] << " " << passed[i]
          << " " << tested[i] << endl;
   }
+  if (allEven)
+    cout << projections << " projections, " << projectedPasses << "/"
+         << projectedTests << " additional passes/tests" << endl;
 }
