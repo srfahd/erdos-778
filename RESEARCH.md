@@ -1463,3 +1463,7 @@ Two independent reviews examined the priority changes, hub identification, the t
 ### Fifteen exclusions facing Bob after C 08 18 19 89
 
 [The new table](after89.md) uses thirteen direct replies, the transposition at 67 and the unique win at 79. The checking traversals with additional progress logging verified 186,958,928 visits and 681,534,615 blue replies for the thirteen. The reviewer recompiled the instrumented reader, compared the executable byte for byte, checked the active macros and compared all moves. Sixteen blue moves remain outside the table. The next two in the search order are 27 and 13.
+
+### Forty-two of forty-four in 334
+
+[Keeping a single move on a row](freshrow.md) works in three of the third-stage cases. In 334 the change of withdrawn pair after the center row covers the two remaining moves there. Only 13 and 23 before this row are outside the strategy, and these are equivalent. A reviewer examined the reduction and the code, which verified 811,996 open cache entries and 574,542 fixed replies. The next try is 13 with 15 in reply, delaying the withdrawal if Alice plays 35.
