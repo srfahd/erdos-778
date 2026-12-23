@@ -1369,3 +1369,9 @@ The existing K401 transcript allows the [three-interruption strategy](pendingsta
 ### Four responses still open in B
 
 The [verification](extra34.md) after B78 and B79 gives 18 in both cases. The group of twenty checks now totals 4,064,487,143 visits and 15,634,900,114 blue choices. A reviewer confirmed both completed traversals. B15 and B89 remain under investigation. In C the attempt at 18/14 reached the working storage limit after over 14.6 billion calls, with no conclusion. The 18/17 search continues.
+
+### Comparing before the last spoke
+
+The [two-center comparison](duel.md) keeps a changing list of one or two links before the last spoke, allowing arbitrarily many internal interruptions. It uses at most one red interruption between each two pairs. The [odd single-center comparison](duelodd.md) allows both red moves of one orbit. With single spoke signs the only possible common failure would have one two and zeros on both residual boards, with the last spoke blue at the end of the second play. A first argument tried to exclude this by saying every internal edge must be red on both boards. Two reviewers pointed out that internal edges could already be red in both plays in the earlier canceled groups. The corrected argument applies a final three-move test twice. The blue leaf edge in one test is the red leaf edge in the other, giving incompatible requirements.
+
+Two reviewers rechecked the corrected argument including the exchange with four moves left. The timing checker covered 5,779 and 10,791 states. The separate illustrative test of the two endings in odd order passed. The next step is to remove the orbit condition, which is currently used both to be able to switch a grouped payment and to control the scores when all links have already been played. In even order a single center would leave an extra leaf. The two-center rule has spoke contributions of magnitude two, so the possible equality case there is more difficult.
