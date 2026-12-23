@@ -55,6 +55,8 @@ With the [extra slack hypothesis](outsidepeaks.md), equality at total positive s
 
 In the single-vertex case at deficiency two, let $v$ have score minus four. Suppose every other demanded vertex $i$ has $s_i+2-\mathbf1_{i\sim v}\ge2$. The [two compulsory sweeps](singlepressure.md) and [the argument excluding a departure](singlefinish.md) force failure of the stated exterior test for some edge. In particular at least two vertices score two, and if exactly two do, at least one must neighbor $v$.
 
+Under that same extra slack hypothesis a [projected exterior attack](singlepair.md) forces a vertex of demand at least two with at least two neighbors capable of reaching six. After a [full sweep of the star](singledistance.md) any two vertices with score two lie at distance at least sixteen within the positive vertices. This restricts which spokes can be taken together.
+
 A [minimum exception](sparelength.md) to the two-center classification cannot have a mutually admissible first round in the two opposing strategies. More generally the first return to identical colored edge sets must take at least $(r-1)/5$ rounds.
 
 ## Reproducing the checks
