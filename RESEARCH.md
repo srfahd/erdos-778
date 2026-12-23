@@ -1545,3 +1545,7 @@ The [six further exclusions](after89.md) are 48 and 49 against 39, 57, 58 and 59
 ### A virtual first edge
 
 An extra blue crossing can replace the onset of the core strategy, leaving its simulated first move free in reality. Taking that edge in red charges both its rows two. Designating it at commitment does not always achieve the ordinary row and comparison objectives, by [the marked-row obstruction](virtual3.md). An independent reviewer checked the projection and classifications. The run here reproduced all 161 reduced classes including 107 in the last group. This leaves open waiting to name a virtual edge and changing the row objective after seeing the core.
+
+### Changing the final response after 317
+
+[The 317 reduction](path317.md) reuses the 337 path with a rotation of the three positives and a second path after 24. Along that path 1A needs two different replies depending on previous splits. Review and independent rerun covered all 44 moves at the root, of which 31 are solved, six can be answered without changing the table, and seven remain. The run checked 272 ordinary exits and 367 final calculations with 8,886,317 calls and 5,622,066 fixed replies. Try 13, 14 and 1A from the initial position, or change the initial reply 9A before splitting.
