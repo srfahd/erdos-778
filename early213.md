@@ -4,6 +4,8 @@ Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
 Use [the second stage](lowstar.md) $R_2$ with 0 the center, 1 and 2 positive, 3 through 6 negative, and 7 through A fresh. Edge 12 is red. On either 13 or 17 take 56. This covers the two initial moves of types 213 and 215 up to relabeling.
 
+[The final policy for 17](stage215.md) replaces the 13/45 transfer below with 13/16. For 13 use [a different opening](split19.md).
+
 **Reduction.** In each type the following policy leaves 36 positions to study, before using symmetries among the last red moves. A direct reply means playing a blue edge and committing to threshold four on all eleven vertices as in [the third stage](cross378.md). It covers arbitrary subsequent play.
 
 ## Responses after 13/56

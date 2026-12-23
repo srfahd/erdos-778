@@ -1,22 +1,22 @@
-# Two positions on eleven suffice for nineteen
+# One position on eleven suffices for nineteen
 
 Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
 For [Erdős 778(iii)](https://www.erdosproblems.com/778) use the [signed game](win18.md#1-scores). Bob needs the maximum score plus the minimum score to be nonpositive, with red edges contributing one and blue edges minus one at each endpoint.
 
-**Conditional theorem.** A winning strategy for Bob in each of the following two positions implies a winning strategy on $K_{19}$. Use eleven vertices 0 through A. The unavailable edges are 01 through 06 and 12. The initial scores are
+**Conditional theorem.** A winning strategy for Bob in the following position implies a winning strategy on $K_{19}$. Use eleven vertices 0 through A. The unavailable edges are 01 through 06 and 12. The initial scores are
 ```text
 2 2 2 -1 -1 -1 -1 0 0 0 0
 ```
-Now add **one** red edge, 13 or 17, including its score at both endpoints. Bob moves next. Each hypothesis permits arbitrary subsequent play.
+Now add the red edge **13**, including its score at both endpoints. Bob moves next. The hypothesis permits arbitrary subsequent play.
 
-This is a sufficient condition. Failure in one of these positions would leave other choices earlier in the game. The [progress on 13](split19.md) and [17](next215.md) addresses parts of the hypotheses. The third position in the original reduction, with 9A in red, is [settled](line46.md).
+This is a sufficient condition. Failure here would leave other choices earlier in the game. For [13](split19.md) use the withdrawal of 9 and A where possible. The [17 case](stage215.md) is settled. The third position in the original reduction, with 9A in red, is [settled](line46.md).
 
-## Why these two positions suffice for the auxiliary games
+## Why this position suffices for the auxiliary games
 
-Use [the second star stage](lowstar.md). Of 48 red moves, 22 give the verified game on nine, and four take the game to [the completed third stage](cross378.md). The other 22 are the two hypotheses and [the verified 9A case](line46.md) with multiplicities eight, eight and six, since one can independently exchange 1 with 2 and permute the two groups 3 through 6 and 7 through A.
+Use [the second star stage](lowstar.md). Of 48 red moves, 22 give the verified game on nine, and four take the game to [the completed third stage](cross378.md). The other 22 are the hypothesis, [the verified 17 case](stage215.md) and [the verified 9A case](line46.md) with multiplicities eight, eight and six, since one can independently exchange 1 with 2 and permute the two groups 3 through 6 and 7 through A.
 
-Under the hypotheses both stages are therefore won. This handles both positive interruptions in [the high-center reduction](high17.md) by answering with a fresh blue spoke. In particular Bob wins $U_1$. Apply [the one-round reduction](oneround.md). It gives the following games, each with Alice next.
+Under the hypothesis both stages are therefore won. This handles both positive interruptions in [the high-center reduction](high17.md) by answering with a fresh blue spoke. In particular Bob wins $U_1$. Apply [the one-round reduction](oneround.md). It gives the following games, each with Alice next.
 
 * P13 has a bonus of two at one vertex.
 * Q15 has one preplayed red edge.
@@ -43,7 +43,7 @@ In the following table the counts of direct exits refer to the games above. The 
 | 36/05 | 157 | None |
 | 07/05 | 91 | Eleven to 78/24, 55 to 89/24 |
 
-Use [the early withdrawals](close17.md) for the first three rows and [the later withdrawal rule](after15.md#additional-withdrawal-rules) for the rest. The two choices after 16/12 are interchanged by swapping 0 and 3. Use the [next three rounds](after16.md#three-more-rounds) with both changes in the last row made **before** any withdrawal. The four endings outside the table are now available independently of the two hypotheses.
+Use [the early withdrawals](close17.md) for the first three rows and [the later withdrawal rule](after15.md#additional-withdrawal-rules) for the rest. The two choices after 16/12 are interchanged by swapping 0 and 3. Use the [next three rounds](after16.md#three-more-rounds) with both changes in the last row made **before** any withdrawal. The four endings outside the table are now available independently of the hypothesis.
 
 * On 26/12 use [the linked reductions](linked19.md).
 * On 46/12 use the same source, table alt. The twelve choices of type 67 receive [the new answer 24](answer67.md).
@@ -61,6 +61,6 @@ python3 -B answer67.py
 python3 -B diamond19.py
 python3 -B oneround.py
 ```
-For the third position, run [the original calculation](leaves256.md#verification) and [the new endings](line46.md#verification).
+For 17 run `sh check19.sh stage215`. For 9A, including two transfers from 17, run [the original calculation](leaves256.md#verification) and [the new endings](line46.md#verification).
 
 The [reader](reduce19.py) verifies the nine table rows directly on the larger boards. Use its lists T0, T1, T2, T3 and T5 in order, followed by the four imported tables with the two replacements shown in the last row. Each entry specifies red, blue and then any withdrawals. At every terminal two untouched vertices outside the displayed labels can be set aside for the smaller checker. All crossings to these vertices split during each withdrawal, preserving both scores and every withdrawn sum. Return the two vertices to the surviving clique, increasing the terminal order by two.

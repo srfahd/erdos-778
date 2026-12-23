@@ -4,6 +4,8 @@ Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
 Use [the first reduction](early213.md) at the second stage, starting with 17/56. A direct reply again means choosing a blue edge and committing to threshold four on all eleven vertices.
 
+[The final strategy](stage215.md) closes all of the following prefixes and replaces the transfer of 13 with [13/16](row13.md).
+
 **Reduction.** Apart from the transfer of 13 to the 213 analysis, all continuations are covered unless the following history occurs, up to relabeling and commuting the indicated moves.
 ```text
 17/56   P   46/35
