@@ -1891,3 +1891,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 [The minimal board of deficiency two](secondboard.md) allows a saving against either starting order for positive slacks. [The resulting classification](fourabove.md) now covers maximum four when the number of active vertices is at least the number of rounds and all initial scores are at least minus one. The proof passed independent adversarial review. The case with one fewer vertex than rounds requires a stronger counting argument with one unassigned move.
 
 [Replying 26 to 15](shift27.md) leaves only 17 and 68 in that line. Adversarial review and a local rerun covered 2,664 ordinary exits, 162 direct tests and 12 strong withdrawals with 69,812 fixed replies. The other immediate moves still under study are 26, 28, 57 and 58.
+
+### Two trees in the remaining two-unit case
+
+[The two-tree reduction](twotrees.md) requires no score bound. When there are more active vertices than rounds, any opening inside the smallest maximum set that meets all deficient sets would give a pairing. This forces the two-center case or contradicts the available degrees. The remaining set is a singleton or splits into two parts. A cyclic part would allow an extra saving unless paired with a singleton, where the singleton forces the defect instead. Adversarial review confirmed the projection and bridge steps. Next consider two tree components or a single vertex of slack minus two.
