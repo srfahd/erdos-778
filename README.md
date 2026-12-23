@@ -92,7 +92,7 @@ sh check18.sh win
 
 For the fast table checks alone run `sh check18.sh tables`. The [reproduction notes](win18.md#6-reproduction) give the full list of computer-assisted steps.
 
-The [draft for the complete order-eighteen proof](DRAFT21.md) is awaiting intake. The form reached its daily limit. The earlier acknowledgement 9mmbud covers the two-line reduction only.
+The [joint submission for eighteen and nineteen](SUBMISSION21.md) was acknowledged as [yajjvd](https://erdosproblemaday.com/submission/yajjvd). It is awaiting a verdict. The earlier acknowledgement 9mmbud covers the two-line reduction only.
 
 ### Earlier approaches at order 18
 

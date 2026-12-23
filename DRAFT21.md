@@ -1,4 +1,6 @@
-# Complete result for order eighteen awaiting intake
+# Earlier draft for order eighteen
+
+Superseded by [the joint submission for eighteen and nineteen](SUBMISSION21.md), acknowledged as yajjvd.
 
 The [public proof](win18.md) closes the two lines left in [submission 9mmbud](SUBMISSION20.md). On 23 December 2026 at 00:11 UTC the form returned a daily intake limit. There is no receipt for the following text. The category is partial on problem 778, credited to Fahd AfwAllah.
 
