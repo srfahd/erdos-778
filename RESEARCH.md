@@ -1755,3 +1755,7 @@ Two independent reviews checked the strategy and the fifteen-vertex consequence.
 [The 25 branch](fork213.md) gave 741 ordinary and 1,052 flexible exits, 189 direct tests, 447,338 entries and 120,909 fixed replies. [The 16 branch](second213.md) gave 438 ordinary and 529 flexible exits, 36 direct tests, 42,174 entries and 74,870 fixed replies. Two red 18 positions remained.
 
 For [late 18](late213.md) and [immediate 18](end213.md), the extra withdrawal uses the lower bound of minus ten at every vertex of the eleven. Independent review and new runs checked 199 and 494 ordinary exits respectively, seven stronger withdrawals in each case, 17,424 and 1,832,097 entries and 13,569 and 284,514 fixed replies. This completes 13/9A 14/15 including prior splits. Next test 17 as the second red in this line.
+
+### Further restrictions on four possible sites
+
+[One unmatched triple of each sign](oneunmatched.md) is impossible if all full rows are neutral. Independent review and reruns checked the reductions from 230 to 44 and from 60 to 34, with 8,009 tests and 39,050,077 cache misses. [The bound on positive full rows](fourbound.md) applies even with arbitrary triples. If positives are at least as numerous as negatives among the full rows, there can be at most two positives. Reruns after review gave 66 additional checks, 160 projected games and 2,455,952 misses. Next address the asymmetric case with more negative full rows.
