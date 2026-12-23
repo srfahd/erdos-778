@@ -1579,3 +1579,7 @@ The [C table](after89.md) now includes the verified replies 07 to 78 and 36 to 1
 ### After the last ordinary spoke
 
 [An exact exterior criterion](lastfight.md) narrows the exceptional attack in II to at most three completed positive rows, and often fewer. The necessity proof pairs negative rows with positive rows and also handles an extra blue move spent inside the core. The test reproduced 238 positions and 38 failures of the criterion, with and without a single pass, over 260,921 states. The independent reviewer found no remaining objections. One direction is to allow a row to exceed one while using information about the eventual core extremes.
+
+### Transfer from 14 in 317
+
+[Replacing the next reply after 14](second317.md) reduces all its remaining cases to the continuation already identified after 13. The independent review and a further production run checked the 277 ordinary exits and 108 last calculations, with 4,456,438 calls and 458,777 fixed replies. Reconsider the earlier answer to 46.
