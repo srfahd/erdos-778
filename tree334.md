@@ -2,7 +2,7 @@
 
 Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
-Use [the position $R_3$](lowstar.md) with center 0, positive leaves 1, 2 and 3, negative leaves 4 through 8 and fresh leaves 9 and A. There is already a red edge 12. Suppose Alice now plays 34, joining the third positive to a negative. **Bob wins after blue 9A against all continuations.**
+Use [the third star stage](lowstar.md) $R_3$ with center 0, positive leaves 1, 2 and 3, negative leaves 4 through 8 and fresh leaves 9 and A. There is already a red edge 12. Suppose Alice now plays 34, joining the third positive to a negative. **Bob wins after blue 9A against all continuations.**
 
 The [fresh pair strategy](freshrow.md) gives the result against 42 of the 44 next moves. The two remaining moves are 13 and 23. Swapping 1 and 2 preserves the position, so it suffices to cover the prefix
 
