@@ -80,7 +80,8 @@ game there.
 Here is a different sufficient list. Keep W on twelve. For these two
 fourteen-vertex games, one may replace X by just R and $Y_3$ in the
 following table of positions on twelve. Together with W and D these
-suffice for order twenty. The other two entries are intermediate cases.
+suffice for order twenty. [A direct proof](marked14.md) now gives
+both fourteen-vertex games unconditionally. The other two entries are intermediate cases.
 The last section before the checks also gives an alternative on ten
 to the $Y_3$ hypothesis. All missing edges and
 scores are specified, with unlisted scores zero. The turn is important.
