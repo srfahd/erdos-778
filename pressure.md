@@ -24,7 +24,7 @@ Indeed assign to each tree all its incident moves. Each starts with deficiency o
 
 Put $a=n-r$ and $\eta=1$ if $v\in Y$, zero otherwise. The total initial demand is $2r+1-n=r+1-a$. The two red moves used $3+\eta$ demand incidences, leaving $r-2-a-\eta$. By [timing](hallactive.md#pairs-and-the-time-when-heavy-outcomes-become-impossible) we must have $a+\eta\le1$.
 
-We show that there is a pair $C\subset Y$ such that, writing $B=\sum_{i\in Y\setminus C} b_i$ and $j=|C\cap\{x,u,w\}|$,
+We show that there is a pair $C\subset Y$ such that, writing $B=\sum_{i\in Y\setminus C} b_i$ and $`j=|C\cap\{x,u,w\}|`$,
 ```math
  B\le\begin{cases}
  3+\eta-j & a+\eta=1,\\ 5-j & a+\eta=0.
@@ -39,7 +39,7 @@ Take the offered red edge at the first opportunity. From the two lists discard t
 
 ## Capacity on the original graph
 
-Write $k=|K|$, $p=|P|$ and $A=Y\cup\{v\}$. A vertex of $C$ has at most $n-|A|$ neighbors outside $A$. Its total degree is $2b_i+t_i$. Thus by (1)
+Write $k=|K|$, $p=|P|$ and $`A=Y\cup\{v\}`$. A vertex of $C$ has at most $n-|A|$ neighbors outside $A$. Its total degree is $2b_i+t_i$. Thus by (1)
 ```math
  \sum_{i\in C}(\deg_A(i)-t_i)
  \ge 2|A|+2-4a-2B\ge 2k+2p-6+2j .
@@ -49,6 +49,6 @@ Here $|A|=k+p+1-\eta$.
 
 A vertex of $K$ contributes at most $p+2$, since its tree degree is $t_i+1$. A vertex of $P$ contributes at most $p$, since $t_i$ already covers its links to $K$. Therefore $4\le k\le5$.
 
-For $k=5$ equality forces $j=0$ and both members of $C$ in $K$ adjacent to $v$ with $v\notin Y$. But only $x$ in $T_1$ is such a neighbor, and at most one vertex of $T_2$ lies outside $\{u,w\}$.
+For $k=5$ equality forces $j=0$ and both members of $C$ in $K$ adjacent to $v$ with $v\notin Y$. But only $x$ in $T_1$ is such a neighbor, and at most one vertex of $T_2$ lies outside $`\{u,w\}`$.
 
-For $k=4$ the two trees are edges. Every neighbor of $v$ in $K$ belongs to $\{x,u,w\}$. Thus the left side in (2) is at most $2p+2+j$, giving $j=0$. Now at most one member can lie in $K$ and the upper bound falls to $2p+1$, also impossible. This proves the theorem.
+For $k=4$ the two trees are edges. Every neighbor of $v$ in $K$ belongs to $`\{x,u,w\}`$. Thus the left side in (2) is at most $2p+2+j$, giving $j=0$. Now at most one member can lie in $K$ and the upper bound falls to $2p+1$, also impossible. This proves the theorem.
