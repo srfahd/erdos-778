@@ -52,7 +52,7 @@ remaining game, regardless of earlier moves in those splits. After the first red
 in the remaining game (possibly $T$), play $pq$ with $p,q$ fresh
 and different from $x$. Wait for the second red move. Now choose
 $v$ and another exterior pair $P$, using the cases below. If
-$P=\{p,q\}$, open the core in blue now. Otherwise $p,q$ are in
+$`P=\{p,q\}`$, open the core in blue now. Otherwise $p,q$ are in
 the core, so $pq$ already serves as its blue opening and Bob
 takes the internal edge of $P$ in blue now. In either case
 Alice moves next. A fresh vertex $w$ below avoids all named
@@ -68,7 +68,7 @@ and not already assigned. We give all additional rules explicitly.
 ## One red move is the special move
 
 Take $v=x$, now with score two from $xy,T$. If the other red
-edge touches $v$ or $p,q$, take $P=\{p,q\}$. Otherwise take one
+edge touches $v$ or $p,q$, take $`P=\{p,q\}`$. Otherwise take one
 of its endpoints and $w$ for $P$. The red edge is of one of
 these forms.
 
@@ -85,12 +85,12 @@ these forms.
 
 Let $v$ be their common endpoint.
 
-* If $v=x$, take $P=\{p,q\}$. The first red edge misses $P$.
+* If $v=x$, take $`P=\{p,q\}`$. The first red edge misses $P$.
   If the second does too, $v$ has score three with $m-2$ spokes
   and $T$ left. If the second touches $P$, the remaining edge
   to $P$, the $m-1$ spokes and $T$ give an even number as well.
   The sum at $P$ is at most zero.
-* If $v\ne x$, take $P=\{x,w\}$. The pair starts with $-2$
+* If $v\ne x$, take $`P=\{x,w\}`$. The pair starts with $-2$
   from its internal edge and $+1$ at $x$. If one red edge is
   $vx$, split $vw$ with $T$. Then $P$ has sum zero and $v$
   starts at two, gains at most one on this split and has
@@ -101,7 +101,7 @@ Let $v$ be their common endpoint.
 
 Choose $v=x$ if either edge touches $x$, otherwise choose an
 endpoint of the first edge. If the edge missing $v$ meets $p,q$,
-use $P=\{p,q\}$. Otherwise take one endpoint of that edge and
+use $`P=\{p,q\}`$. Otherwise take one endpoint of that edge and
 $w$ for $P$. In particular the red edges run from $v$ to a core
 vertex $a$ and from $P$ to a different core vertex $b$.
 
