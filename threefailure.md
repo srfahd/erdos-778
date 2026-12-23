@@ -20,7 +20,7 @@ This function is submodular and is at least one for every nonempty $P$. The incl
 
 Suppose there is no good edge. Then the maximal sets of cost one partition $K$, since there are no isolated vertices. No edge joins two parts. Thus each part has deficiency one and there are exactly three parts. No subset of a part can have larger deficiency, since replacing the part by such a subset would increase $d(K)$ beyond three.
 
-Assign to each part all moves meeting it, treating crossings as singles there. This is disjoint. On the remaining board every set $X$ outside $K$ has deficiency $d(X\cup K)-d(K)\le0$, so Alice can pair the demands there. On each part she uses [the one-unit lemma](almosthall.md), saving a red move. As in that lemma she answers the board where Bob plays when needed, initiating an outstanding task on a free turn. The three savings meet every demand by her $(r-2)$nd move, contradicting [the timing restriction](hallactive.md#pairs-and-the-time-when-heavy-outcomes-become-impossible).
+Assign to each part all moves meeting it, treating crossings as singles there. This is disjoint. On the remaining board every set $X$ outside $K$ has deficiency $d(X\cup K)-d(K)\le0$, so Alice can pair the demands there. On each part she uses [the one-unit lemma](almosthall.md), saving a red move. As in that lemma she answers the board where Bob plays when needed, initiating an outstanding task on a free turn. The three savings meet every demand within $r-2$ red moves, contradicting [the timing restriction](hallactive.md#pairs-and-the-time-when-heavy-outcomes-become-impossible).
 
 ## Consequences of every good opening
 
