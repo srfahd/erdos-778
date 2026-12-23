@@ -1685,3 +1685,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### Two restrictions on the opposite part
 
 [Up to four rows of degree three](fewtriples.md) are allowed with no bound on the number of degree-two rows or centers in a bipartite residual game. For four triples the new run gave 42,096 boards, 298 reaching minimax, 24 strict strategies and zero survivors. [Four possible defects with even row degrees](evenfour.md) would require at least eighteen rows of each nonzero sign. The independent reviews checked both claims and the computations were repeated. Study how to handle arbitrarily many rows sharing three or four neighbors.
+
+### The fresh pair at the second stage
+
+[Case 256](leaves256.md) reduces to 9A/56 57/36 46/35 38, including a transposition from 35/46. The separate review checked all 46 choices after 9A/56 and the two withdrawals. The new reader can use all eleven vertices until changing to a target. It reproduced 544 immediate commitments, 791 later ones and eight adaptive starts. A priority search focused on the three negative vertices did not close the final 38. Test a reply on 4 or change the earlier 46/35.
