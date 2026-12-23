@@ -1815,3 +1815,7 @@ The responses [involving 8](among17.md) and [the last two paths](last17.md) sett
 ### One missing assignment with the opponent moving first
 
 [The local incidence lemma](almosthall.md) meets all positive demands with a saving of one red move even if Bob moves first, when the maximum Hall deficiency is one and at most one vertex has zero slack, all others positive. Two proper tight sets separated by Bob's edge may leave no common internal reply. Splitting at the bridge and recursing on the side without a zero resolves that difficulty. The proof passed adversarial review. The separate minimax reader passed all 85 admissible boards on up to four vertices with at most one single at each vertex, in both starting orders. Next use an internal red opening followed by the lemma to treat deficiency two.
+
+### Playing 49 in the remaining fresh-leaf case
+
+The [reply 49](after49.md) to 38 works for every continuation outside a list of eighteen. This reduction uses a blue move on the eight other vertices, which was missing from an earlier restricted strategy. An independent review and rerun checked 41 stages and 1,511 immediate replies in the first part, rising to 84 stages and 2,948 replies with 104,330 fixed replies in total. The eighteen paths are sufficient cases and may coincide under further symmetries. Next target their common red choice at 5.
