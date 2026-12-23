@@ -21,10 +21,8 @@ X+I\le L+s-1-r_x.
 
 At least $C-X$ rows have a red crossing at $x$ and no blue. Such a row must have exactly that one red edge by the row bound. Alice can play the crossing at $y$ in every such row. Bob must reply in the row, where no other edge meets $y$. Thus the current score at $y$ plus $C-X$ is at most $L$. A separate attack gives the same inequality at $z$. Their current scores sum to at least $r_y+r_z-X-2I-Y$. It follows that
 ```math
-\begin{aligned}
-m&\le 2L-r_y-r_z-c+(s-1)+2X+I\\
- &\le 4L+3(s-1)-2r_x-c-r_y-r_z.
-\end{aligned}
+m\le 2L-r_y-r_z-c+(s-1)+2X+I
+ \le 4L+3(s-1)-2r_x-c-r_y-r_z.
 ```
 If $s=g$, every exterior vertex has a red crossing, giving $m\le4L+3g-8$. If $s=g-1$, at least two of the three are red-touched, so $r_x=1$ suffices for the same bound. Smaller $s$ give it directly. This proves the claim.
 
