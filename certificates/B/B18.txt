@@ -1,0 +1,3 @@
+B18 red 28 calls 7406216210 fixed 3498643904 time 1732.78
+stops single3 357515290 single5 1269535430 pair3 67742359 pair5 972919 intern 21602 slack cache 2043266
+B18 verified cumulative visits 2485294344 blue 9957967548 time 9202.19
