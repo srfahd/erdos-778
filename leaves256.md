@@ -4,6 +4,8 @@ Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
 In [the second star stage](lowstar.md) $R_2$, label the center 0, the positive leaves 1 and 2, the negative leaves 3 through 6 and the fresh ones 7 through A. Edge 12 is red. On red 9A take 56. This is case 256 with relabeled fresh leaves.
 
+[Changing the reply to 46 and two transposed replies](line46.md) now proves the full 9A case. The original reduction follows.
+
 **Reduction.** For Bob's policy only the following position, up to relabeling, needs a further strategy.
 ```text
 9A/56 57/36 46/35 38

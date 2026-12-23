@@ -1959,3 +1959,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 [Changing 34 to 34/69](line34.md) and [37 to 37/16](line37.md) finishes both rows after 38/49. Independent builds after adversarial review gave 33 immediate cases, three double and two single withdrawals in the first, and 2,491,635 exact states in the second. Continue with 13, 39 and 3A.
 
 [Four missing assignments](fourzero.md) now permits nonnegative slacks with one zero in the smallest maximizer. The reviewed proof uses the isolated-demand argument after a bridge. Next try to extend the choice of opening to two zeros or a larger maximum.
+
+### Two eleven-vertex positions suffice for nineteen
+
+[The two fresh leaves case](line46.md) is complete. Replace 35 by 16 on 46 after 9A/56 57/36. This alone would miss two transpositions already committed to blue 35 after relabeling. Replace 45 by 78 on 67 or 68 after 9A/56 35/46. The three resulting games reduce to seven vertices. The direct exact reader after separate review reproduced 7,840,996 visits and twice 112,879. The earlier conditional reduction still covers all 48 red moves, with the six fresh pairs now proved. The [updated implication](reduce19.md) needs just 13 and 17. Next test new withdrawals before red can play at 3 after 17/56.
