@@ -18,6 +18,8 @@ Define $b_i=(l_i-s_i)/2-1$ and $t_i=s_i+2$. Reaching $b_i$ red incidences at eve
  D=\max_X d(X),\qquad d(X)=2\sum_{i\in X} b_i-I(X)=e(X)-\sum_{i\in X}t_i.
 ```
 
+[Opposing last rounds](nobluezero.md) show that for $r\ge3$ each active vertex satisfies $|s_i|\le l_i-2$. In particular every degree-two vertex must start at zero. [A six-edge check](lastsix.md) restricts the final rounds of any light play of the strict strategy in which the negative vertex receives at most one red during these rounds.
+
 Each row below gives a sufficient hypothesis for the two-center conclusion.
 
 | Hypothesis | Where to start |
