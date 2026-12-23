@@ -17,7 +17,7 @@ The extra win condition matters. On six vertices $(1,2,2,3,3,5)$ as a list of or
 | 7 | Yes | Yes |
 | 8 | No | Yes |
 
-This finite result excludes the symmetry requirement as a general strategy covering every order from four. The tests of high scores do not imply an all-order strategy.
+[A parity strategy](odddegrees.md) excludes symmetry for every order congruent to four modulo eight, even if Bob is allowed to lose the comparison on the extremes. The tests of high scores do not imply an all-order strategy.
 
 ## Characterization by one complement
 

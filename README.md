@@ -152,7 +152,7 @@ The command checks all the required transitions, replays the marked eight-vertex
 
 [Splitting every crossing block evenly](balblock.md) allows Alice to force a win. She can defeat such a commitment [after a whole star](balstar.md) and [through a quadratic number of rounds](baltime.md) on suitable openings.
 
-[Playing on a small set](smallset.md) forces a **quadratic delay** for a fixed number of uncovered vertices. This works even without requiring a Bob win in the degree comparison. [An induced tree argument](treecharge.md) doubles the deficit estimate for pairs outside the support. With $4\le k=o(n)$ vertices allowed to remain uncovered, the resulting delay is at least $(1-o(1))n^2/(8k)$ moves.
+[Playing on a small set](smallset.md) forces a **quadratic delay** for a fixed number of uncovered vertices. This works even without requiring a Bob win in the degree comparison. [An induced tree argument](treecharge.md) doubles the deficit estimate for pairs outside the support. With $4\le k=o(n)$ vertices allowed to remain uncovered, the resulting delay is at least $(1-o(1))n^2/(8k)$ moves. [The same obstruction for arbitrary groups](treegroups.md) gives a quadratic delay for linearly many groups of sizes not divisible by four and fixed $k$.
 
 **General limit on the opening.** The [sharp star bounds](star.md) determine how many pairs Bob can withdraw after Alice plays only at the mark, while guaranteeing nonpositive pair sums and keeping its exterior contribution at most two. Even if he chooses when to declare his pairs within the rounds Alice can force, the core must retain at least $`N-2\lfloor(3N-2)/8\rfloor`$ vertices. This limit is attained. Run `python3 -B star.py` to test the construction.
 
