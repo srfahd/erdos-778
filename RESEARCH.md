@@ -1425,3 +1425,7 @@ For R3 in the eleven-vertex stars, giving both undecided leaves positive signs a
 The [pending row strategy](pendingrow.md) uses a blue edge between two clean negatives after Alice's first leaf edge in either R game. If Alice plays twice outside the sixteen links before they fill, Bob can take a full row, guaranteeing a score of at most minus four in the removed pair. A Hall bound applies to the core, reserving four edges when there is danger of a score of five. A reviewer checked the timing and arithmetic, and the script reproduced 186,240 and 161,616 ordinary cases and 1,680 reserved cases at each stage.
 
 The [adversarial check](rowlimit.md) shows that the exact-balance case without a move inside the core cannot simply be left to the end. Alice wins in all nine types if Bob stays on the sixteen links. This holds even with arbitrary adaptive blue choices among them. Searching for immediate commitments worked in six types, a further round resolved 317 and 256, and up to two further rounds gave 378. A reviewer reproduced all nine runs and checked both the unrestricted blue choices inside the block and the later objectives. Next try leaving the links early, or change the very first reply to the leaf edge.
+
+### Four choices left in D after 03/89
+
+[Blue 57 loses to red 37](extra34.md). The completed D038957 verification adds 435,768,505 visits and 1,590,399,002 blue replies. A reviewer checked the reply, cumulative log and total of 25,924,999,854 blue replies across both groups. The remaining blue choices here are 58, 59, 78 and 79.
