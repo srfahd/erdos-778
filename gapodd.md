@@ -4,7 +4,7 @@ Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
 Consider [Erdős 778(iii)](https://www.erdosproblems.com/778). Suppose Bob can play first and win strictly on a core of order $m$. Let $t$ be the final largest blue-minus-red score there before exterior contributions. Each core vertex gaining at most one in red-minus-blue score from outside preserves the nonpositive comparison on the core, since the strict victory there gave a margin of at least two in signed scores. In particular the full game has some score at most $1-t$. On adding $2h+1$ vertices it would suffice to keep $h$ exterior pairs at nonpositive sums and the last exterior vertex at score at most $t-1$.
 
-The [degree count](degree.md) gives $t\ge 3$ when $m$ is even, $t\ge 4$ when $m\equiv1\pmod4$, and $t\ge2$ when $m\equiv3\pmod4$. We test the resulting bounds one and two. The argument leaves room for the weaker bound three when $m\equiv1\pmod4$.
+The [degree count](degree.md) gives $t\ge 3$ when $m$ is even, $t\ge 4$ when $m\equiv1\pmod4$, and $t\ge2$ when $m\equiv3\pmod4$. We test the bounds one and two. The [strategy with a stronger degree guarantee](gapfive.md#what-suffices) gives $t\ge4$ in the second odd residue too. Thus the bound three, outside this obstruction, suffices for every odd $m\ge5$ when such a strict win exists.
 
 **Proposition.** Fix $h\ge1$ and $m\ge 2h+4$. Set $L=2$ if $h$ is even, $L=1$ if $h$ is odd. On $K_{m+2h+1}$ Alice can prevent the following plan.
 

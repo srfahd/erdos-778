@@ -1,4 +1,4 @@
-# Five extra vertices in one residue class
+# Five extra vertices for every odd starting order
 
 Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
@@ -7,13 +7,15 @@ signed score of a vertex is its red degree minus its blue degree.
 Write $A$ for the orders at which Alice, moving first in red, can
 force her maximum degree to exceed Bob's.
 
-**Theorem.** If $m\in A$, $m\ge5$ and $m\equiv1\pmod4$, then
+**Theorem.** If $m\in A$ is odd and $m\ge3$, then
 $m+5\notin A$.
 
 This gives an additional forbidden gap between Alice wins.
 It does not improve the [density bound](degree.md) by itself.
 The [obstruction for odd gaps](gapodd.md) explains the importance
-of the residue condition in this proof.
+of the parity condition in this proof. For $m=3$ this follows
+from the [known win on eight vertices](adaptive.md). Suppose
+henceforth that $m\ge5$ is odd.
 
 ## What suffices
 
@@ -21,10 +23,22 @@ Bob will play first in blue on a core of $m$ vertices, using
 Alice's assumed winning strategy with colors reversed. By symmetry
 he can prescribe the opening edge. In the core the sum of the
 largest and smallest signed scores is at most $-2$. Some score
-is at most $-4$. Indeed all scores are even and sum to zero
+is at most $-4$. For $m\equiv1\pmod4$ all scores are even and sum to zero
 because the core has an even number of edges. If the minimum were
 at least $-2$ the maximum would be at most zero, forcing all scores
 to vanish, contrary to strict victory.
+
+For $m\equiv3\pmod4$ we use Alejandro Perez-Valseca's
+[`star_strong_iff`](https://github.com/alejandroperezvalseca/erdos-778/blob/3edcb23958b9b50d3ae2adbf68756c5ac776e170/intervals/Star/Sharp.lean#L36-L40),
+whose [proof overview](https://github.com/alejandroperezvalseca/erdos-778/blob/3edcb23958b9b50d3ae2adbf68756c5ac776e170/intervals/README.md)
+explains the strengthening. It gives a strict winning strategy
+that simultaneously forces the winner's maximum degree $D$
+to satisfy $2D\ge m+2$. Use that strategy with colors reversed.
+Then $2D-(m-1)\ge3$ is even, hence at least four. Thus Bob can
+use a prescribed first edge by relabeling and achieve both
+required inequalities. This step cites the Lean result. The
+[original argument](https://github.com/srfahd/erdos-778/blob/1840dab6aced76821bec1d0834d8815a5fa9679b/gapfive.md)
+for $m\equiv1\pmod4$ is independent of it.
 
 Thus it suffices to do all of the following.
 
@@ -123,5 +137,5 @@ Run `python3 -B gapfive.py` to check every ordered pair of active red
 moves for one canonical fresh blue response in between. The program
 constructs all the splits. For each required bound it charges a split
 by the absolute difference in its two incidences and treats every
-singleton as red. For $m=5,9,13$ it checks respectively 783, 4,355 and
-14,399 cases. The proof for all orders above is independent of the check.
+singleton as red. For $m=5,7,9,11,13,15$ it checks respectively 783, 2,024, 4,355,
+8,280, 14,399 and 23,408 cases. The proof for all orders above is independent of the check.

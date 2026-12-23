@@ -424,10 +424,7 @@ pairing if any of the following necessary conditions fails.
    no identical edge remains. She can then preserve it.
 3. For each negative vertex $x$, let $z_x$ count neighbors at
    score zero and let $a_x$ be one if $x$ has a loop and zero
-   otherwise. Then
-   ```math
-                         z_x+a_x\le -s_x .
-   ```
+   otherwise. Then $z_x+a_x\le -s_x$.
    Alice can take the edge from $x$ to each such neighbor in
    turn. Bob has to respond at that neighbor, or Alice can
    preserve its new positive score. By simplicity the response

@@ -9,7 +9,7 @@ def edge(u, v):
 
 
 def check(m):
-    assert m >= 5 and m % 4 == 1
+    assert m >= 5 and m % 2 == 1
     n = m + 5
     x, y, z = 0, m + 3, m + 4
     vertices = set(range(n))
@@ -98,5 +98,5 @@ def check(m):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
-    for order in (5, 9, 13):
+    for order in (5, 7, 9, 11, 13, 15):
         check(order)
