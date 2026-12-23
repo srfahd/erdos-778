@@ -1743,3 +1743,9 @@ In [the position after 38](pressure38.md) there are three nonadjacent low vertic
 ### Unmatched triples are necessary at four sites
 
 [The mixed case](matchedmix.md) rules out opposite signs in equal numbers on every triple, even allowing neutral degree-four rows. Once a row cannot finish at zero, only the extremes of magnitude four can matter for rows. The independent review and reruns checked the 69 smaller boards, with 1,336 distinct projected tests and 3,243,325 C++ cache misses. Next consider two opposite rows on different triples in addition to matched ones.
+
+### Closing 78 on nineteen with two pending edges
+
+[Two links](diamond19.md) suffice for the diamond. Keep 36 and 37 after the 24 withdrawal. If one goes blue before the diamond there is already a reduced corner. If Alice completes all six corner edges, Bob can use both links in different ways to reach the earlier ten-vertex test. This also handles a game on fourteen with three holes and gives a bound of four outside nonpositive pairs on fifteen with up to four initial reds, or five of maximum degree two to four, or six of maximum degree four.
+
+Two independent reviews checked the strategy and the fifteen-vertex consequence. We clarified the exchange of 1 and 2 in the 04/05 case. Reruns checked the 66 prefixes and 21,824 histories on the four shapes, 4,374 further star states and a new ten-vertex test with 84,499,817 verified red choices. This closes both 78 and 89 in this branch of order nineteen. The next application to test is 46/12 67, using 24 before withdrawal with a score sum of minus six.

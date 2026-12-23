@@ -58,7 +58,7 @@ from collections import Counter
 import itertools as it
 
 P = list(zip(range(4, 12, 2), range(5, 12, 2)))
-for e in [(1, 4), (4, 5)]:
+for e in [(1, 4), (4, 5), (1, 2)]:
     counts = Counter()
     for k in range(5):
         for played in co(P, k):
@@ -78,7 +78,12 @@ for e in [(1, 4), (4, 5)]:
                             )
                             <= 3
                         )
-                        counts[k, "fresh"] += 1
+                        D5 = {(0, 1), (0, 2), (0, 3), e, f}
+                        if len(set(it.chain(*D5))) == 4:
+                            assert e == (1, 2)
+                            counts[k, "diamond"] += 1
+                        else:
+                            counts[k, "fresh"] += 1
                         continue
                     clean = [pair for pair in P if set(pair).isdisjoint(D)]
                     assert clean

@@ -22,7 +22,7 @@ Let $D$ be the endpoints of $e,f$ together. There are four vertices in $D$ for d
 
 Withdraw the endpoints of a split avoiding $D$ by taking their common edge in blue. The split may already have been played or may be a newly reserved pair of spokes. Finish all other unplayed spokes at 0 in pairs. This gives score four at 0, including the three initial red spokes. Each remaining vertex now has contribution at most two before counting edges inside the nine, namely its initial unit and at most one from its spoke. A vertex whose spoke is already blue has contribution zero. All crossings from the withdrawn pair cancel. The only occupied edges within the nine are $e,f$.
 
-It thus suffices to obtain three blue edges at every vertex of the nine, reduced to two at any with known blue spoke. The [enumeration](holes19.py) checks the initial splits, the labeled exceptions and 8,748 cases with a three-edge star and a fourth edge incident with one leaf or disjoint. The [reader](holes19.cpp) checks these sufficient cases.
+It thus suffices to obtain three blue edges at every vertex of the nine, reduced to two at any with known blue spoke. The [enumeration](holes19.py) checks the initial splits, the labeled exceptions and 8,748 cases with a three-edge star and a fourth edge incident with one leaf or disjoint. A further 4,374 cases with the fourth edge joining two leaves check the extension, separating the initial diamonds. The [reader](holes19.cpp) checks these sufficient cases.
 
 * For disjoint edges one reduced vertex suffices, on or off the edges.
 * For adjacent edges one reduced vertex on the path or two reduced vertices outside it suffice.
@@ -54,6 +54,8 @@ Withdraw 15 and 24. They have score sums zero and minus seven. Split 25 with 35,
 Vertex 3 now has score at most three including the two possible extra points from 35 and 34. Its thirteen remaining edges are those to the other survivors except 0. Pair twelve and concede the last one. This keeps 3 at most four. The remaining fourteen have holes 06, 07 and the last red edge, with their contributions. Add a unit at every vertex for the edge to 3. At 0 this unit covers the possible point from 04 instead.
 
 On the first red inside the fourteen join two untouched vertices in blue and withdraw them with sum zero, splitting all crossings. The twelve remaining vertices now have a unit each and four red holes of maximum degree at most three. With 89 the two forbidden shapes are impossible. With 78 they require 08, 67 or 68. Once the units are added, exchanging 0 with 7 and 6 with 8 simultaneously preserves this path and exchanges 08 with 67. Apply the claim. Any maximum within a withdrawn pair is covered by its partner, and any maximum elsewhere is at most four and covered by the minimum on 24.
+
+[The two-link extension](diamond19.md) also settles 78, including the three previously exceptional moves.
 
 ## Verification
 
