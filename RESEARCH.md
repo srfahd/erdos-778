@@ -1717,3 +1717,7 @@ In [the position after 38](pressure38.md) there are three nonadjacent low vertic
 [The restriction after 38](once38.md) still gives a red win with one early blue move on the eight at any time. Independent review and reruns checked 240 profiles, 233 successful, 338 ordered pairs at the root and 2,803,221 low states. Allow more early entries or change the preceding blue sequence.
 
 [Matching triples by support](matchedfour.md) extends the four-site argument. The independent review checked the two different objectives required when deleting opposite rows and restoring them. Under this matching all degree-four rows must be neutral. Study the case with matched triples but no degree-four rows.
+
+### Two further exclusions in X
+
+[The answer 18](extra34.md) works after 07 and 09. The new checking traversal covered 504,983,079 visits and 2,270,675,004 blue choices. A separate review checked the log and the two independent swaps. Next test 23.

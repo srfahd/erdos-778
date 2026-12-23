@@ -4,7 +4,7 @@ Fahd AfwAllah · 22 December 2026 · [AI disclosure](README.md#disclosure)
 
 Use [the positions and rules for T](responses.md). The following results concern a specific earlier approach to [Erdős 778(iii)](https://www.erdosproblems.com/778). The [proof for sixteen](win16.md) works independently of these outcomes.
 
-**In X after blue 28, red 18 is the unique winning reply.** The positive strategy for Alice passed a separate verifying traversal over 5,058,964,989 blue moves counting repeated visits. For the other 33 choices the [x28 stream](five.txt) proves a Bob win. **After 18 in X, Alice wins uniquely by taking 28.** The traversal verified 6,046,138,540 visits and 29,265,562,244 blue choices. The [x18 certificate](certificates/five/x18.xz) excludes the other 33 moves, with 2,069 replies before commitment and 7,787,613 after commitment. Both readers check the exclusion. After 03 the verified red answer is 18. The swap of 3 and 4 preserves X and fixes this reply. Thus six blue moves in X are excluded, namely 16, 26, 28, 18, 03 and 04.
+**In X after blue 28, red 18 is the unique winning reply.** The positive strategy for Alice passed a separate verifying traversal over 5,058,964,989 blue moves counting repeated visits. For the other 33 choices the [x28 stream](five.txt) proves a Bob win. **After 18 in X, Alice wins uniquely by taking 28.** The traversal verified 6,046,138,540 visits and 29,265,562,244 blue choices. The [x18 certificate](certificates/five/x18.xz) excludes the other 33 moves, with 2,069 replies before commitment and 7,787,613 after commitment. Both readers check the exclusion. After 03 the verified red answer is 18. The swap of 3 and 4 preserves X and fixes this reply. After 07 the verified answer is also 18. The swap of 7 and 9 preserves X and fixes 18, covering 09. Thus eight blue moves in X are excluded, namely 16, 26, 28, 18, 03, 04, 07 and 09.
 
 In B, after any of **03, 04, 05, 06, 07, 08, 09** Alice wins with 18. After **23 or 24** she wins with 13 or 14 respectively. The swap of 3 and 4 preserves scores and available edges in B. It gives the results for 04 and 24 from those for 03 and 23. After 25, 27 and 29 the winning red replies used here are respectively 15, 17 and 18.
 
@@ -21,7 +21,7 @@ work=$(mktemp -d)
 c++ -O3 -std=c++17 redT.cpp -o "$work/red"
 "$work/red" X28
 "$work/red" X18
-"$work/red" X03
+"$work/red" X03 X07
 "$work/red" B18
 "$work/red" B03 B05 B06 B07 B08 B09 B23 B25 B27 B29 B35 B36 B37 B38 B39 B58 B59 B67 B78 B79 B89
 "$work/red" B13 B15
@@ -30,4 +30,4 @@ c++ -O3 -std=c++17 redT.cpp -o "$work/red"
 sh check_responses.sh streams
 ```
 
-Keep assertions enabled. These commands can take several hours. In our run the group of twenty-one B checks examined 16,613,786,903 blue choices. The B13 and B15 command examined 27,027,523,644 blue choices, including 12,638,686,751 in B13. X03 gave 1,351,072,970 visits and 6,249,242,139 blue choices. The two D commands together examined 32,195,170,857, including 3,123,193,987 more for the last case D038978. The stream check includes the earlier exclusion in X. For the antecedents in X, B and D see [the earlier commands](responses.md#5-reproduction) and [the four spokes](d89.md).
+Keep assertions enabled. These commands can take several hours. In our run the group of twenty-one B checks examined 16,613,786,903 blue choices. The B13 and B15 command examined 27,027,523,644 blue choices, including 12,638,686,751 in B13. X03 gave 1,351,072,970 visits and 6,249,242,139 blue choices. X07 added 504,983,079 visits and 2,270,675,004 blue choices. The two D commands together examined 32,195,170,857, including 3,123,193,987 more for the last case D038978. The stream check includes the earlier exclusion in X. For the antecedents in X, B and D see [the earlier commands](responses.md#5-reproduction) and [the four spokes](d89.md).
