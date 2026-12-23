@@ -19,7 +19,7 @@ edges remained to $b$. She can ensure that $e$ still goes
 blue. If Bob plays it now she takes either remaining edge.
 If Bob instead takes one of $a,f$, she takes the other and
 leaves him $e$. Thus compared to the original play precisely
-$b$ and one edge in $\{a,f\}$ change colors. Neither touches
+$b$ and one edge in $`\{a,f\}`$ change colors. Neither touches
 $w$. Some endpoint of $b$ gains two by simplicity and
 no vertex drops below minus two, contradicting strictness.
 
