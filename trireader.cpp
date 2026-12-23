@@ -54,7 +54,7 @@ struct Game {
   Key key() const {
     int p[12];
     long long w[12], z[12];
-    int spokes = 0;
+    int total = d[c];
     for (int i = 0; i < c; ++i) {
       int n = 0;
       for (int j = 0; j <= c; ++j)
@@ -62,10 +62,10 @@ struct Game {
       if (!(initialSpokes >> i & 1))
         --n;
       p[i] = i;
-      spokes += free(i, c);
+      total += d[i];
       w[i] = 325 * free(i, c) + 15 * d[i] + n;
     }
-    assert(d[c] == 8 - spokes);
+    assert(total == 4);
     for (int i = 0; i < c; ++i) {
       z[i] = w[i] * 7773141;
       for (int j = 0; j < c; ++j)
@@ -153,6 +153,8 @@ struct Game {
     };
     process(x, y, -6, (mode & 1) ? n : -1);
     process(i, j, 0, (mode & 2) ? n + (mode == 3) : -1);
+    for (int a = 0; a < b.n; ++a)
+      assert(!b.single(a));
     assert(b.fixed());
   }
 
@@ -271,7 +273,7 @@ int main() {
           ++n[x];
           ++n[y];
           ++n[z];
-          if (n[9] == 3 || n[10] == 3)
+          if (n[9] == 3)
             continue;
           bool sorted = true;
           for (int i = 5; i <= 8; ++i)
@@ -294,7 +296,7 @@ int main() {
           g.visit();
         }
   }
-  assert(cases == 39 && proof.empty());
+  assert(cases == 40 && proof.empty());
   printf("%d roots, %lld visits, %lld blue choices, %lld finishes\n", cases,
          visits[0], records[1], records[0]);
   printf("%lld direct pairs, %lld other pairs, %lld nested, %lld one sum, %lld "

@@ -18,7 +18,7 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
-[The third spoke round](threebase.md) now reduces the first two interruptions involving positive leaves to two families. In [one of the remaining histories](deflect.md) Bob can take 29 before Alice reaches five. [The blue triangle](trireader.md) gives 39 further cases, completing the interruption at 9A. This is part of the strategy for the marked game leading to order twenty-one.
+[The third spoke round](threebase.md) now reduces the first two interruptions involving positive leaves to two families. In [one of the remaining histories](deflect.md) Bob can take 29 before Alice reaches five. [The blue triangle](trireader.md) gives 40 further cases, completing the interruption at 9A and all the repeated contacts for 39 except the separate branch with a red edge 12. This is part of the strategy for the marked game leading to order twenty-one.
 
 **[An exact test with a row allowance](fullbonus.md)** covers a core with any surplus $b\ge0$ of blue edges. Allow positive scores in the crossing rows totaling up to $2b$. With enough fresh rows Bob can meet this bound and keep the exterior comparison nonpositive precisely when the labels can be paired with opposite scores, the free internal edges have the required parities, and each row's score covers its unmatched links. This test permits the choice of pairs to be deferred throughout the game.
 
