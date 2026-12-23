@@ -1399,3 +1399,7 @@ A [potential at multiple heights](heatrows.md) gives a bounded number of complet
 ### A triangle with three positive scores
 
 [Permuting just the triangle](tripcert.md) cannot give the required linked bound with two alternative payments and a single prescribed sign. Letting two further leaves enter the comparison gives four local certificates, two with the payment protected before the last spoke under the partner-orbit condition. A reviewer checked the obstruction, all four vectors and the assumptions needed for previous moves and protection. A red capture of an unprotected payment or additional occupied crossings at the five leaves still need separate treatment.
+
+### Five additional interruptions in the high-center stars
+
+[Extend the urgent rule through the third interruption](fivestar.md), allowing a different payment when an intended edge is taken on either of the next two interruptions. The K401 and F5 transcripts give 36,507 and 5,746 bytes with 16,856 and 2,464 replies. The checker reproduced 227, 280, 92 and 299 representatives for the four first types. A reviewer checked the timing and independently regenerated the extra transcript. This covers five further interruptions in either positive game on eleven with unrestricted play after the last spoke. It is not yet a full solution of those games. Try using a self-contained reply table in place of selected safe third payments so that a sixth interruption can be absorbed as well.
