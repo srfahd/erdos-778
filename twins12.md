@@ -19,6 +19,8 @@ single hypothesis implies the marked and two-leaf games on fourteen
 used in [the reduction](upto21.md), and adding D suffices for order
 twenty. These are conditional statements. We have no proof of W here.
 
+**Update.** [The proof of L](twelveL.md) now gives R without any hypothesis. The diagonal response below is no longer needed.
+
 ## Two special continuations
 
 If a position with Alice next is winning for Bob, he can also win when

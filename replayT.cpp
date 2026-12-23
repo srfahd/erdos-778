@@ -80,6 +80,7 @@ void verify(Board h, int round) {
   openSeen.insert(k);
 }
 
+#ifndef REPLAY_T_LIBRARY
 int main(int argc, char **argv) {
   if (argc > 1 && string(argv[argc - 1]).find("except=") == 0) {
     string edges = string(argv[--argc]).substr(7);
@@ -137,3 +138,4 @@ int main(int argc, char **argv) {
   }
   fclose(file);
 }
+#endif
