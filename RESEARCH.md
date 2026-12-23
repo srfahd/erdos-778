@@ -1517,3 +1517,7 @@ The independent verification traversal [after X18](extra34.md) completed in 18,7
 ### The third positive and a fresh leaf
 
 [The 337 path](path337.md) settles a second class of the nine in the two star stages. The path ends by changing the two withdrawn vertices and bounding each by an existing maximum of four. This avoids requiring a nonpositive sum for that pair. An independent reviewer checked the reduction, coverage and recursion. We reproduced the 224 exits and 81 endings, 9,927,932 calls and 1,480,575 fixed replies. The next test is 317, which can reach the same path after permuting the three positives.
+
+### Turn order in the obstruction
+
+[The transfer and star construction](columnorder.md) answers the scheduling question for the two-copy column obstruction. The first solution used alternating cycles at fifty or more leaves. Taking transfers from two candidate centers instead gives a direct argument from six leaves and allows every spare. The review checked the two kinds of final move, the boundary at six and the counts. The script reproduced 8,100 schedules. The obstruction still assumes the requirement of splitting every column and the prescribed cross-board replies.
