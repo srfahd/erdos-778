@@ -1819,3 +1819,7 @@ The responses [involving 8](among17.md) and [the last two paths](last17.md) sett
 ### Playing 49 in the remaining fresh-leaf case
 
 The [reply 49](after49.md) to 38 works for every continuation outside a list of eighteen. This reduction uses a blue move on the eight other vertices, which was missing from an earlier restricted strategy. An independent review and rerun checked 41 stages and 1,511 immediate replies in the first part, rising to 84 stages and 2,948 replies with 104,330 fixed replies in total. The eighteen paths are sufficient cases and may coincide under further symmetries. Next target their common red choice at 5.
+
+### Allowing only one exceptional row
+
+[The sharper first-player test](startone.md) removes the two-row exception and permits at least b minus two protected rows, whenever that many are available. The improvement uses a same-column reply on the special pair and a separate ending with four permitted rows. The proof passed adversarial review. The small ending check gave 80, 80, 288 and 192. What remains is to arrange the core strategy with at most five specified open rows subject to the one-row test.
