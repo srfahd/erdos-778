@@ -1643,3 +1643,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### End of 314
 
 [Red 36 loses](final314.md), completing the fourth of the nine types in the auxiliary game. The independent audit and another run checked 446 ordinary and twelve strong withdrawals with 571,511 calls and 1,499 fixed replies. The only other prefix in the four-prefix reduction is 13/9A 23 in 313, with an optional split of row 0. Test 45 there.
+
+### One missing assignment
+
+[Deficiency one is impossible when all initial scores are at least minus one](onefailure.md). Start with an edge inside the smallest deficient set. This eliminates the deficiency and leaves every tight set disjoint from both ends. If a second saving is needed, the tight sets threatened by the blue response have a common tight intersection meeting that response. The independent reviewer checked this argument and the exceptional four-vertex shape. Next consider two missing assignments, or vertices with initial score minus two. The [regular-graph degree game](https://arxiv.org/abs/2608.11007) has separate degree targets for the players. Its minimum-degree guarantee alone does not give the comparison required here.
