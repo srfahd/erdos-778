@@ -1443,3 +1443,7 @@ Two independent reviews examined the priority changes, hub identification, the t
 ### A single move in the core
 
 [The one-exception test](singleexit.md) covers 313 and 215 when Bob can choose one early blue move in the core but otherwise splits the rows. Alice can predetermine her eight openings. A reviewer checked the sign of the retained link, the lower bounds, the reader and the command. Verification reproduced all 225 and 241 positions and 818,197 and 2,943,498 fixed replies. Two early moves in the core leave many cases beyond this argument. Next investigate using this additional freedom or combining a change of row with a move in the core.
+
+### Disjoint paths and cycles
+
+[The degree-two proof](degreeduel.md) allows arbitrary disconnected triangle-free interruption graphs and more. Each triangle must be a component and no edge may dominate all the leaves. Only groups that actually need payments must pass the orbit test. In the linked strategy the unique obstruction requires exactly half the links in red when Bob takes the last spoke in blue. A degree-sum bound rules it out. The same bound with a strict case analysis prevents running out of moves before the terminal exchange. An independent reviewer checked these implications. The test confirmed the inequalities and grouping condition on 4,588 graphs including 1,858 of maximum degree at most two and 44,280 ordered disjoint edge pairs. A spanning star has a dominating edge and lies outside this test. Next treat forests of stars and investigate balanced dominating edges.
