@@ -1951,3 +1951,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 [Cutting the tree obstructions](cuttrees.md) gives [a local strategy at deficiency two](secondzero.md) with one zero and at least two units of slack above one. The earlier examples show that neither smaller value suffices without more hypotheses. Both arguments received independent review. Next apply the cutting lemma directly to an opening at deficiency three.
 
 [Three missing assignments with zero slacks](threezeros.md) gives the classification for maximum deficiency at most three and all scores at least minus two with up to two scores of minus two. Only the smallest maximizer needs the restriction on zeros. The proof includes three zeros there with two units of excess. Both connected and separated cases passed review. Next investigate deficiency four with one zero.
+
+### Upper scores through deficiency eight
+
+[Short paths](positivepaths.md) excludes scores of three or more and paths of up to three edges between scores of two through positive vertices, assuming positive slack and deficiency at most eight. Audited independently, including the case of six other vertices in which the extremal deficiency determines the first two rounds. Next test how far the argument extends with negative scores, or with more rounds before the final attack.

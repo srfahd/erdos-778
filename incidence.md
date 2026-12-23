@@ -41,6 +41,8 @@ Here $d(V)=2r+2-2n$ on the active set. This explains why the final row only need
 
 [Changing the demands](upperhall.md) bounds all initial scores by two. With minimum at least minus three, the vertices of score two are independent. The smallest set attaining maximum deficiency among the demanded vertices is either a single vertex of slack minus two or two disjoint trees. This holds both when [there are more vertices than rounds](twotrees.md) and when [the counts agree](cyclicboard.md), by [excluding an isolated demand next to a cyclic board](lonelycycle.md). Each tree vertex has slack equal to its degree in that tree minus one, including for a one-vertex tree. These are necessary conditions only.
 
+A [short path argument](positivepaths.md) works through deficiency eight when all slacks are positive. Initial scores are then at most two and any two vertices with that score are at distance at least four in the positive subgraph.
+
 ## Reproducing the checks
 
 [Cutting the trees](cuttrees.md) also gives a [local strategy with one zero and extra slack](secondzero.md). [Counterexamples for local boards](limitboard.md) show why increasing the deficiency or permitting another zero slack can invalidate the strategy. Run `python3 -B limitboard.py` for the finite examples.
