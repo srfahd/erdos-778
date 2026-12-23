@@ -1329,3 +1329,7 @@ The [one-round reduction](oneround.md) changes the reply on the second red spoke
 ### Allowing red edges inside the core
 
 [The stronger result](fourfast.md) lets Bob wait until up to $\lfloor m/2\rfloor-\lceil\sqrt m/2\rceil-22$ red edges have been played in his chosen core, provided blue has more edges there. The proof uses a matching opening, an accelerated way of increasing the maximum on the four outside vertices and the potential from the earlier obstruction. A reviewer checked the row count after a departure, the rounding at a positive star, the spare moves and the final potential inequality. The basic limitation is the row bound. Open directions include letting two rows reach two or using a smaller imbalance in the core.
+
+### Two fresh leaves in P13
+
+[Two more star branches](fresh13.md) in P13 lead to certificates 134 and 378. These pass independent replay with and without the Hall shortcut. The paper gives the counts with the shortcut disabled. Using it instead gives 656,101 and 301,842 fixed replies. The reviewer checked the 18 splits, all 16 red choices and the two stored streams. We discarded a second proof for 145, equivalent to 134 by relabeling fresh vertices. The same generator failed to certify 212, 312, 317, 215, 256 and 113. In particular removing two negatives after taking one more spoke does not currently resolve the two [high-center interruptions](high17.md). Try responding before committing to that withdrawal.

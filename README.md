@@ -78,7 +78,7 @@ The [reduction to a fourth red move of 15](close17.md) now leads to the full pro
 
 A different [sufficient position](single17.md) follows `01/02 13/12 03/23` and a red edge avoiding these four vertices. In this position Bob [has to allow a red majority in some row](cross17.md) of four crossing edges. The proof holds with any core of order at least thirteen. At order seventeen, [even nine guaranteed rows suffice for Alice](nine17.md). On larger boards in this family, a winning Bob strategy can protect only [a sublinear number of rows](fraction.md).
 
-The [older five-game reduction](seventeen.md) includes two interruptions when the [center has score four](high17.md). In these games [an immediate pair withdrawal fails under two stated guarantees](withdraw17.md). Bob wins on [nine vertices even when Alice plays the first three edges consecutively](preload.md) and from a [completed split star on the marked thirteen](split17.md).
+The [older five-game reduction](seventeen.md) includes two interruptions when the [center has score four](high17.md). In these games [an immediate pair withdrawal fails under two stated guarantees](withdraw17.md). Bob wins on [nine vertices even when Alice plays the first three edges consecutively](preload.md) and from a [completed split star on the marked thirteen](split17.md). Two further [interruptions on fresh leaves](fresh13.md) are covered after three or five rounds.
 
 The [submission of the earlier reductions and related results](SUBMISSION16.md) was acknowledged under **adx9bq**.
 
