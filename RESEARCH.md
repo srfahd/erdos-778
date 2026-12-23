@@ -1419,3 +1419,9 @@ For R3 in the eleven-vertex stars, giving both undecided leaves positive signs a
 ### Alice wins V
 
 [The 39 table](win39.md) covers all 29 blue choices at 39. In particular 17 loses uniquely to 67 and 15 loses to 59. The five red verification groups sum to 68,162,576 visits and 221,146,461 blue replies. The first reviewer checked all 29 replies, including the last two prescribed initial choices, the legal moves and the equivalent search options. The original search on 15 stopped without a reply. Admitting a provisional low score of minus four and all candidate red moves allowed the proof with 59. The positive result uses the full checking traversal. The remaining question here is whether Bob can change 79 after C 08 18 19 89 or must change an earlier move.
+
+### An opening between two negatives and its limitation
+
+The [pending row strategy](pendingrow.md) uses a blue edge between two clean negatives after Alice's first leaf edge in either R game. If Alice plays twice outside the sixteen links before they fill, Bob can take a full row, guaranteeing a score of at most minus four in the removed pair. A Hall bound applies to the core, reserving four edges when there is danger of a score of five. A reviewer checked the timing and arithmetic, and the script reproduced 186,240 and 161,616 ordinary cases and 1,680 reserved cases at each stage.
+
+The [adversarial check](rowlimit.md) shows that the exact-balance case without a move inside the core cannot simply be left to the end. Alice wins in all nine types if Bob stays on the sixteen links. This holds even with arbitrary adaptive blue choices among them. Searching for immediate commitments worked in six types, a further round resolved 317 and 256, and up to two further rounds gave 378. A reviewer reproduced all nine runs and checked both the unrestricted blue choices inside the block and the later objectives. Next try leaving the links early, or change the very first reply to the leaf edge.
