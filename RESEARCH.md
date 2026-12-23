@@ -1379,3 +1379,7 @@ Two reviewers rechecked the corrected argument including the exchange with four 
 ### Early linked withdrawals on a large clique
 
 A [potential at multiple heights](heatrows.md) gives a bounded number of complete rows needed to force a positive comparison whenever the withdrawn block has positive total score and even fixed size. This leads to an [obstruction to two early withdrawals](twoplans.md), even allowing adaptation inside each exterior game. It rules out applying the two-choice comparison directly at bounded depth with these guarantees. A reviewer examined the ceiling in the potential inequality, the restart after a departure, the count of positive rows by averaging, and the final parity argument. The obstruction does not cover play that depends on the evolving core. Look instead for an adaptive way to link the two plays as the spokes fill.
+
+### Five choices left after D 03/89
+
+[After blue 48](extra34.md), red 18 wins. The symmetry also excludes blue 49 with reply 19. Both groups together now have 6,589,797,708 visits and 24,334,600,852 blue replies. A reviewer checked the completed traversal and totals. There are five blue moves left here. In C the attempt 18/17 hit the 50 million positive entry limit after over 8.7 billion calls. Trying to prove that 89 wins for Alice after 18/19 instead failed at Bob's reply 79, also with the red search threshold moved down to minus three. Neither failure proves the other player wins. The next step is a direct variable-threshold blue search on 89/79.
