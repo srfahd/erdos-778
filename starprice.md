@@ -94,8 +94,7 @@ Use its chord and $\sum l_v\le2k$ to bound the total by
 ```math
  \begin{aligned}
  N f(0)+8 f(k/4)
- &\le e^{-9L/N}+8N^{-9/16} e^{-27L/(8N)}\\
- &\le e^{-3L/N}(1+8N^{-9/16}) < 1.
+ &\le e^{-9L/N}+8N^{-9/16} e^{-27L/(8N)}\\ &\le e^{-3L/N}(1+8N^{-9/16}) < 1.
  \end{aligned}
 ```
 For the last inequality, $8N^{-1/16}<3\sqrt{2\log N}$ at $N=19$ and thereafter by monotonicity. This proves the claimed bound simultaneously at every ordinary leaf.

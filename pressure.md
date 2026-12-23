@@ -27,8 +27,7 @@ Put $a=n-r$ and $\eta=1$ if $v\in Y$, zero otherwise. The total initial demand i
 We show that there is a pair $C\subset Y$ such that, writing $B=\sum_{i\in Y\setminus C} b_i$ and $j=|C\cap\{x,u,w\}|$,
 ```math
  B\le\begin{cases}
- 3+\eta-j & a+\eta=1,\\
- 5-j & a+\eta=0.
+ 3+\eta-j & a+\eta=1,\\ 5-j & a+\eta=0.
  \end{cases}
 \tag{1}
 ```
