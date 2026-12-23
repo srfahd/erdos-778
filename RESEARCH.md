@@ -1347,3 +1347,7 @@ Two independent cross-checks and a separate adversarial review gave no outstandi
 ### Early stars of arbitrary size with two unrestricted leaves
 
 For [the even-order strategy](coverlate.md), a growing size limit on a star can be removed unless the first interruption comes when only $xt$ remains and a particular negative leaf becomes saturated. Failure there requires a three and otherwise only scores of absolute value one. The independent reviewer confirmed 8,948 nonterminal states, 54,145 stopping transitions, six exceptions at order ten and 2,000 sampled runs. The proof now specifies that the preceding turn is in the game with separated pairs omitted. The remaining board has one missing edge with endpoint scores of minus one and one. We need to exclude an ending with every score of absolute value one in the even clique left over.
+
+### Another round at the high center
+
+In [the two interrupted stars](lowstar.md) answer with another spoke and delay withdrawal until the next round. Two new nine-vertex proofs G2 and G3 and the previous K401 now handle 22 choices at each stage. Four further choices at stage two advance to stage three. Three response types remain at stage two and six at stage three. Both proofs passed the standalone reader. The reviewer also reran both with the direct verifier. The direct full search on eleven is expensive. Try eliminating each remaining type separately by finding new nine-vertex withdrawals.
