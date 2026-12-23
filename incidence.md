@@ -20,6 +20,8 @@ Define $b_i=(l_i-s_i)/2-1$ and $t_i=s_i+2$. Reaching $b_i$ red incidences at eve
 
 [Opposing last rounds](nobluezero.md) show that for $r\ge3$ each active vertex satisfies $|s_i|\le l_i-2$. In particular every degree-two vertex must start at zero. [A six-edge check](lastsix.md) restricts the final rounds of any light play of the strict strategy in which the negative vertex receives at most one red during these rounds.
 
+[Opposition with a blue opening](oppose6.md) or [a red opening](oppred6.md) forces a $K_{2,3}$ or a diamond among the final six moves of Bob's strict strategy. In particular every critical graph with at least six edges contains a four-cycle. The proof compares [the two shifted histories](lastcouple.md).
+
 Each row below gives a sufficient hypothesis for the two-center conclusion.
 
 | Hypothesis | Where to start |
