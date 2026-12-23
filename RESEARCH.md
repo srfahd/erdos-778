@@ -1635,3 +1635,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### First of the four prefixes
 
 [The 14/9A 15/16 line](fork314.md) in 314 is closed. The independent review and another run checked 338 ordinary withdrawals and 57 strong ones, with 6,484,270 calls and 603,757 fixed replies. The remaining choices are 14 plus 25, 13 plus 14 and 13 plus 23.
+
+### Red 25 and red 13 after 14
+
+[The 25 branch](pair314.md) after 14 is settled. [The 13 and 14 branch](narrow314.md) narrows to a single history ending in 36 with no preceding splits. Both move orders use the same state after the second red choice. The review and production runs checked 405 and 633 ordinary withdrawals and twelve and nine strong ones respectively. Try withdrawing a different pair after 36.
