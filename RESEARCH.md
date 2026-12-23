@@ -1689,3 +1689,9 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### The fresh pair at the second stage
 
 [Case 256](leaves256.md) reduces to 9A/56 57/36 46/35 38, including a transposition from 35/46. The separate review checked all 46 choices after 9A/56 and the two withdrawals. The new reader can use all eleven vertices until changing to a target. It reproduced 544 immediate commitments, 791 later ones and eight adaptive starts. A priority search focused on the three negative vertices did not close the final 38. Test a reply on 4 or change the earlier 46/35.
+
+### Two tables after a move from a positive leaf
+
+[Cases 213 and 215](early213.md) can both start by taking 56. This permits three transfers to direct lines in the 256 table. Independent review and new runs checked 404 and 536 direct commitments and 36 outstanding moves in each table before further symmetry. Test another blue move at the negative leaf under attack.
+
+An alternative at the preceding star would join two positive leaves in blue and immediately withdraw them. It is unsafe to rely on such splits. In the resulting nine-vertex games a search found red openings forcing center score at least four and a floor of minus two. Check whether interleaving those links with play in the nine allows a different strategy.
