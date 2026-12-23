@@ -38,7 +38,7 @@ D_2+D_8\le -4,\qquad D_i\le 3\quad (i\ne 2,8).
 
 This wins by the blue [joint criterion](joint.md#1-the-two-vertices-can-share-a-target). The [two checks](offAB.cpp) test all 31 intervening moves in A and 33 in B. Holding the intervening edge fixed, exchanging the order of the blue moves gives exactly the same state.
 
-**In B, after blue 28, Alice wins uniquely with 18.** The red verifier checked 2,067,448,063 subsequent blue moves including repeated visits. The 33 alternatives are excluded by the preceding calculation. [After blue 18 in B, Alice wins uniquely with 28](extra34.md).
+**In B, after blue 28, Alice wins uniquely with 18.** The red verifier checked 2,067,448,063 subsequent blue moves including repeated visits. The 33 alternatives are excluded by the preceding calculation. [After blue 18 in B, Alice wins uniquely with 28](extra34.md). [All 35 blue choices in B now lose](extra34.md#alice-wins-b).
 
 **Alice wins A against unrestricted play.** In particular neither of Bob's two choices above rescues the position. After 18 her unique winning reply is 28, and after 28 it is 18. The two separate strategies for Bob in [the earlier dichotomy](five.md) therefore cannot in general be combined even when he can change his mind about the threshold or the witness throughout play.
 
