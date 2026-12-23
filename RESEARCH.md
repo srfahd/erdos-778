@@ -1513,3 +1513,7 @@ Blue 45 also loses to 17 in [the C table](after89.md). Across eighteen direct ch
 ### X after 18 and two more red wins in C
 
 The independent verification traversal [after X18](extra34.md) completed in 18,735 CPU seconds including search, with 29,265,562,244 blue choices. This fourth exclusion needs a separate proof because interchanging 1 and 2 does not preserve the position. We do not yet know whether 28 is forced. The [C table](after89.md) also excludes 46 via 36 and 47 via 17. A reviewer compared the instrumented sources and checked the commands, replies and verification counts. These two groups now give 427,821,375 visits and 1,553,521,530 blue choices in C. Nine replies in C remain after accounting for the two separate arguments.
+
+### The third positive and a fresh leaf
+
+[The 337 path](path337.md) settles a second class of the nine in the two star stages. The path ends by changing the two withdrawn vertices and bounding each by an existing maximum of four. This avoids requiring a nonpositive sum for that pair. An independent reviewer checked the reduction, coverage and recursion. We reproduced the 224 exits and 81 endings, 9,927,932 calls and 1,480,575 fixed replies. The next test is 317, which can reach the same path after permuting the three positives.
