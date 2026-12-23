@@ -1931,3 +1931,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### Completing 27 after 13/9A
 
 [The 26 continuation](corner26.md), [15 and 17](other26.md), [57](last26.md) and [the final 57](final27.md) finish the 27/14 branch. A separate review checked the transfers and strong withdrawals. Fresh builds gave 356, 369, 194 and 260 ordinary exits, with 119,052, 20,235, 58,827 and 88,821 fixed replies respectively. Next address the red moves 19, 29, 34, 37, 39, 45, 47, 49, 78 and 79.
+
+[Negative pairs](negative213.md) and [links to 9 and A](links213.md) close five further representatives after 13/9A. Independent builds after review reproduced 2,540,593 and 1,528,999 fixed replies. The remaining five are 19, 29, 37, 47 and 78.
+
+[Two successive withdrawals](double49.md) settle red 45 and 58 after 38/49 34/59 in the other eleven-vertex game. Two readers reproduced 22,205 and 372,843 states. The remaining representatives there are 15 and 5A.
