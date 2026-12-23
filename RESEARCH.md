@@ -1729,3 +1729,7 @@ In [the position after 38](pressure38.md) there are three nonadjacent low vertic
 ### Changing the first two blue replies in 213
 
 [After 13/9A 14/15](twored213.md), the remaining moves are 16, 19, 1A and 25, with 19 and 1A equivalent. The independent review and a new run reproduced 501 ordinary exits and 18 direct tests, with 942,221 entries and 411,297 fixed replies. This is separate from the 13/56 proof. Next try the branch 25.
+
+### Using 24 to obtain a minimum of minus four on nineteen
+
+[The new move after 89 and 78](holes19.md) uses the existing five-hole theorem on ten together with additional checks on nine and ten. This covers 89 unconditionally. The independent review corrected the labeled list after 78 on the fourteen. Both 08 and 67 make a triangle with a pendant edge, while 68 makes a four-cycle. The separate enumeration checks the four orientations of the two exceptional splits and 8,748 cases of the star rule. Seven fixed games required 167,852,877 verified red choices. The remaining shapes could produce a diamond after a further red move. Taking its missing diagonal and splitting at each high corner with the same four pairs did not suffice for an immediate withdrawal to the fixed-degree test. Try changing the response before the second red attack in a pair.
