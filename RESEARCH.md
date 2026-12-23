@@ -2261,3 +2261,11 @@ The site [verified the unconditional order-sixteen result](https://erdosproblema
 ### Separate review request on the gap of five
 
 The [review of 4xv7mx](https://erdosproblemaday.com/submission/4xv7mx) suggested isolating this theorem. The form had reached its intake cap. A single email requesting review of [the extension to every odd starting order](gapfive.md) was sent on 23 December at 16:52 UTC via the channel offered by the form. See [the record](REVIEW29.md) for scope. Reran `python3 -B gapfive.py` with all six totals as stated. No external decision on this extension is inferred from sending.
+
+### Checkpoint on 23 December 2026
+
+[After 04 in D](extra34.md#after-04-in-d) red 89 wins. The verifying traversal checked 9,042,914,038 blue choices. A second reader checked the prefix, first blue layer, symmetry and correspondence of the logging build to the published source. Nine of the 35 opening moves in D remain in seven classes. X has seventeen exclusions. Its search after 37 proposed 18 but has no completed audit. C after 08 and 18 still needs 17. These are auxiliary lines and are not dependencies of the order-sixteen proof.
+
+The long runs are paused. Resume with D05, X37 and C081817 using the [red verifier](redT.cpp) and the [settings for C](switchC.md). The optional ten-of-twelve and wide-nine searches have no final result. For order twenty the timed replay of `28150377` reached the earlier order-sixteen checks. For continuous timings rerun [the full command](k20games.md) without a pause.
+
+In the third spoke round on thirteen after `39/01 12/03 0y/13` try y = 2, 4, 9 and A. In the first family, 34 and 3A still need play and the other subtrees need a combined check. With y = 9 or A, replying at 9 as soon as the score rises generated much larger trees. The trial with 02 instead of 13 also ran into repeated red contacts exhausting the edges at 0. Next test an adaptive choice at the earlier node, then replay all reachable cases with the [triangle reader](trireader.md) adjusted for these roots. None of these trials certifies the third round. For the proposed transfer by seven with a higher core peak, searches restricted to four repeated red incidences are inconclusive. An alternative is to allow a red edge in the core compatible with the assumed strict strategy. The unrestricted question (iii) remains open.

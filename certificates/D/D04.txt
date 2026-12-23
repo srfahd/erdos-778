@@ -1,0 +1,3 @@
+D04 red 89 calls 97403316779 fixed 48393473036 time 24118.84
+stops single3 296523629 single5 1309808055 pair3 73200023 pair5 524190 intern 17008 slack cache 1377315
+D04 verified cumulative visits 2426628001 blue 9042914038 time 35606.45
