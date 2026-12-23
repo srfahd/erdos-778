@@ -1,6 +1,7 @@
 // Strategy search for P10. Only replay_joint.cpp is needed for verification.
 // A missed strategy or a cache error cannot make that checker accept.
 #include <algorithm>
+#include <cinttypes>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -25,7 +26,16 @@ struct Memo {
     key2 = (b << 1) | v;
   }
 };
+#ifdef JOINT_HEAP_CACHE
+// redT includes several more large caches. Keep these 2 GiB out of
+// the static data segment so small-code-model builds can link.
+#include <memory>
+static auto table = make_unique<Memo[]>(1u << width);
+static auto cap = make_unique<Memo[]>(1u << 26);
+static auto finaltab = make_unique<Memo[]>(1u << width);
+#else
 static Memo table[1u << width], cap[1u << 26], finaltab[1u << width];
+#endif
 inline ll hashkey(ll a, ll b) {
   return ((a * 0x9E3779B97F4A7C15ULL) ^ (b * 0x3C79AC492BA7B653ULL)) *
          0xD6E8FEB86659FD93ULL;
@@ -517,7 +527,7 @@ void emit(int b) {
   if (b < 0 || b > 255 || fputc(b, out) == EOF)
     abort();
   if (++nbytes % 10000000 == 0)
-    fprintf(stderr, "bytes %llu q %zu c %zu cn %llu t %.3lf\n", nbytes,
+    fprintf(stderr, "bytes %" PRIu64 " q %zu c %zu cn %" PRIu64 " t %.3lf\n", nbytes,
             qproved.size(), cproved.size(), cn, clock() / 1e6);
 }
 void emitc(C h) {
@@ -628,7 +638,7 @@ int main(int argc, char **argv) {
   emitq(x, 0);
   if (fclose(out))
     return 2;
-  printf("bytes %llu, open %zu, fixed %zu\n", nbytes, qproved.size(),
+  printf("bytes %" PRIu64 ", open %zu, fixed %zu\n", nbytes, qproved.size(),
          cproved.size());
   return 0;
 }

@@ -4,6 +4,8 @@ Erdős Problem a Day acknowledged receipt under [bqfyx6](https://erdosproblemada
 
 **Review of 23 December** · VERIFIED. The reviewer checked the reduction, the enumeration, the main reader and all groups of `sh check16.sh win`. The two readers rejected truncation, appended data and two tested byte changes in the Q certificate. A further change was accepted with the same counts, consistent with an equivalent choice. The Linux linker issue in the auxiliary `redT.cpp` is separate from the order-sixteen proof.
 
+**Portability update.** [The auxiliary program](redT.cpp) now allocates its three largest inherited tables dynamically. An x86-64 Linux cross-link that previously failed with an out-of-range relocation succeeds with the default code model. The executable was tested natively on macOS with GCC 13.4 and Apple Clang 21. The Linux executable was linked only.
+
 Submitted as a partial result on problem 778 by Fahd AfwAllah with consent to publish. The contact email is omitted here.
 
 ## Links sent

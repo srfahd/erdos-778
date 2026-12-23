@@ -1,5 +1,6 @@
 // Check red strategies after the five T prefixes. Search choices are
 // sufficient only. A negative result gives no counterclaim for blue.
+#define JOINT_HEAP_CACHE
 #define TRIANGLE_PREFIX
 #define PROBE16 1
 #define ALTERNATE16
@@ -313,7 +314,7 @@ int main(int argc, char **argv) {
 #ifdef FIRST_RED
     assert(10 * min(m / 10, m % 10) + max(m / 10, m % 10) == FIRST_RED);
 #endif
-    printf("%s red %d%d calls %lu fixed %llu time %.2f\n", argv[a],
+    printf("%s red %d%d calls %lu fixed %" PRIu64 " time %.2f\n", argv[a],
            min(m / 10, m % 10), max(m / 10, m % 10), calls, cc, clock() / 1e6);
     fflush(stdout);
     Board v(10);
@@ -338,7 +339,7 @@ int main(int argc, char **argv) {
     printf("stops single3 %llu single5 %llu pair3 %llu pair5 %llu intern %llu "
            "slack cache %zu\n",
            single3, single5, pair3, pair5, intern, solved.size());
-    printf("%s verified cumulative visits %llu blue %llu time %.2f\n", argv[a],
+    printf("%s verified cumulative visits %" PRIu64 " blue %" PRIu64 " time %.2f\n", argv[a],
            visitedT, edgesT, clock() / 1e6);
     fflush(stdout);
   }
