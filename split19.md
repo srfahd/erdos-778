@@ -4,7 +4,7 @@ Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
 Use [the position for 213](twored213.md). After 13/9A split any openings of rows 0 and 1 on 9 and A. This handles 19 and 1A by returning to the same policy with row 1 split.
 
-**Reduction.** The only moves still requiring a response, up to relabeling, are 29 and 78. They may arise with the earlier split of either row, both or neither.
+**Reduction.** The only moves still requiring a response, up to relabeling, are 29 and 78. They may arise with the earlier split of either row, both or neither. [The case of 29](red29.md) is now settled, leaving only 78.
 
 The labels 4, 5 and 6 are interchangeable, as are 7 and 8. On 07 take 08 and relabel the red fresh endpoint 3, the blue endpoint 8 and the old labels 3 through 6 as 4 through 7. This gives 14/9A at the third stage, covered by [314](final314.md) or by [314 with a split at 1](allow314.md).
 

@@ -43,6 +43,7 @@ stage213(){
     build outer213
     "$work/outer213" 37
     "$work/outer213" 47
+    run box29 after29 red29
 }
 case "${1:-}" in
     stage215|stage213|stage3|fresh) "$1" ;;
