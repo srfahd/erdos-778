@@ -1901,3 +1901,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### One unassigned edge
 
 [The first chance at another saving](onefree.md) is incompatible with a Hall assignment after two savings with one fewer vertex than rounds. The proof uses the unassigned red choice from the three-move lemma after that chance, with the intact-links argument for a chance on the first turn. This passed independent review. Next handle a remaining local deficiency one instead of a pairing.
+
+### Four missing assignments, last vertex count
+
+[The small board argument](smallboard.md) excludes a minimal deficient set with at most one zero slack and exactly two unassigned moves elsewhere. [The remaining vertex count](fourbelow.md) completes the four-unit classification with positive slacks. It keeps track of initial exterior pairs so the earlier one-move proof still applies if Bob delays entering the designated board. Both proofs passed independent review including the order of the splits. The count also rules out a Hall assignment after any series of double credits leaving one more active vertex than remaining red moves. Next address the zero slacks in the corresponding two-unit case.
