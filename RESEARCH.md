@@ -1669,3 +1669,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 [The residual free graph is connected](connected.md) on its active vertices. Choosing the largest threshold Alice can attain simultaneously with a nonnegative comparison lets either player combine first and second roles across a putative separation. [A version on retained vertices](projectconnected.md) uses exact preservation and excludes every separation with at least four moves. The [path and cycle case](projectpaths.md) verifies Hall's inequality with no bound on length. Independent reviews checked the spare moves for both parities and the two-move exception.
 
 [Three possible defects](ternaryrows.md) are impossible. The repeated test gave 24 triples and one survivor, which fails on keeping one, two or three row pairs according to the original multiplicity. For [four defects](fourinner.md) the four possible lists with an internal edge all lead to contradictions. Both readers reproduced the reviewed tables. The next case has four centers and rows of degrees two through four, with at least one of degree above two.
+
+### Two additional checks after 34
+
+[The adaptive red verifier](extra34.md) passed B15 with 58 and X03 with 18. The independent review checked the two sets of 33 legal next blue moves, the cumulative counts and the relabelings. The new traversals alone checked 14,388,836,893 and 6,249,242,139 blue moves, respectively. Test B17, B19 and the remaining sixteen representatives in X. These tests are independent of the proof for order sixteen.
