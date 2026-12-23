@@ -1297,3 +1297,17 @@ For transfers with four extra vertices, [an obstruction from order eighteen in t
 ### Two unrestricted leaves at even order
 
 The [even-order result](covereven.md) permits a triangle or a star of size at most $(n-6)/2$ in the remaining set. The comparison vector with entries minus four, two and zeros permits a score of three at the center. This leaves enough room to split the crossings at the two unrestricted leaves and avoid guessing the hub. The reviewer checked the timing of the debts and the terminal exchange of signs. I reproduced 66,405 nonterminal states and 25,017 terminal transitions at order ten, including 7,804 triangles and 2,158 after resolving a block, as well as 1,000 sampled plays. Next investigate deferring the auxiliary blue edge until just three leaves remain in the pool.
+
+### An actual loss against independent row guarantees
+
+[Four extra vertices](fourlarge.md) suffice for a limitation on the whole outcome. At core order $m\ge192$ allowing one positive row of at most two and any number of preplayed core blues does not suffice if the chosen core is still free of red. Alice can force a strict win against such a policy. The proof uses the matching opening, an adaptive choice of the outside vertex to attack and an exponential weight to play the core second in the overall strategy. The review checked spare simulated blue moves, both uses of monotonicity and the bound of eight core blues. For the last numerical comparisons use exact arithmetic.
+
+```python
+from fractions import Fraction as Q
+a, b, c = Q(6,5), Q(24,25), Q(3,2)
+assert 192+16*a**8 <= 192*a**2
+assert b**191*c**48 > 192**2*a**4
+assert b**3*c*Q(192,193)**6 > 1
+```
+
+This does not show Alice wins against unrestricted play. One possible extension is to allow a red start in the core.
