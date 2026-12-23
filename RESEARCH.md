@@ -1639,3 +1639,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### Red 25 and red 13 after 14
 
 [The 25 branch](pair314.md) after 14 is settled. [The 13 and 14 branch](narrow314.md) narrows to a single history ending in 36 with no preceding splits. Both move orders use the same state after the second red choice. The review and production runs checked 405 and 633 ordinary withdrawals and twelve and nine strong ones respectively. Try withdrawing a different pair after 36.
+
+### End of 314
+
+[Red 36 loses](final314.md), completing the fourth of the nine types in the auxiliary game. The independent audit and another run checked 446 ordinary and twelve strong withdrawals with 571,511 calls and 1,499 fixed replies. The only other prefix in the four-prefix reduction is 13/9A 23 in 313, with an optional split of row 0. Test 45 there.
