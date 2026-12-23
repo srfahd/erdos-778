@@ -1549,3 +1549,9 @@ An extra blue crossing can replace the onset of the core strategy, leaving its s
 ### Changing the final response after 317
 
 [The 317 reduction](path317.md) reuses the 337 path with a rotation of the three positives and a second path after 24. Along that path 1A needs two different replies depending on previous splits. Review and independent rerun covered all 44 moves at the root, of which 31 are solved, six can be answered without changing the table, and seven remain. The run checked 272 ordinary exits and 367 final calculations with 8,886,317 calls and 5,622,066 fixed replies. Try 13, 14 and 1A from the initial position, or change the initial reply 9A before splitting.
+
+### Two uses of an ordinary row and two more D exclusions
+
+[The extension with full rows](usedrows.md) includes the case where the light core minimum is in an already completed row. It requires a comparison of the two kinds of open rows and an open negative row when there is a completed row. The independent reviewer confirmed the grouping and all 238 games. We reproduced the fourteen sums of visited positions. Next try allowing arbitrary open rows with a fixed number of fresh rows in reserve.
+
+In [the D table](extra34.md), 58 loses to 57, so 59 does too. The reviewed traversal adds 927,762,556 visits and 3,146,977,016 blue replies. Totals for the two D runs are 7,953,328,769 visits and 29,071,976,870 blue replies. Only 78 and 79 remain and they are equivalent.
