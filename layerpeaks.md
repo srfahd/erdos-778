@@ -14,7 +14,7 @@ columns, Red can keep every score at every time at most
        \qquad H_h=\sum_{i=1}^h\frac1i .
 ```
 In particular on any $n$-vertex graph with a vertex cover of size
-$h\ge1$ the final bound is $O(\sqrt h\,\log^{3/2}(n+1))$.
+$h\ge1$ the final bound is $O(\sqrt h\log^{3/2}(n+1))$.
 
 We use the [bipartite potential](crosspeaks.md) in several layers.
 A column can change layer during play. The key is allowing a move
