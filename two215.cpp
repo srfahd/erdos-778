@@ -140,6 +140,7 @@ bool replay17(const Board &b, bool quick = false) {
   return true;
 }
 
+#ifndef REUSE_STAGE_TWO
 int main() {
   Board a = from17("151626364613");
   assert(replay17(project(a, 0, 6)));
@@ -152,3 +153,4 @@ int main() {
   printf("Seven %zu entries %lld calls %lld fixed replies\n", seen.size(),
          trials, fixedResponses);
 }
+#endif

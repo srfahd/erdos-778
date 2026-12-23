@@ -17,7 +17,7 @@ and Alice then takes an edge at 3. There are exactly seven such edges, namely 13
 
 We give the policy on the 36 exceptional choices in the first reduction. All later histories below omit 17/56.
 
-[Two changes of answer](two215.md) now cover the prefix with 26 after 15/16, including its transposition, and the direct 58 line. [Withdrawal of 46](row46.md) handles direct 25 and 57. [Withdrawal of 35](row35.md) removes every indirect case from 34/45 and 35/46. This leaves 67 and 68 after 15/16, including their transpositions through 36/46.
+[Two changes of answer](two215.md) now cover the prefix with 26 after 15/16, including its transposition, and the direct 58 line. [Withdrawal of 46](row46.md) handles direct 25 and 57. [Withdrawal of 35](row35.md) removes every indirect case from 34/45 and 35/46. The last two types [67](row67.md) and [68](row68.md) after 15/16 also have solutions, including the transpositions through 36/46.
 
 ## After 18/45 and red 15
 
