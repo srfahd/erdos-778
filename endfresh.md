@@ -6,7 +6,7 @@ Use [the signed game on thirteen](sixlow.md) for [Erdős 778(iii)](https://www.e
 
 **Bob wins $U_4$.** Take a fresh spoke. Now $c$ scores three, five leaves are negative, four positive and three fresh. Of the 69 possible red moves we already have the following.
 
-* A spoke leads to [$U_5$](third07.md).
+* A spoke leads to $U_5$ [with Bob next](third07.md).
 * On a red between two negatives take a fresh spoke. On one between a negative and a fresh leaf take the spoke to that fresh leaf. In either case both red endpoints now have score zero with spokes used. Withdraw them and split their edges to each common neighbor. This leaves the [marked eleven after four spoke rounds](fifteen.md#2-responding-to-an-interruption), with Alice next.
 * For two positives use [the positive interruption](fourPP.md) and [its finishes](finishPP.md). For opposite signs use [the mixed interruption](fourmix.md) and [its finishes](finishmix.md).
 
@@ -31,10 +31,10 @@ If $g,h$ both avoid 1,2 take 12 and withdraw 1,2 at sum minus six. If $h$ misses
 
 If $h$ misses 0 and neither rule applies, set the spokes aside. Use the same moves and withdrawals as there. Now 5,6,7,A,B are interchangeable. Thus only eight entries need checking, up to exchanging 1,2 and 3,4 separately and reordering $g,h$.
 
-~~~text
+```text
 13 with 14 24 34 45 48
 34 with 12 15 18
-~~~
+```
 
 As before take $0w$ with $w=4$ for 24 and $w=\mathrm B$ otherwise, B untouched. Withdraw $2,w$ except in 12 where we withdraw 1,2. Leaf 0 finishes at most minus four by splitting its remaining edges. The charges for the nine remaining leaves are unchanged except that all of 5 through B count as positive. We verify the resulting games with no spokes left.
 
@@ -45,17 +45,17 @@ This leaves $g=1x,h=0y$ with both $x,y$ in 3 through B. If they cover 3,4, name 
 Otherwise choose 3 off $x,y$. Set the spokes aside and take **03**, interleaving from the next move onward. For the next red among the leaves apply [the two-contact argument](fourPP.md#two-successive-contacts). The four-hole withdrawal applies unchanged. For the nine-leaf tests use the same basic requirements, one at the survivor of 1,2,3, two at 4 and three at all other leaves. The same adjustments apply. With no spokes the representatives for the extra endpoint are 4,5,8.
 
 One case needs a further line. If $x=y$ is one endpoint of 89 and the next red among leaves also meets it, call it 8. While Alice keeps playing at 8, take the first free edge from 8 to
-~~~text
+```text
 3 2 4 5 6 7 A B
-~~~
+```
 as in [the repeated contact at a positive leaf](finishPP.md#repeated-contact-at-a-positive-leaf). Each round restores its charged score to four. At the first subsequent red off 8 use a finish. The checker verifies this line with the spokes set aside.
 
 ## Both remaining negatives touched
 
 Keep the spokes free and play **12**, giving the prefix
-~~~text
+```text
 89/01 13/02 04/12
-~~~
+```
 Write $k$ for the next red. Use the specified moves as long as Alice keeps making the indicated contacts. At her first departure, including any red after the last instruction, switch immediately to a [finish](finishPP.md#finishes), with two special cases in z below.
 
 * In p on $29$, take **09**. On a red $0v$ choose the first $w$ in 5,6 different from $v$ and play $0w$. On any further contact at 0 play $2w$.
@@ -76,13 +76,13 @@ As before use a finish on the first departure. For instance, if Alice keeps resp
 
 Run the [nine-leaf tests](barefour.cpp) and the [reader](endfresh.cpp) on [the list of finishes](endfresh.txt), with assertions enabled and a C++17 compiler supporting unsigned 128-bit integers.
 
-~~~sh
+```sh
 work=$(mktemp -d)
 c++ -O3 -std=c++17 barefour.cpp -o "$work/nine"
 "$work/nine"
 c++ -O3 -std=c++17 endfresh.cpp -o "$work/read"
 "$work/read" < endfresh.txt
-~~~
+```
 
 The first program uses [fixed ceilings](replay15.cpp) with Alice next. In order it checks the nine two-contact tests, the eight tests after the first two replies and the single test after 34. These gave 28,824,040 replies with 2,130,287 stored positions.
 
