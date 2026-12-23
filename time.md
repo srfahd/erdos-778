@@ -26,7 +26,7 @@ For the proof use the [upper estimate with a fixed horizon](movingpeaks.md#delay
 
 ## An independent transfer between orders
 
-If Alice wins at $m\ge5$ with $m\equiv1\pmod4$, then [Bob wins at $m+5$](gapfive.md). The extra vertices form two pairs and one vertex whose score is controlled separately. [A limitation on repeating this construction](markedodd.md) explains the role of the special move. This adds a restriction to the [earlier gap results](degree.md) without increasing the proved lower density of three quarters.
+If Alice wins at $m\ge5$ with $m\equiv1\pmod4$, then [Bob wins](gapfive.md) at $m+5$. The extra vertices form two pairs and one vertex whose score is controlled separately. [A limitation on repeating this construction](markedodd.md) explains the role of the special move. This adds a restriction to the [earlier gap results](degree.md) without increasing the proved lower density of three quarters.
 
 For background see [Malekshahian and Spiro](https://arxiv.org/abs/2410.18304) and [Cambie and Provoost](https://arxiv.org/abs/2505.03497), Conjecture 7.
 
