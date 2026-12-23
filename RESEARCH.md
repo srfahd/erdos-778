@@ -1823,3 +1823,7 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 ### Allowing only one exceptional row
 
 [The sharper first-player test](startone.md) removes the two-row exception and permits at least b minus two protected rows, whenever that many are available. The improvement uses a same-column reply on the special pair and a separate ending with four permitted rows. The proof passed adversarial review. The small ending check gave 80, 80, 288 and 192. What remains is to arrange the core strategy with at most five specified open rows subject to the one-row test.
+
+### Sharp bound with Alice first outside
+
+[The matching obstruction](startsharp.md) gives the exact maximum number of protected rows for the exterior test with provisional zero core scores when Alice starts outside. It includes the free special pair and all possible shifts. This passed adversarial review. Further improvement in the full game may require using the actual core scores or a different interleaving.
