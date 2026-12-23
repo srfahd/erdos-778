@@ -1793,3 +1793,9 @@ Two independent reviews checked the response order, virtual edge and reductions.
 [The composition](reduce19.md) reduces order nineteen to **three positions on eleven** with Bob next. From the second star stage the exceptional orbits are 13, 17 and 9A with sizes 8, 8 and 6. The four spoke openings transfer to the completed third stage. This is a sufficient condition for the chosen strategy. No conclusion about a loss follows from a failure in one of these positions.
 
 The independent reviewer checked the dependencies, turns, pending sums, return of the two extra fresh vertices and every table count. All five scripts passed on a new run. The nine stage totals were 167, 133, 165, 163, 161, 159, 157, 157 and 157. The 46/12 alternative has 149 exits and twelve instances of 67. The final 07/05 branch has 91 direct exits and 11 and 55 instances of 78 and 89. Next look for a different reply to 9A or 57 before the failure of the restricted policies at 38.
+
+### Three more continuations after 13/9A 17/14
+
+[The 24 answer](pair17.md) and the replies to [27](late27.md) and [47](late47.md) cover three of the six remaining moves with either orientation of earlier link splits. Independent reviews and reruns checked the direct withdrawals and the transfers. The counts of ordinary and stronger exits were 1,558 and 88, 309 and 15, and 455 and 44. There were 1,332,839, 657,165 and 727,154 open entries, with 279,982, 81,456 and 220,694 fixed replies. Next address the common continuations of 28, 48 and 78.
+
+In the 9A branch a separate screen tried ten inequivalent blue replies, including 09 and 07, and a direct withdrawal after the next red. The bounded search did not cover all responses with any single initial move. Its failures give no negative conclusion. The split between the opening on a fresh endpoint and the opening on an endpoint of 9A matters when the following move is a spoke.
