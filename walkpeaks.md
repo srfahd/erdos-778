@@ -15,9 +15,9 @@ can force at least $N/1000$ vertices with degree at least
 ```math
                        D/2+3\sqrt D/20 .
 ```
-More generally, for each fixed $0<t<t_*$ this player can force a
+More generally, for each fixed $0<t<t_\star$ this player can force a
 positive fraction of the vertices to have $d\ge t\sqrt D$.
-Here $t_*$ is about $0.31591$, specified exactly below. The
+Here $t_\star$ is about $0.31591$, specified exactly below. The
 fraction depends only on $t$.
 
 The proof develops the variance argument of
@@ -118,7 +118,7 @@ Integration by parts gives
 ```math
  \frac{b}{b^2+1}\phi(b)\le Q(b)\le\frac{\phi(b)}b
 ```
-by writing $Q(b)=\phi(b)/b-\int_b^\infty \phi(x)/x^2\,dx$.
+by writing $Q(b)=\phi(b)/b-\int_b^\infty \phi(x)/x^2 dx$.
 Consequently
 ```math
  \mathbb E H(Z)
@@ -136,7 +136,7 @@ by $ND$. All remaining estimates hold, since the finite-round
 argument only needs $j_i\le D$. In particular this covers $K_N$
 with any $o(N^2)$ edges missing. With initial scores bounded below
 by $-o(\sqrt D)$, choose an intermediate threshold strictly between
-$t$ and $t_*$ to retain the positive-fraction conclusion for $t$.
+$t$ and $t_\star$ to retain the positive-fraction conclusion for $t$.
 
 ## Threshold for this method
 
@@ -144,25 +144,25 @@ When $b$ tends to infinity the expectation tends to
 ```math
       E(q,t)=Q(q)+t\big(\phi(q)+q\Phi(q)\big).
 ```
-Define $q_*>0$ by
+Define $q_\star>0$ by
 ```math
- Q(q_*)+\phi(q_*)\left(q_*+\frac{\phi(q_*)}{\Phi(q_*)}\right)=1/2,
- \qquad t_*=\frac{\phi(q_*)}{\Phi(q_*)}.
+ Q(q_\star)+\phi(q_\star)\left(q_\star+\frac{\phi(q_\star)}{\Phi(q_\star)}\right)=1/2,
+ \qquad t_\star=\frac{\phi(q_\star)}{\Phi(q_\star)}.
 ```
 For $t(q)=\phi(q)/\Phi(q)$, the left side is $E(q,t(q))$.
 It decreases strictly from $1/2+1/\pi$ to zero because
 $\partial_q E(q,t(q))=0$ (partial derivative with $t$ held
 fixed), $\partial_t E>0$ and $t'(q)<0$. Thus the definitions
-are unambiguous. For any $0<t<t_*$ we have $E(q_*,t)<1/2$.
+are unambiguous. For any $0<t<t_\star$ we have $E(q_\star,t)<1/2$.
 A sufficiently large fixed cutoff $b$ proves the general claim.
 
 In fact no convex terminal penalty satisfying the displayed
-sufficient conditions can handle $t\ge t_*$. On $Z\le-q_*$
+sufficient conditions can handle $t\ge t_\star$. On $Z\le-q_\star$
 the expectation of $H$ restricted to this event is at least the
 corresponding second moment. On the other event the conditional
-mean of $Z$ is exactly $t_*$. Thus by Jensen's inequality
+mean of $Z$ is exactly $t_\star$. Thus by Jensen's inequality
 ```math
-  \mathbb E H(Z)\ge Q(q_*)+q_*\phi(q_*)+\Phi(q_*)t_*^2=1/2 .
+  \mathbb E H(Z)\ge Q(q_\star)+q_\star\phi(q_\star)+\Phi(q_\star)t_\star^2=1/2 .
 ```
 This only limits the specified potential argument. It gives no
 upper bound on the actual maximum degree that can be forced.
@@ -172,4 +172,4 @@ upper bound on the actual maximum degree that can be forced.
 The calculation is analytic. See `python3 -B walkpeaks.py`
 for an independent numerical check of the normal integral,
 the threshold and the two finite-difference identities in small
-degrees. The displayed decimal for $t_*$ is illustrative.
+degrees. The displayed decimal for $t_\star$ is illustrative.

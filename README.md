@@ -18,7 +18,7 @@ In a fixed pairing strategy Bob partitions the available edges into pairs and re
 
 [The two guaranteed maximum degrees agree at almost every order](singlepeak.md) when each player is considered separately against an opponent minimizing that player's maximum. For the original comparison, [a late switch](latepeak.md) forces any successful Alice strategy to leave its winning degree undecided through $r(n)$ red moves for almost all orders, for every $r(n)=o(\sqrt{n/\log n})$.
 
-[The same agreement holds with a margin of one](marginpeak.md) or larger on the allowed loss. On regular graphs [a convex penalty](walkpeaks.md) forces a linear number of large degrees. A [quartic potential](quartic.md) forces many scores of **both signs in the same play**, so even if Bob waits until the end he needs linearly many pairs to cover the scores above any fixed ceiling.
+[The same agreement holds with a margin of one](marginpeak.md) or larger on the allowed loss. On regular graphs [a convex penalty](walkpeaks.md) forces a linear number of large degrees. A [quartic potential](quartic.md) forces many scores of **both signs in the same play**, so even if Bob waits until the end he needs linearly many pairs to cover the scores above any fixed ceiling. [Declaring pairs and ceilings together](ceilingpairs.md) with a fixed ceiling requires a quadratic number of moves in the worst case, even with a sublinear budget of positive margins.
 
 **[Four classes of interruptions, the remaining transfer and limits on pairing](general.md)** · Run `sh checkgeneral.sh` for the short checks. [Submitted together](SUBMISSION22.md) with receipt [9mr3hg](https://erdosproblemaday.com/submission/9mr3hg).
 
