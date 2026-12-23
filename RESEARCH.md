@@ -1529,3 +1529,7 @@ The initial minimax experiments on the three positions in the density proof fail
 ### Uniqueness after X18
 
 [The missing converse in X](extra34.md) passed both readers and independent review. An initial stream excluded all but 28, 38 and 48. A deeper search closed 38 and its image 48. The new combined stream in five.txt checks every first red choice except 28. It has 7,791,387 bytes after decompression, 1,705 open and 447,175 fixed entries. An independent reviewer enumerated the 33 replies directly in addition to the checks in branches.py. The two readers agree on 2,069 replies before commitment and 7,787,613 fixed replies. The next question in X is whether Bob can succeed by staying away from the links to 6 and 8.
+
+### Uniform comparison even with no row bounds
+
+[Two possible strict core victories](universal3.md) suffice to refute the entire uniform comparison in the remaining residue. The five-row minimax on 159,426 positions forces the outside scores to be at least minus one, including when a row is all red. The reviewer checked the profile constructions at the smallest size as well as the relabeling to prescribe the first blue. This argument makes no assertion about the strategy that produces a particular core victory. Next try allowing a first blue edge that is only simulated, restoring its degree contributions at the two affected rows.
