@@ -62,7 +62,7 @@ Otherwise let $s_i$ be the present core score and $l_i$ the remaining core degre
 ```
 Final core scores belong to $[-2W_i,2U_i]$. The two arrays are integral and have sums $g-1,g+1$, respectively. Existence of a light coloring implies $W_i\ge0$ everywhere. All $U_i$ are nonnegative except for **at most one possible minus one**.
 
-Put $X=\{i: U_i\ge1\}$ and $Y=\{i: W_i\ge2\}$. Among open positive rows protect precisely those in $X\cup Y$. Every allowed row has core score between minus two and zero in every outcome, so all heavy maxima and minima are protected. If the set allowed is nonempty, it suffices that $d<b+T$. If it is empty this inequality also suffices by the earlier criterion.
+Put $`X=\{i: U_i\ge1\}`$ and $`Y=\{i: W_i\ge2\}`$. Among open positive rows protect precisely those in $X\cup Y$. Every allowed row has core score between minus two and zero in every outcome, so all heavy maxima and minima are protected. If the set allowed is nonempty, it suffices that $d<b+T$. If it is empty this inequality also suffices by the earlier criterion.
 
 Write $g=2s$. Let $\epsilon=1$ if a negative $U_i$ occurs and zero otherwise. Then
 ```math
