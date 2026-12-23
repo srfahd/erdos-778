@@ -1267,3 +1267,7 @@ In [the stronger odd-order result](coverhub.md), splitting each of the two unres
 [After blue 13 or 14](extra34.md) Alice wins with 06. B13 was the first case in its process. The verification finished after 3,148,858,515 visits with 12,638,686,751 blue choices, counting repetitions. A reviewer compared the instrumented binary source to `redT.cpp`, checked the traversal result and confirmed that the 3,4 symmetry fixes 06. This brings B to 24 excluded blue moves of 35. B39 and D038947 are still searches until their verification traversals finish. The exploratory C08 reply 18/15 hit the fifty-million-position storage limit after over 19.8 billion calls. This proves neither outcome. Now test 18/14 and 18/17.
 
 The new grouped `sh check18.sh ten` run also finished with exit zero. The cumulative counts for the three commands were 315,668,798, 661,111,937 and 989,452,696, as in the result. The tables and other groups had already passed.
+
+### Triangle completion with the two separated leaves
+
+The [triangle extension](covertriangle.md) preserves the strategy until the third interruption in the smaller set. It uses a prescribed sign on one redirected edge in two cases. The four-leaf ending needs a direct argument. The independent review checked the two debts and the choice of which linked play opens at the prescribed edge. I reproduced 16 four-vertex terminal vectors and eight linked sums using `python3 -B covertriangle.py`. The next objective is a corresponding result for even orders.
