@@ -1867,3 +1867,5 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 ### One missing assignment with no score bound
 
 [The negative-slack case](allone.md) completes the classification through deficiency one with no restriction on the scores. When the unique vertex of score minus three is isolated from other positive demands, split its remaining incidences separately. The light coloring count gives enough edges for a saving elsewhere. At least one other demanded vertex survives and would need more available neighbors than exist. Adversarial review confirmed the timing even for arbitrary interleavings. Next isolate the two-unit obstructions involving zero or negative slack.
+
+[The 47 path](edge27.md) and [two moves at 0](either27.md) also close. Independent review passed. The two replays yielded 426 and 284 ordinary exits, 26 strong and 36 direct tests, with 201,125 and 10,957 fixed replies. The remaining red moves in the 27 branch after 24/25 are 15, 26, 28, 57 and 58.
