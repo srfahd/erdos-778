@@ -1559,3 +1559,7 @@ In [the D table](extra34.md), 58 loses to 57, so 59 does too. The reviewed trave
 ### One excess positive sign
 
 A possible failure of the three-vertex transfer leaves a signed clique for which one also wants to force a minimum at most minus three. [The two smaller games](dualsign.md) give necessary conditions in the case of one excess positive sign. At order seven the cyclic orientation on five vertices suffices by hand. The reviewer checked the endpoint argument and its restriction on extra edges. This auxiliary result excludes neither a failure at larger orders nor the case with three excess positive signs.
+
+### The only remaining reply after 89 in C
+
+The [C table](after89.md) now includes the verified replies 07 to 78 and 36 to 15. The first verification group has finished. The two groups together reached 806,525,829 visits and 2,894,821,360 blue replies. Including the two earlier arguments for 67 and 79 leaves only 17, with 30 of 31 replies excluded. This would concern the position after 19 even if completed.
