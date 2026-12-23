@@ -1663,3 +1663,9 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### End of 313
 
 [The red triangle](final313.md) is covered by 23/45 and, if needed, 14/56. The reviewer and another run reproduced 333 ordinary withdrawals, ten additional ones and one with the stronger requirement, 9,317,614 calls and 24,902 fixed replies. This resolves five of the nine types. At the third stage only the two fresh leaves joined to each other remain. Try taking a spoke there and keeping the other as a single edge.
+
+### Varying the comparison across components
+
+[The residual free graph is connected](connected.md) on its active vertices. Choosing the largest threshold Alice can attain simultaneously with a nonnegative comparison lets either player combine first and second roles across a putative separation. [A version on retained vertices](projectconnected.md) uses exact preservation and excludes every separation with at least four moves. The [path and cycle case](projectpaths.md) verifies Hall's inequality with no bound on length. Independent reviews checked the spare moves for both parities and the two-move exception.
+
+[Three possible defects](ternaryrows.md) are impossible. The repeated test gave 24 triples and one survivor, which fails on keeping one, two or three row pairs according to the original multiplicity. For [four defects](fourinner.md) the four possible lists with an internal edge all lead to contradictions. Both readers reproduced the reviewed tables. The next case has four centers and rows of degrees two through four, with at least one of degree above two.
