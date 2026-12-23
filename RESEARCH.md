@@ -1533,3 +1533,7 @@ The initial minimax experiments on the three positions in the density proof fail
 ### Uniform comparison even with no row bounds
 
 [Two possible strict core victories](universal3.md) suffice to refute the entire uniform comparison in the remaining residue. The five-row minimax on 159,426 positions forces the outside scores to be at least minus one, including when a row is all red. The reviewer checked the profile constructions at the smallest size as well as the relabeling to prescribe the first blue. This argument makes no assertion about the strategy that produces a particular core victory. Next try allowing a first blue edge that is only simulated, restoring its degree contributions at the two affected rows.
+
+### Down to three replies in the C table
+
+The [six further exclusions](after89.md) are 48 and 49 against 39, 57, 58 and 59 against 15, and 14 against 79. Both logs through those moves passed independent scrutiny. Together the 26 direct traversals give 688,447,817 visits and 2,477,587,931 blue choices. This leaves 15, 17 and 78 after using the previous two arguments as well.
