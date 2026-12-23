@@ -21,6 +21,9 @@ do
     c++ -O3 -std=c++17 "$name.cpp" -o "$work/check"
     "$work/check"
 done
+python3 -B diamond12.py
+c++ -O3 -std=c++17 diamond12.cpp -o "$work/check"
+"$work/check" < diamond12.txt
 for n in 4 5 6 7 8
 do
     for option in '' -DTAIL
