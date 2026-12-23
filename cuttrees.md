@@ -20,7 +20,7 @@ This is the number of edges of $W$ meeting $P$ minus the sum of its slacks on $P
 
 Every connected subgraph of positive deficiency contains a good edge. Otherwise all of it lies within one block $P$. Adding this positive subgraph to the complement of $P$, which has deficiency two, gives a set of deficiency at least three. It must be all of $H$, but then connectivity adds a crossing edge and gives more than three.
 
-Here is a useful way to recognize good edges. Suppose $d_W(V(W))\ge2$ and every subset of $V(W)\setminus\{w\}$ has nonpositive deficiency in $W$. Then $w$ lies in no block and **all** its incident edges are good. Indeed if a block $P$ contained $w$, then
+Here is a useful way to recognize good edges. Suppose $d_W(V(W))\ge2$ and every subset of $`V(W)\setminus\{w\}`$ has nonpositive deficiency in $W$. Then $w$ lies in no block and **all** its incident edges are good. Indeed if a block $P$ contained $w$, then
 ```math
  1=c_H(P)\ge c_W(P\cap V(W))\ge2.
 ```
