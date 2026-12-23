@@ -1873,3 +1873,7 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 ### Fourteen free edges
 
 The [complete two-strategy check](twoactive.md) finished at fourteen moves. The enumeration reached fifteen active vertices with 2,327,669 graph representatives counting repeated types, 314,701,630 candidate arrays, 24,570,499 with both colors possible everywhere and 141,376 passing the strict second-player test. The sole case passing both tests was the expected complete bipartite graph with two centers and seven other vertices. Adversarial review checked the source and build against the recorded run, the integer bounds and the last row of the log. This extends the unconditional residual classification through fourteen moves. The run did not test sixteen moves.
+
+### One more reply in position C
+
+After C 08 18 13 [the red move 89 wins](after89.md#one-round-earlier). The separate replay with both red options enabled reached 625,286,931 visits and 2,294,213,394 blue replies. Independent review checked the source against the compiled variant and verified coverage of the 31 legal blue moves at the root. This leaves 14, 15 and 17 among the original 33 responses. The unconditional order-sixteen result avoids the position.

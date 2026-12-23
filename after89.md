@@ -27,7 +27,7 @@ Use game T in [the triangle branch](responses.md) of [Erdős 778(iii)](https://w
 
 ## One round earlier
 
-After C 08 18 there are 33 legal blue choices. Against each of the 28 missing vertex 1, Alice plays 13 and immediately has a single target at five. Against 19 she plays 89 by the proof above. Only **13, 14, 15 and 17** remain unclassified at this point. The [full proof for sixteen](win16.md) avoids this position.
+After C 08 18 there are 33 legal blue choices. Against each of the 28 missing vertex 1, Alice plays 13 and immediately has a single target at five. Against 19 she plays 89 by the proof above. Against 13 she also plays 89, with the separate check below. This accounts for 30 of 33 replies. Only **14, 15 and 17** remain unclassified at this point. The [full proof for sixteen](win16.md) avoids this position.
 
 ## Verification
 
@@ -39,6 +39,7 @@ c++ -O3 -std=c++17 -DLOW_RED -DEQUAL_RED redT.cpp -o "$work/red"
 "$work/red" C0818198904 C0818198905 C0818198907 C0818198909 C0818198924 C0818198925 C0818198927 C0818198928 C0818198929 C0818198945 C0818198946 C0818198947 C0818198948 C0818198949 C0818198957 C0818198958 C0818198959 C0818198978
 "$work/red" C0818198926 C0818198903 C0818198923 C0818198937 C0818198938 C0818198939 C0818198936 C0818198913 C0818198914 C0818198915 C0818198917
 "$work/red" C081889 C081803 C081804 C081805 C081807 C081809 C081823 C081824 C081825 C081826 C081827 C081828 C081829 C081836 C081837 C081838 C081839 C081845 C081846 C081847 C081848 C081849 C081857 C081858 C081859 C081878 C081879 C081867
+"$work/red" C081813
 ```
 
-For each argument check the printed red reply and the subsequent verification line. The first command with the compiled reader verifies 387,253,413 visits and 1,392,901,358 blue replies. The second verifies 536,990,762 visits and 1,918,646,652 blue replies. The third verifies 28 immediate single goals at five. These counts include reuse within each run. See the [67 check](c89.md#verification) and [79 check](win39.md#verification) for the other two arguments.
+For each argument check the printed red reply and the subsequent verification line. The first command with the compiled reader verifies 387,253,413 visits and 1,392,901,358 blue replies. The second verifies 536,990,762 visits and 1,918,646,652 blue replies. The third verifies 28 immediate single goals at five. The fourth verifies the new 89 reply against 13, with 625,286,931 visits and 2,294,213,394 blue replies. These counts include reuse within each run. See the [67 check](c89.md#verification) and [79 check](win39.md#verification) for the other two arguments.
