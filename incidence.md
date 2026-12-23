@@ -28,6 +28,7 @@ Each row below gives a sufficient hypothesis for the two-center conclusion.
 | $D\le1$ | [Arbitrary initial scores](allone.md) |
 | $D\le3$, scores at least minus two, at most two scores of minus two | [Up to two zeros, with a further case for three](threezeros.md) |
 | $D\le4$, scores at least minus two, at most one score of minus two | [A choice of opening and the last cyclic case](fourzero.md) |
+| $D\le5$ and all scores at least minus one, with a condition on the edges joining scores of minus one | [The link test](fivetest.md) |
 
 Here $d(V)=2r+2-2n$ on the active set. This explains why the final row only needs $n\ge r-1$.
 
@@ -36,6 +37,8 @@ Here $d(V)=2r+2-2n$ on the active set. This explains why the final row only need
 * Start with [Hall's argument and timing](hallactive.md). A strategy meeting all demands in at most $r-2$ moves contradicts strictness. The [one-unit lemma](almosthall.md) applies against Bob starting. With more zero slacks the [exact obstruction is a tree](tightpath.md). The [minimal board of deficiency two](secondboard.md) gives another saving under positive slack.
 * With [one unit missing](onefailure.md), an internal opening and a second saving suffice when slacks are positive. [Two units](twofailure.md) work the same way when $n>r$. For $n=r$, [an initial bound of six](thirdsaving.md) is sharpened by [the three unassigned moves lemma](nopending.md), which forces at most two vertices still demanding after two savings. The [choice of opening](borderhall.md) then rules out even these last two. [Allowing a zero](zeroslack.md) and [isolating a negative slack](allone.md) remove the score bound for one unit.
 * For [three](threefailure.md) and [four](fourabove.md) units under positive slack, [both sets of links](intactpair.md) survive intact in the only possible two-vertex ending. An opening across appropriate subsets prevents this. With one fewer vertex than rounds the proof also uses [a single unassigned move](onefree.md) and [a small deficient board](smallboard.md). [The last step](fourbelow.md) treats the order of the exterior moves.
+
+At deficiency five with positive slacks, [a local acyclicity argument](lowforest.md) handles the new [first blue move](thirdboard.md) when the scores of minus one induce a pseudoforest. [The proof for five units](fiveforest.md) also allows breaking the extra cycles with an opening. [Allowing a cycle at the zero](lowcycle.md) gives the more general link test above.
 
 ## What remains at deficiency two
 

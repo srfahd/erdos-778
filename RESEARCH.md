@@ -1971,3 +1971,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 [Withdrawing 35](row35.md) closes the whole 35/46 row independently, including 34/45 by permutation. The reviewed reader reproduced 44,262,148 recursive calls and 84,547 fixed replies. This also takes care of the indirect route to 58. From the seven prefixes the direct 15/36 was only needed for a transposition, and direct 58/36 and 15/16 26/36 have separate wins. The four remaining lines are 25/36, 57/36, 15/16 67/36 and 15/16 68/36 followed by 46. The transpositions within the 15/16 row must still be checked.
 
 [Allowing a prior split in 314](allow314.md) and [splitting 19 with 1A](split19.md) reduce 13/9A to 29 and 78. Both are needed with either, both or neither of rows 0 and 1 already split. The reviews and independent executions give 30 strong tests and six ordinary withdrawals with 130,569 and 1,084,282 fixed replies respectively.
+
+### Five missing assignments
+
+[The local acyclic lemma](lowforest.md), [the first blue move](thirdboard.md) and [the pseudoforest proof](fiveforest.md) handle deficiency five for positive slacks when an opening suffices to leave at most one cycle per low component. [The local extension](lowcycle.md) yields [a stronger link test](fivetest.md) covering additional cases with two cycles. Adversarial review checked in particular the possible incidental red crossing at the end of the pendant chain. Next test a fourth unit on the local board under independence of the low vertices.
