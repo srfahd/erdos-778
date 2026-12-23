@@ -41,3 +41,26 @@ For disjoint vertex subsets $S,T$ put $w=|S|+|T|$. Tutte's left side before subt
 For $1\le w\le q$ this concave quadratic is at least the smaller of its endpoint values, which are $(2q-39)/4$ and $q(q-38)/4$. Both exceed six since $q\ge39$. There can be at most six remaining components, by choosing one vertex from each and using the missing degree bound. When $w=0$, $G$ is connected because two nonadjacent vertices have a common neighbor. Its single component does not count by evenness of the sum of the $f_i$.
 
 Thus the factor theorem supplies the red edges on $G$. Give II the opposite colors and finish the plays as before.
+
+## Allowing early exterior choices
+
+An additional option for Blue might help a two-board comparison. Here is a quantitative obstruction. As before a single Red player controls both strategies. Whenever both copies await Blue with local moves remaining, Blue may now **start with an exterior edge** in either copy. Count these choices in a graph $P$ on the leaves. Red can immediately take a different exterior edge, causing the usual blue copy, then take the counterpart of the original edge. This returns the choice to Blue. All other rules are unchanged.
+
+**Proposition.** If $\Delta(P)\le D$ throughout and $m\ge12D+61$, Red can still obtain two strict wins. The choices in $P$ may be adaptive and need not be announced. This allows linearly many arbitrary early choices, and even quadratically many choices under the degree restriction.
+
+### Protecting the exterior completion
+
+Call the different edge chosen in the response above a balancing edge. Maintain a graph $Q$ of all balancing edges and all transfers used for switching boards before the final pause. Do not include the counterparts of edges of $P$. The number of edges of $Q$ never exceeds $2m+mD/2$. Red can maintain
+```math
+ \Delta(Q)\le2D+8.
+```
+Indeed just before adding an edge fewer than half the vertices have reached $2D+8$, by the strict inequality on the number of edges so far. Among the others any vertex has at most $3D+8$ unavailable neighbors in $P\cup Q$, including the pending exterior choice if present. There are more than $3D+9$ such vertices, so a free edge exists. All exterior edges outside the pending choice have identical availability in the two copies. Each early exterior choice is thus answered without using any local move. The graph $P$ has bounded size and Blue must eventually resume local play.
+
+At the usual pause $P\cup Q$ has maximum degree at most $3D+8$. Use the construction above, with just one change in the special scores. With at least two positives the local argument now gives label scores at least $1-m+2(m-23)/2=-22$. Thus choose the special peak from 24 and 25 by parity. It sums to at least two with every center. The two special scores on I still sum to between two and four. All absolute values of the prescribed peaks are at most 25, so each color is required at least $(m-24)/2$ times. At most $3D+11$ incidences at a special vertex are fixed before completing its colors, which fits. We can still choose the possible double blue between ordinary leaves, avoiding all nonzero columns when there is at most one positive, by the degree bound.
+
+The ordinary scores on I are unchanged in their bounds. On II they are at least minus ten in the case of two or more positives, sufficient for the new peak. Each ordinary vertex misses at most $3D+9$ neighbors in the remaining free graph. Thus the same factor argument now uses
+```math
+ \min(f_i,g_i)\ge(q-29-6D)/2,
+ \qquad f(S)+g(T)-e_G(S,T)\ge w(q-29-6D)/2-w^2/4.
+```
+For $q\ge12D+59$ the lower bound is at least $q/4$ at both endpoints $1,q$, hence throughout the interval. This exceeds $3D+10$, the maximum possible number of components. For the empty test sets the graph is connected by the same common-neighbor argument. The same completion and turn order now work. In particular Blue has no further opportunity to start with an exterior edge during the transfers after the pause.
