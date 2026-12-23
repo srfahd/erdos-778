@@ -1261,3 +1261,9 @@ In [the stronger odd-order result](coverhub.md), splitting each of the two unres
 ### Keeping a link with one red edge
 
 [The linked Q reduction](pendingq.md) uses Q two vertices down. It works for all three positions of an endpoint relative to the preplayed red edge, with the two equivalent positions handled by exchanging labels. Both orientations of the exceptional split satisfy the necessary inequalities. The proof passed review and I reproduced 13,555 cases of `python3 -B pendingq.py`. In particular linked Q15 and Q16 now follow. An ordinary Q15 with no negative correction remains separate.
+
+### Two more exclusions in B
+
+[After blue 13 or 14](extra34.md) Alice wins with 06. B13 was the first case in its process. The verification finished after 3,148,858,515 visits with 12,638,686,751 blue choices, counting repetitions. A reviewer compared the instrumented binary source to `redT.cpp`, checked the traversal result and confirmed that the 3,4 symmetry fixes 06. This brings B to 24 excluded blue moves of 35. B39 and D038947 are still searches until their verification traversals finish. The exploratory C08 reply 18/15 hit the fifty-million-position storage limit after over 19.8 billion calls. This proves neither outcome. Now test 18/14 and 18/17.
+
+The new grouped `sh check18.sh ten` run also finished with exit zero. The cumulative counts for the three commands were 315,668,798, 661,111,937 and 989,452,696, as in the result. The tables and other groups had already passed.
