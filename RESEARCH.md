@@ -1911,3 +1911,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 [Play 13 in place of 39](change14.md) after 14 following 38/49. The withdrawal of 0 and 6 after 39/16 keeps a single at 2. Adversarial review and the new local run confirmed 25 stages, 837 immediate commitments and 8,226,603 calls on nine vertices with 788,387 fixed replies. Together with 4A this leaves five first red choices after 49 up to symmetry, all meeting 3 or 5. Continue from 13, 34, 37, 39 and 3A.
 
 [The reply to 28](join27.md) also handles part of the 58 continuation. Review and a separate build checked 342 ordinary exits and 27 direct tests with 116,977 fixed replies. The remaining immediate moves after 24/25 are 26, 57 and 58. The last of these has a response covering all but 08, 26 and 57.
+
+### Targeting a positive score
+
+[Changing the red demands](upperhall.md) to aim for four at a chosen vertex and minus four elsewhere shows that maximum deficiency two forces every initial score to be at most two. If the minimum is at least minus three, the vertices of score two must be independent. Adversarial review also checked the sharper version for minimum minus three, where Alice can hit all dangerous sets with one edge. Next try to combine these upper bounds with a direct attack on the deficient trees.
