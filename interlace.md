@@ -18,7 +18,7 @@ interleave rows is important.
 **Theorem.** Take any nonnegative integer $M$ bounding the
 absolute values of the initial scores. For
 ```math
-                      t\ge L(M)=8kM+4k+6
+                      t\ge L(M)=6kM+k+4
 ```
 Bob can ensure $F\le0$ if and only if the initial labels
 can be paired with all pair sums nonpositive.
@@ -84,37 +84,20 @@ in precisely $C_y-m_{ly}$ of those rows the link to $l$
 is still free.
 
 Keep these rows pending and take $y$ wherever available in
-the other initial rows. Use $6B+3k$ extra rows, each opened
-at $y$, to reduce the positive demands to at most one label.
-This accounts for $kN+6B+3k=L(M)$ rows.
+the other initial rows. Open $4B$ extra rows at $y$, leaving
+them pending. This uses $kN+4B=L(M)$ rows in total.
+All but at most one label $l\ne y$ have at least $2B$ free
+links in the extra rows, since only $4B$ replies have been
+made. For each such label form $B$ disjoint pairs of its
+free links. Finish just these extra rows, taking a mate
+whenever Bob opens an intact pair and moving freely
+otherwise. This works even though a pair spans two rows,
+since every row has even free size on every red turn.
 
-Let $r_l$ be the demand remaining from $b_l$, initially
-ignoring any other gains. Give label $l$ weight
-$w_l=2^{r_l}-1$. In each extra row, after taking $y$,
-take the available label with largest weight at every
-red move. Fix the weights for the row and update at its end,
-reducing the demand by one at every red label with positive
-demand. The potential
-```math
-                         P=\sum_{i<j,\ i,j\ne y} w_i w_j
-```
-falls to at most three quarters of its previous value.
-
-Indeed consider pairs of labels excluding $y$. Inject every
-blue-blue pair into a blue-red pair by keeping its earlier
-blue and replacing its later blue by the red immediately
-preceding that blue. This preceding red is never $y$, and
-its weight was at least that of the later blue. The map
-is injective since each red has only one immediate blue
-successor. Thus at least half the total pair weight involves
-a red label. Each such product falls by at least half,
-which proves the bound.
-
-Initially $P<k^2 2^{2B}$. Since $(3/4)^3<1/2$ and
-$k^2\le2^k$ for $k\ge4$, the final integer potential is
-zero. At most one demand is positive. Meet it as explained
-above, finish any partially used rows, and open all remaining
-rows at $y$. This proves $F>0$.
+Thus Alice gets at least $B$ extra red incidences at all
+but one label other than $y$. Meet the remaining demand
+as explained above, finish any partially used rows, and
+open all remaining rows at $y$. This proves $F>0$.
 
 ## Extracting the pairing
 
