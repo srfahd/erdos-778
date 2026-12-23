@@ -20,7 +20,7 @@ Each row lists the red edge, blue reply, pairs to withdraw simultaneously and ta
 
 For each withdrawal use one coordinate recording the sum of the two scores. Split all free exterior edges of the same unordered coordinate type in pairs, keeping one representative per odd multiplicity. A split means answering the first red move there by its mate. Use [interleaving](win16.md#1-a-marked-game-on-twelve-vertices-suffices) throughout.
 
-* K and Q allow zero or two representatives. Split the two together when present. K is the ordinary game on $m+4$, available from [P at order $m$](adaptive.md#2-two-and-four-extra-vertices). Q is at order $m+2$.
+* K and Q allow zero or two representatives. Split the two together when present. K is the ordinary game on $m+4$, available from [the transfer](adaptive.md#2-two-and-four-extra-vertices) using P at order $m$. Q is at order $m+2$.
 * L and J have exactly one representative from a pair of sum minus one to a survivor. Retain it as a link. If conceded to Alice it would give P at order $m+2$ or Q at order $m+4$ respectively. Instead apply the [marked link](lean27.md#one-link) or [one-edge link](pendingq.md) respectively.
 * B is [the four-link game](lean27.md#two-and-four-links) on $m+4$.
 
