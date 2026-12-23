@@ -1429,3 +1429,9 @@ The [adversarial check](rowlimit.md) shows that the exact-balance case without a
 ### Four choices left in D after 03/89
 
 [Blue 57 loses to red 37](extra34.md). The completed D038957 verification adds 435,768,505 visits and 1,590,399,002 blue replies. A reviewer checked the reply, cumulative log and total of 25,924,999,854 blue replies across both groups. The remaining blue choices here are 58, 59, 78 and 79.
+
+### An arbitrary star and a disjoint matching
+
+[The six local comparisons](allhub.md) complete the even-order star plus matching strategy. Together with [odd orders](hub.md) and the earlier finite solutions this proves a Bob win for all orders at least four when at most one leaf occurs in two or more interruptions. The later play after the last spoke is unrestricted. In particular no numerical bound, designated hub or excluded interruption is needed. The key change is to leave some matching payments unsettled so that a late payment can be replaced when a triangle forms.
+
+Two independent reviews examined the priority changes, hub identification, the two susceptible images with opposite signs, captures, the last three leaves and the extensions of the local tables. The readers reproduced the six rows and the [four preliminary comparisons](flagmore.md). The scheduling examples reproduced 11,311 states at eight and 8,000 sampled plays. As a next step allow more repeated leaves, first for graphs of maximum degree two.
