@@ -1555,3 +1555,7 @@ An extra blue crossing can replace the onset of the core strategy, leaving its s
 [The extension with full rows](usedrows.md) includes the case where the light core minimum is in an already completed row. It requires a comparison of the two kinds of open rows and an open negative row when there is a completed row. The independent reviewer confirmed the grouping and all 238 games. We reproduced the fourteen sums of visited positions. Next try allowing arbitrary open rows with a fixed number of fresh rows in reserve.
 
 In [the D table](extra34.md), 58 loses to 57, so 59 does too. The reviewed traversal adds 927,762,556 visits and 3,146,977,016 blue replies. Totals for the two D runs are 7,953,328,769 visits and 29,071,976,870 blue replies. Only 78 and 79 remain and they are equivalent.
+
+### One excess positive sign
+
+A possible failure of the three-vertex transfer leaves a signed clique for which one also wants to force a minimum at most minus three. [The two smaller games](dualsign.md) give necessary conditions in the case of one excess positive sign. At order seven the cyclic orientation on five vertices suffices by hand. The reviewer checked the endpoint argument and its restriction on extra edges. This auxiliary result excludes neither a failure at larger orders nor the case with three excess positive signs.

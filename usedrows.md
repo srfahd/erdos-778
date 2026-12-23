@@ -47,7 +47,7 @@ This gives the following list of retained open and full rows.
 
 Indeed if $r>0$, remove all possible opposite pairs of the first two kinds, keeping $w$ if full among the $r$ surplus positive full rows. Apply the third removal until the specified number remain. If $r=0$ and $w$ is full, the second hypothesis ensures the availability of the open pair to retain. The full row at $w$ always has positive sign at $v$ since the blue case has already been settled.
 
-Put $h=(T-r)\bmod2$ in $\{0,1\}$. This is the parity of the number of split rows since the number of full rows has the parity of $r$. Fresh rows have parity $1-h$ as the total of open and full rows is even. Retain $h$ split rows and $1-h$ fresh rows. If $w$ belongs to either class, include it, retaining two of its class instead of zero when necessary. Remove other rows in pairs within each class, splitting the remaining two edges at each exterior vertex. The two final scores in each such pair are opposite.
+Put $h=(T-r)\bmod2$ in $`\{0,1\}`$. This is the parity of the number of split rows since the number of full rows has the parity of $r$. Fresh rows have parity $1-h$ as the total of open and full rows is even. Retain $h$ split rows and $1-h$ fresh rows. If $w$ belongs to either class, include it, retaining two of its class instead of zero when necessary. Remove other rows in pairs within each class, splitting the remaining two edges at each exterior vertex. The two final scores in each such pair are opposite.
 
 ## Last moves
 
