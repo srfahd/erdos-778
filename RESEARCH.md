@@ -1811,3 +1811,7 @@ In the 9A branch a separate screen tried ten inequivalent blue replies, includin
 ### Converging paths at stage two
 
 The responses [involving 8](among17.md) and [the last two paths](last17.md) settle 13/9A 17/14 with or without prior splits of rows 0 and 1. This covers the reverse order of the two red moves under the same conditions. The [triangle at the second stage](red23.md) also closes with optional prior splits on 0, 1 and 2. Adversarial review covered the transfers, and separate builds and reruns passed. There were 846, 388 and 819 ordinary exits respectively, with 27 and 8 strong exits in the first two readers and 36 direct tests in the third. Continue with the remaining moves after the 9A response and the late 38 in the other branch.
+
+### One missing assignment with the opponent moving first
+
+[The local incidence lemma](almosthall.md) meets all positive demands with a saving of one red move even if Bob moves first, when the maximum Hall deficiency is one and at most one vertex has zero slack, all others positive. Two proper tight sets separated by Bob's edge may leave no common internal reply. Splitting at the bridge and recursing on the side without a zero resolves that difficulty. The proof passed adversarial review. The separate minimax reader passed all 85 admissible boards on up to four vertices with at most one single at each vertex, in both starting orders. Next use an internal red opening followed by the lemma to treat deficiency two.
