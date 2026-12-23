@@ -1831,3 +1831,7 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 ### Two missing assignments
 
 [The two-unit argument](twofailure.md) excludes maximum deficiency two at all sizes with positive slack at every vertex and more active vertices than rounds. Every maximum set contains any minimal positive set. Opening there reduces the maximum to at most one. Saving a second red move follows from the one-unit lemma or from the tight-set argument, except for a saturated four-clique ruled out by connectivity. Independent review confirmed the use of the earlier shape argument. With as many vertices as rounds, the same count needs a third saving or an extra positive score.
+
+### Continuing the 24 branch
+
+[The 24 branch](red24.md) and its [two endings](term24.md) reduce 13/9A 24/15 to five paths after 25/27 28/26, including the two possible extra prefixes. Independent review passed and the separate local builds confirmed 1,334 and 5,066 ordinary exits and 291 further tests. The recorded call total in the first reader was corrected to 3,695,153 from the rerun. Next check 67, 68 and 78 with the indicated splits.
