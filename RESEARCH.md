@@ -1905,3 +1905,7 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### Four missing assignments, last vertex count
 
 [The small board argument](smallboard.md) excludes a minimal deficient set with at most one zero slack and exactly two unassigned moves elsewhere. [The remaining vertex count](fourbelow.md) completes the four-unit classification with positive slacks. It keeps track of initial exterior pairs so the earlier one-move proof still applies if Bob delays entering the designated board. Both proofs passed independent review including the order of the splits. The count also rules out a Hall assignment after any series of double credits leaving one more active vertex than remaining red moves. Next address the zero slacks in the corresponding two-unit case.
+
+### Changing the losing policy at 14
+
+[Play 13 in place of 39](change14.md) after 14 following 38/49. The withdrawal of 0 and 6 after 39/16 keeps a single at 2. Adversarial review and the new local run confirmed 25 stages, 837 immediate commitments and 8,226,603 calls on nine vertices with 788,387 fixed replies. Together with 4A this leaves five first red choices after 49 up to symmetry, all meeting 3 or 5. Continue from 13, 34, 37, 39 and 3A.
