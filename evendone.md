@@ -46,7 +46,7 @@ Other blue moves, including stubs, are covered by just updating the column score
 
 ## Consecutive blocks
 
-For the other eight vectors consider two immediate blocks in the first two rounds. Record their columns as $a,b\in\{1,2,3\}$ in increasing order, allowing equality. Only the multiset matters. Each blocked row has score two and two moves left. Omit the untouched positive rows in pairs with the same number of untouched negative rows, leaving two negative rows. Likewise omit neutral rows in pairs, keeping one if their number is odd. Each pair of rows is omitted by splitting their two edges at each column. Their final scores are opposite, so a minimum in them could not give a strict comparison. Thus $S$ must still force the strict test on the retained board. The stubs remain, determined by degree parity.
+For the other eight vectors consider two immediate blocks in the first two rounds. Record their columns as $`a,b\in\{1,2,3\}`$ in increasing order, allowing equality. Only the multiset matters. Each blocked row has score two and two moves left. Omit the untouched positive rows in pairs with the same number of untouched negative rows, leaving two negative rows. Likewise omit neutral rows in pairs, keeping one if their number is odd. Each pair of rows is omitted by splitting their two edges at each column. Their final scores are opposite, so a minimum in them could not give a strict comparison. Thus $S$ must still force the strict test on the retained board. The stubs remain, determined by degree parity.
 
 There are $8\cdot6\cdot2=96$ tests. The only possible survivors, each with either parity of the number of neutral rows, are
 ```math
