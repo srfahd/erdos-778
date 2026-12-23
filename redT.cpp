@@ -108,6 +108,7 @@ struct R : G {
                         : 2200;
     }
     EACH(i, 1023) EACH(j, g[i] & ((1u << i) - 1)) {
+#ifndef OPEN_RED
       unsigned pair = (1u << i) | (1u << j);
 #ifdef EQUAL_RED
       if (red && must && !((must | hi) & pair))
@@ -115,6 +116,7 @@ struct R : G {
       if (red && (must & ~pair) && !(hi & pair))
 #endif
         continue;
+#endif
       ch[n++] = {f[i] + f[j] + pc(g[i]) + pc(g[j]), int(i), int(j)};
     }
     sort(ch, ch + n);
@@ -148,7 +150,11 @@ struct R : G {
 #ifdef LOW_RED
 #ifdef EQUAL_RED
     int lo = *min_element(s, s + 10);
+#ifdef OPEN_RED
+    if (lo < -4)
+#else
     if (lo < -4 || (lo == -4 && s[h] < 4))
+#endif
 #else
     if (*min_element(s, s + 10) < -3)
 #endif
