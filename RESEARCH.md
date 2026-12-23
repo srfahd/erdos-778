@@ -1695,3 +1695,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 [Cases 213 and 215](early213.md) can both start by taking 56. This permits three transfers to direct lines in the 256 table. Independent review and new runs checked 404 and 536 direct commitments and 36 outstanding moves in each table before further symmetry. Test another blue move at the negative leaf under attack.
 
 An alternative at the preceding star would join two positive leaves in blue and immediately withdraw them. It is unsafe to rely on such splits. In the resulting nine-vertex games a search found red openings forcing center score at least four and a floor of minus two. Check whether interleaving those links with play in the nine allows a different strategy.
+
+### Where to change play in 38 and 215
+
+In [the position after 38](pressure38.md) there are three nonadjacent low vertices. If Bob postpones all moves on the other eight vertices until the lows are exhausted, Alice wins by controlling the resulting eight scores. The new run and independent review reproduced 240 vectors with 218 certified. On the other hand [case 215](next215.md) reduces to seven prefixes and the link to 213. The reader reproduced 1,917 commitments and 1,641,500 fixed replies. Several of these seven lines lead to the same three low vertices as 38. Try entering the eight earlier.
