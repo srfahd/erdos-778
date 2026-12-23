@@ -10,7 +10,7 @@ Play two copies of $K_{m+2}$, both starting with $xy$ red. Call the other vertic
 * After a red exterior move, play its blue counterpart on the other board. Red plays there next. A red local move returns the choice to Blue.
 * If the local moves finish first, Blue may choose an exterior spare as in the schedule. Full boards are retired. We shall never need a choice of spare among two or more edges.
 
-**Theorem.** For $m\ge512$, Red can obtain a strict win in **both** legal games against every Blue player following this schedule. There is no requirement to split a column or to finish one column before opening another.
+**Theorem.** For $m\ge512$, Red can obtain a strict win in **both** legal games against every Blue player following this schedule. There is no requirement to split a column or to finish one column before opening another. [Using Tutte's factor theorem](fewerspokes.md) reduces the bound to 41 leaves.
 
 Thus the schedule alone cannot refute two red wins, even allowing full freedom in choosing the local blue moves. In the actual problem Alice has a single board, Bob can take exterior edges of his own choice and the winner for arbitrary orders remains open.
 
