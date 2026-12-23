@@ -1,4 +1,4 @@
-# Direct check for $q\le0$
+# Direct check for nonpositive row sum
 
 Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 

@@ -67,7 +67,7 @@ using $s\le4$, $a\le6$ and $w\ge a-3$.
 
 Group the remaining crossing edges by exterior endpoint. Pair identical types, leaving either one or three singletons. Alice takes one singleton first, pairing the other two if present. She answers all subsequent moves by the mate. For any exterior pair the contribution is at least $L_{ij}-2$. With one singleton it is exactly $L_{ij}$. With three singletons, if exactly one of them meets the possible weak star edge with $G_{ij}=2$, Alice takes that one first. In all other cases her choice is arbitrary. Indeed when zero or two singletons meet that pair the contribution is at least zero, and taking its sole singleton gives one. Thus all three final pair sums on the star are positive. The center has positive sum with every other vertex, which gives $F>0$.
 
-## Small check for $q\le0$
+## Small check for nonpositive row sum
 
 Here only exterior scores matter. Partition the free crossings into pairs at a common exterior endpoint, leaving one singleton at each vertex with an odd number of free crossings. While playing the reduced game Alice answers a blue move in a deleted pair with the other edge, keeping all scores unchanged over those two moves. The reduced game has odd length, so Alice also has the last move there and can keep splitting deleted pairs until the full exterior is exhausted.
 
