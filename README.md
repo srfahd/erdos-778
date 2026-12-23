@@ -22,6 +22,8 @@ Bob wins (iii) if Alice interrupts the initial star **at most three times** befo
 
 **Bob wins if the interruptions form disjoint paths and cycles** for all orders from four. The [degree-two proof](degreeduel.md) covers more generally every graph of interruptions whose triangles are components and which has no dominating edge. It uses both centers from order eight, or one center with two unrestricted leaves in odd orders from eleven. The finite solutions cover the smaller orders.
 
+For odd orders from nine [the five-move exchange](balance.md) also allows balanced dominating edges, for instance a complete balanced bipartite graph of interruptions, provided every triangle is a component.
+
 **Bob wins if the interruptions form [any disjoint union of stars](forest.md)**. The centers and sizes may all be unknown. This includes a single spanning star, for which the preceding degree test does not apply.
 
 [Opening one of a matching of remaining orbits](mirrormatch.md) also allows Bob to switch successfully. The matching must include the newly opened orbit. In a different direction, [a sparse attack](sparsemirror.md) needs only $O(\sqrt{n\log n})$ mirrored interruptions before the first internal edge, all sharing a vertex. The subsequent play may violate the orbit limit.

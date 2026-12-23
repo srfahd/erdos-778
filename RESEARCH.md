@@ -1455,3 +1455,7 @@ Two independent reviews examined the priority changes, hub identification, the t
 ### Two moves in the nine-vertex core
 
 [The two-row strategy](tworows.md) handles the direct link attack in every one of the nine types. In 313 with two negative leaves it gives a sharp threshold for the policy otherwise splitting rows, in view of the one-move obstruction. Six types use a different pair for withdrawal. The checker and independent review cover both versions of 313, 796 positions in total, 19,556 third red moves and 1,836 fixed replies. Early red moves in the core that do not pass the two tests are still open under this policy. The next experiment is to test the first active row on its own with a negative blue target already in the core.
+
+### Balanced domination
+
+[Five final moves](balance.md) extend the single-center theorem at odd orders from nine. If every triangle is a component, only a dominating loose pair needs a degree test. At its positive end either half the leaves or one fewer suffices. The equal-degree case includes the complete balanced bipartite graph. Two independent checks of the inference about the last column and of the final reversal found no remaining objection. The local script checks 306 ordered windows, 1,572 exchanges and eight final degree exclusions. Next explore the effect of replacing balance by a restriction only on the last links.
