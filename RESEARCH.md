@@ -1783,3 +1783,7 @@ Two independent reviews checked the response order, virtual edge and reductions.
 ### Starting 13/9A 17/14 and 17/9A 13/14 together
 
 [The transfer with an earlier split](spoke213.md) and [the continuation after 17](fresh17.md) leave 24, 27, 28, 47, 48 and 78. Independent review and reruns checked the exits and transfers. The first run gave 719 exits and eight direct checks, 651,423 entries and 341,319 fixed replies. The second gave 253 exits, 1,339,632 entries and 500,595 fixed replies. Next check red 24 against the strategy for the third stage.
+
+### Allowing two more negative full rows
+
+[The weaker test](fourbound.md) works even if the negative count exceeds the positive count by one or two. Augmenting to two more negatives throughout preserves the same surviving center vectors. The wider version passed independent review and gave 160 projected games and 22,006,080 misses on a repeat. The stronger lower bound of eight unmatched triples still uses the original comparison.

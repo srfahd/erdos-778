@@ -4,7 +4,7 @@ Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
 Use the hypotheses and conclusions of [the four-center theorem](fourinner.md), with four possible defect vertices. The vertices in the other part of the active graph are rows. Call a degree-four row full. Let $p$ count the full rows of score two and $q$ the full rows of score minus two. The other full rows have score zero.
 
-**Theorem.** If $p\ge q$, then $p\le2$. For $p=2$ only four sorted center vectors are possible,
+**Theorem.** If $q\le p+2$, then $p\le2$. For $p=2$ only four sorted center vectors are possible,
 ```math
  (-4,0,0,2),\ (-3,0,0,1),\ (-2,0,0,0),\ (-1,-1,0,0).
 ```
@@ -12,7 +12,7 @@ There is no restriction on the number, signs or supports of degree-three rows in
 
 ## A weaker strict test
 
-Suppose $p\ge q$ and $p>0$. Work on the main board after reducing degree-two rows to stubs. The centers have sum minus two. Bob second has a strategy $S$ forcing strictness, and Bob first cannot force a heavy win. All rows finish between minus six and six. Hence the sorted initial center scores $c=(z,x,y,w)$ lie between minus six and four by [the center bound](evenfour.md#bounding-the-center-scores). That argument uses only the range of row scores and the two strategy guarantees.
+Suppose $q\le p+2$ and $p>0$. Work on the main board after reducing degree-two rows to stubs. The centers have sum minus two. Bob second has a strategy $S$ forcing strictness, and Bob first cannot force a heavy win. All rows finish between minus six and six. Hence the sorted initial center scores $c=(z,x,y,w)$ lie between minus six and four by [the center bound](evenfour.md#bounding-the-center-scores). That argument uses only the range of row scores and the two strategy guarantees.
 
 Consider the following weaker test on a subset of the rows. Include an extra fixed score of minus four and require the sum of the minimum and maximum to be at most minus two. Bob second must force this test after these operations.
 
@@ -22,11 +22,11 @@ Consider the following weaker test on a subset of the rows. Include an extra fix
 
 These operations follow from [split-pair projection](contraction.md#removing-pairs). They are also available after any even prefix under $S$.
 
-For this **weaker test** one may add negative full rows until there are as many as positive. Each new row can finish at most at two, so its score can never spoil success. At every column add the corresponding single positions, adjusting the final number of stubs to have the original parity of the number of free moves there. More explicitly, if there was a stub, use it for the next new position. If there was no stub, add the new position and a stub together, splitting them whenever played. Thus the original strategy still works by interleaving with these split pairs. This augmentation is used only to test $S$, never to construct a first-player win on the original board.
+For this **weaker test** one may add negative full rows until their number is $p+2$. Each new row can finish at most at two, so its score can never spoil success. At every column add the corresponding single positions, adjusting the final number of stubs to have the original parity of the number of free moves there. More explicitly, if there was a stub, use it for the next new position. If there was no stub, add the new position and a stub together, splitting them whenever played. Thus the original strategy still works by interleaving with these split pairs. This augmentation is used only to test $S$, never to construct a first-player win on the original board.
 
 ## Initial tests
 
-The [reader](fourbound.py) uses the weaker test with $k$ opposite pairs of full rows, for $0\le k\le\min(p,3)$. Stubs occur in the columns of odd score. It skips $k\ge2$ if $z<-4$. From 53 sorted vectors of the required sum, 33 pass $k=0$ and 25 pass both first tests. Among the latter are exactly fifteen with $z<-4$. They consist of
+The [reader](fourbound.py) uses the weaker test with two negative full rows in addition to $k$ opposite pairs of full rows, for $0\le k\le\min(p,3)$. Stubs occur in the columns of odd score. It skips $k\ge2$ if $z<-4$. From 53 sorted vectors of the required sum, 33 pass $k=0$ and 25 pass both first tests. Among the latter are exactly fifteen with $z<-4$. They consist of
 ```math
  (-6,-4,4,4),\ (-6,-3,3,4),\ (-5,-5,4,4)
 ```
@@ -41,7 +41,7 @@ For the other twelve vectors use [the attack on column 0](evenfour.md#taking-one
 Now apply [the red opening for even rows](evendone.md). Alice keeps playing at column 0 in fresh positive full rows. We give the changes needed for arbitrary rows of degree three.
 
 * The combined-column test is unchanged. For each negative full row outside the retained list, split its two moves in the combined columns. Every omitted row then finishes at least at minus four, including the degree-three rows without restrictions on their moves. A blue reply on a degree-three row has the same effect on this test as one at a stub. Its effect on the column is included and no row need be retained for that reply. All counts used to ensure the availability of fresh positive rows use $p$ alone.
-* To test two or three consecutive immediate blocks, use the weaker strict test. An immediate block is a blue move in the row just opened by Alice. After $k$ such blocks, omit the untouched positive full rows in pairs with negatives, augmenting the negatives first as above. This leaves $k$ negative full rows and the $k$ blocked rows. Each blocked row has score two and the two columns other than 0 and its blue column free. The first-block exclusions from the combined-column test still apply.
+* To test two or three consecutive immediate blocks, use the weaker strict test. An immediate block is a blue move in the row just opened by Alice. After $k$ such blocks, omit the untouched positive full rows in pairs with negatives, augmenting the negatives first as above. This leaves $k+2$ negative full rows and the $k$ blocked rows. Each blocked row has score two and the two columns other than 0 and its blue column free. The first-block exclusions from the combined-column test still apply.
 * The 48 two-block tests leave four possibilities, given as $(c,\text{blue columns})$,
 ```math
  ((-6,0,0,4),33),\quad ((-6,0,2,2),23),
@@ -64,4 +64,4 @@ work=$(mktemp -d)
 c++ -O3 -std=c++17 fourbound.cpp -o "$work/check"
 python3 fourbound.py "$work/check"
 ```
-The output gives the initial counts and the surviving histories. It ends with `66` and `160 2455952` for the additional combined-column checks, projected games and C++ cache misses including recomputations.
+The output gives the initial counts and the surviving histories. It ends with `66` and `160 22006080` for the additional combined-column checks, projected games and C++ cache misses including recomputations.

@@ -1,4 +1,4 @@
-"""At most two positive full rows when there are no more negative ones."""
+"""At most two positive full rows when the negative excess is at most two."""
 
 from itertools import combinations_with_replacement
 import subprocess
@@ -8,6 +8,7 @@ from evendone import CASES, off_column, group_works, update
 
 
 def bob(c, rows):
+    rows = rows + [(15, -2)] * 2
     global queries, calls
     free = stubs(c)
     for m, v in rows:

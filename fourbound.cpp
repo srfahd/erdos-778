@@ -119,7 +119,7 @@ bool win(const State &input, bool red) {
 int main() {
   State s{};
   while (scanf("%d%d", &s.n, &s.stubs) == 2) {
-    assert(0 <= s.n && s.n <= 6 && 0 <= s.stubs && s.stubs < 16);
+    assert(0 <= s.n && s.n <= 8 && 0 <= s.stubs && s.stubs < 16);
     for (int &v : s.center) {
       int read = scanf("%d", &v);
       assert(read == 1);
