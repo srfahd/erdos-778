@@ -1343,3 +1343,7 @@ Two independent cross-checks and a separate adversarial review gave no outstandi
 ### Five more exclusions in B
 
 [The extended check](extra34.md) now includes B39, B58, B59 and B67. In each, 18 wins for Alice. The symmetry covers B49. The full group of 18 checks reached 3,743,977,055 cumulative visits and 14,410,681,697 blue choices. A reviewer checked the completed verifications, the source used with progress output and the six remaining moves. The other three positions still under study on this route are X, C and D. None of these branches is required in [the order-sixteen proof](win16.md).
+
+### Early stars of arbitrary size with two unrestricted leaves
+
+For [the even-order strategy](coverlate.md), a growing size limit on a star can be removed unless the first interruption comes when only $xt$ remains and a particular negative leaf becomes saturated. Failure there requires a three and otherwise only scores of absolute value one. The independent reviewer confirmed 8,948 nonterminal states, 54,145 stopping transitions, six exceptions at order ten and 2,000 sampled runs. The proof now specifies that the preceding turn is in the game with separated pairs omitted. The remaining board has one missing edge with endpoint scores of minus one and one. We need to exclude an ending with every score of absolute value one in the even clique left over.
