@@ -16,7 +16,7 @@ All three games are played on a complete graph. Alice opens in red and Bob plays
 
 In a fixed pairing strategy Bob partitions the available edges into pairs and responds on the mate of Alice's choice. One singleton is allowed for parity. For each such strategy the defeating play may depend on the pairing. General adaptive play remains open in (i) and (iii).
 
-**[Guaranteed degrees and the choice of a threshold](peaks.md)** · [Two simultaneous lower bounds](bothpeaks.md) transfer across two orders with the roles exchanged. [After a triangle](neighborpeaks.md) even the parity of the winning degree must remain open in a hypothetical winning strategy for Alice.
+**[Guaranteed degrees and the choice of a threshold](peaks.md)** · [Submitted together](SUBMISSION25.md) with receipt [xw4fd9](https://erdosproblemaday.com/submission/xw4fd9). [Two simultaneous lower bounds](bothpeaks.md) transfer across two orders with the roles exchanged. [After a triangle](neighborpeaks.md) even the parity of the winning degree must remain open in a hypothetical winning strategy for Alice.
 
 [The two guaranteed maximum degrees agree at almost every order](singlepeak.md) when each player is considered separately against an opponent minimizing that player's maximum. For the original comparison, [a late switch](latepeak.md) forces any successful Alice strategy to leave its winning degree undecided through $r(n)$ red moves for almost all orders, for every $r(n)=o(\sqrt{n/\log n})$.
 
