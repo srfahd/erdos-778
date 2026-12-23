@@ -1739,3 +1739,7 @@ In [the position after 38](pressure38.md) there are three nonadjacent low vertic
 [The joint test after 38](early38.md) covers any two early blue moves among the eight or any number all meeting vertex 4. A single strategy for Alice handles both restrictions. Independent review and reruns checked the eleven representative positions, with 1,285,052 entries covering every opening, 166,975 final recursion states and 548,734 fixed replies. The extended blue search on 38 after 34, 13, 67, 78, 47 and 14 made over four billion calls in total without a proof. This does not decide the unrestricted position.
 
 [The 13/9A line](twored213.md) now covers 19 and 1A after 14/15. Review and rerun gave 609 exits and 18 direct tests, with 1,077,394 entries and 421,803 fixed replies. The remaining moves here are 16 and 25.
+
+### Unmatched triples are necessary at four sites
+
+[The mixed case](matchedmix.md) rules out opposite signs in equal numbers on every triple, even allowing neutral degree-four rows. Once a row cannot finish at zero, only the extremes of magnitude four can matter for rows. The independent review and reruns checked the 69 smaller boards, with 1,336 distinct projected tests and 3,243,325 C++ cache misses. Next consider two opposite rows on different triples in addition to matched ones.
