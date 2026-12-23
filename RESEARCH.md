@@ -1607,3 +1607,7 @@ The [complete 31-move proof](after89.md) uses 17 followed by red 79 for the fina
 ### The only simultaneous outcomes through twelve edges
 
 [The residual classification](twoactive.md) shows that a strict win as second player and failure to force a heavy win as first player occur together only on the indicated complete bipartite graphs for two through twelve free edges. This is a finite exhaustive argument. The two-center strategy itself works at every size. A separate agent audited the labeling, capacity encoding, both turn orders and the dummy isolate, and reproduced all six rows. At twelve edges 132,381 graphs with repetitions gave 611,576 capacity vectors passing both color tests, 2,178 second-player strict wins among them and two exceptions before quotienting by center exchange. Check fourteen and try to generalize via all possible locations of the negative entry in a light outcome.
+
+### Two possible sites for the negative score
+
+[An exchange argument](twodefect.md) now gives the same classification for arbitrary free graphs if at most two vertices can receive the unique negative score of a light outcome. This uses all colorings of the indicated sizes. Two reviewers checked the component argument and both interleavings. A fixed negative isolate is impossible by swapping the last pair of moves. At two sites their component must be complete bipartite, and any nontrivial remainder would give a heavy strategy. Investigate three or more sites.
