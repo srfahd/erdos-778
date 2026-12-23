@@ -1289,3 +1289,7 @@ The [three-interruption theorem](doublethree.md) uses up to three free images at
 ### Relaxed exterior conditions
 
 For transfers with four extra vertices, [an obstruction from order eighteen in the core](fourmax.md) allows a positive exterior sum, provided the exterior maximum plus minimum is nonpositive. This is a separate condition from the earlier obstruction. For an odd increment a [three-singleton bound](gapthree.md) complements the odd increment proof. Each argument passed independent review. Running `python3 -B fourmax.py` gives seven reduced cases from 174 descriptions per parity. The [pairing version](fourmaxshort.md) gives 110 checked orientations in `python3 -B fourmaxshort.py` without minimax. A remaining direction is to allow a small positive exterior maximum covered by the core even when the exterior comparison itself fails.
+
+### One more exclusion after D 03/89
+
+[Red 07 wins against blue 47](extra34.md). Its verification added 587,617,412 visits and 2,169,935,250 blue choices. A reviewer checked the instrumentation, incremental counts, 407,491,464 target closures, 2,840 internal-edge cases and the remaining symmetry. The seven gaps here are 48, 49, 57, 58, 59, 78 and 79. Blue 48 is being examined next.
