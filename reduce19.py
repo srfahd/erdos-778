@@ -1,4 +1,4 @@
-"""Check the choice of subgames on nineteen. Leaves three explicit hypotheses."""
+"""Check the choice of subgames on nineteen. The three remaining lines are discharged in win19.md."""
 
 from collections import Counter
 from itertools import permutations

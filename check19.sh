@@ -44,6 +44,9 @@ stage213(){
     "$work/outer213" 37
     "$work/outer213" 47
     run box29 after29 red29
+    python3 -B audit19.py
+    python3 -B audit78.py
+    run sym78 close78 last59 first78
 }
 tables(){
     for file in reduce19 linked19 answer67 diamond19 oneround holes19 fiveholes \
@@ -68,7 +71,8 @@ earlier(){
     sh check_stars17.sh
     sh check18.sh ten
 }
-case "${1:-}" in
+case "${1:-win}" in
+    win) tables; earlier; other; stage3; fresh; stage215; stage213 ;;
     stage215|stage213|stage3|fresh|tables|other|earlier) "$1" ;;
-    *) echo "Use stage215, stage213, stage3, fresh, tables, other or earlier" >&2; exit 2 ;;
+    *) echo "Use win, stage215, stage213, stage3, fresh, tables, other or earlier" >&2; exit 2 ;;
 esac
