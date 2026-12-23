@@ -1439,3 +1439,7 @@ Two independent reviews examined the priority changes, hub identification, the t
 ### One exceptional link for even orders
 
 [The late change of correspondence](duelflag.md) allows arbitrarily many internal interruptions and both links from any one orbit per two pairs at even orders. At most one extra red link needs to be excluded, after at least $2r-3$ earlier ordinary interruptions during the final spoke. This count can be replaced by a local check at the positive end of the pair. A reviewer examined the schedule and the transposition, and the script reproduced 19,600 patterns, 7,252 priority states and 561 score vectors. The odd-order proof using a terminal exchange does not apply when the extremal scores are three and minus one. Next try changing the order of the first blue links or the moment the correspondence changes.
+
+### A single move in the core
+
+[The one-exception test](singleexit.md) covers 313 and 215 when Bob can choose one early blue move in the core but otherwise splits the rows. Alice can predetermine her eight openings. A reviewer checked the sign of the retained link, the lower bounds, the reader and the command. Verification reproduced all 225 and 241 positions and 818,197 and 2,943,498 fixed replies. Two early moves in the core leave many cases beyond this argument. Next investigate using this additional freedom or combining a change of row with a move in the core.
