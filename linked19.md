@@ -12,6 +12,8 @@ with red before blue. No reservations have been made.
 
 **Proposition.** Bob wins after 26/12. After 46/12 it suffices to handle red 67. Alternatively after 46/16, Bob wins every branch except possibly 17, and on 17/12 it suffices to handle red 48 and 78. The last labels are fresh in each of these three remaining moves. Each is a separate position before Bob replies, without withdrawals.
 
+[The continuation 67/24](answer67.md) now completes the second strategy at order nineteen.
+
 ## Reading the tables
 
 Use the five [tables](linked19.py) in the string ROWS. The names 26, alt and start correspond respectively to 26/12, 46/12 and 46/16. Below start on red 25 use 24 and continue at table 25. On 17 use 12 and continue at table 12. The other question marks are the three remaining positions in the statement.
