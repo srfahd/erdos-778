@@ -1,4 +1,4 @@
-# A losing continuation after 49
+# Two losing continuations after 49
 
 Fahd AfwAllah · 23 December 2026 · [AI disclosure](README.md#disclosure)
 
@@ -20,6 +20,14 @@ Vertex 1 scores five with only its links to 6, 7, 8, 9 and A still free. List fu
 
 The common continuation leaves 29 edges with Bob next. Every edge at 1 has been used and the score there is four.
 
+## Another losing reply
+
+In the same position after 14/39 and red 13, a blue 69 also loses. Alice takes 16 and proceeds as follows, again writing blue first and using an immediate commitment on all other blue choices.
+
+* On 17, 19 or 1A take 15.
+* If Bob played 17 or 1A, only 19 remains to be handled. If he played 19, only 17, 18 and 1A remain.
+* In those five continuations Alice takes 1A if available and 17 otherwise. Every next blue edge admits an immediate commitment.
+
 ## Verification
 
 Run the [reader](fatal49.cpp) with assertions enabled in the repository root.
@@ -35,4 +43,4 @@ On the last 29 edges, the reader may also stop when the fixed reader verifies a 
 
 Each open cache key includes all eleven scores and all 55 edges under a common permutation. The leading bit, six bits per score, the edge bits and three status bits fit in 125 bits. A table collision may overwrite an entry, and reuse requires equality of the full key. The fixed cache is separate.
 
-One run gave 187 commitments at six preliminary stages, 10,810,794 calls on the last board including quick tests, 406,159 floor tests after preliminary filters and 6,868,236 fixed replies overall.
+One run gave 187 commitments at six preliminary stages, 10,810,794 calls on the last board including quick tests, 406,159 floor tests after preliminary filters and 6,868,236 fixed replies through the first proof. The second proof adds nine stages and 281 immediate commitments, bringing the overall number of fixed replies to 21,793,122.

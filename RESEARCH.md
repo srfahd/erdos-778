@@ -1853,3 +1853,5 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 ### Next response at 27
 
 [The 27 reply](red27.md) and [the following table](other27.md) reduce this case to seven continuations of 24/25 and one of 47/24. Both passed adversarial review. The separate replay yielded 38 and 526 ordinary exits with 18 additional direct tests and 593,399 and 594,283 fixed replies. Continue with the remaining eight paths.
+
+[The extended refutation](fatal49.md) also covers 69 after 14/39 13, with 16 in red. The reviewed extension retains the six earlier stages and adds nine stages with 281 direct commitments. The fresh local run confirmed 21,793,122 fixed replies in total. Neither 59 nor 69 is viable at this turn.

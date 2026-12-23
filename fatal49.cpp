@@ -237,9 +237,11 @@ Status49 force49(const Board &b, bool quick = false) {
   ref = 8 * k + passed49;
   return passed49;
 }
+bool otherBranch;
 Board start49(string line) {
-  Board b = after256("57364635384914391359");
-  b.play(1, 5, 1);
+  Board b =
+      after256(otherBranch ? "57364635384914391369" : "57364635384914391359");
+  b.play(1, otherBranch ? 6 : 5, 1);
   assert(line.size() % 4 == 0);
   for (int i = 0; i < line.size(); i += 2)
     b.play(label(line[i]), label(line[i + 1]), i % 4 == 0 ? -1 : 1);
@@ -287,4 +289,18 @@ int main() {
   assert(moves(b).size() == 29);
   assert(force49(b) == passed49);
   printf("calls %lld floor %lld fixed %lld\n", visits, queries, fixedResponses);
+  fflush(stdout);
+  otherBranch = true;
+  solved.clear();
+  checks = initial = 0;
+  early49("", {"17", "19", "1A"});
+  early49("1715", {"19"});
+  early49("1915", {"17", "18", "1A"});
+  early49("1A15", {"19"});
+  early49("1715191A");
+  early49("1915171A");
+  early49("1915181A");
+  early49("19151A17");
+  early49("1A151917");
+  printf("second %d checks %d fixed %lld\n", initial, checks, fixedResponses);
 }
