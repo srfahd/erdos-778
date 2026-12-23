@@ -1889,3 +1889,5 @@ On [the second long path](force6A.md), Bob wins after 5A by the unique reply 6A.
 ### Four missing assignments, first range
 
 [The minimal board of deficiency two](secondboard.md) allows a saving against either starting order for positive slacks. [The resulting classification](fourabove.md) now covers maximum four when the number of active vertices is at least the number of rounds and all initial scores are at least minus one. The proof passed independent adversarial review. The case with one fewer vertex than rounds requires a stronger counting argument with one unassigned move.
+
+[Replying 26 to 15](shift27.md) leaves only 17 and 68 in that line. Adversarial review and a local rerun covered 2,664 ordinary exits, 162 direct tests and 12 strong withdrawals with 69,812 fixed replies. The other immediate moves still under study are 26, 28, 57 and 58.
