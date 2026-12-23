@@ -1859,3 +1859,7 @@ The [reply 49](after49.md) to 38 works for every continuation outside a list of 
 ### Zero slack
 
 [The zero-slack argument](zeroslack.md) excludes deficiency one with arbitrary nonnegative slacks and deficiency two with one zero slack and more vertices than rounds. The three-move argument also applies after just one red move with a saving. The same two vertices survive every qualifying opening, which forces universal adjacency. The proof passed independent review. Next investigate a negative slack of minus one with its vertex isolated from the other positive demands.
+
+### Three missing assignments with positive slacks
+
+[The intact links argument](intactpair.md) rules out even a single missing crossing from the two surviving vertices. The [three-unit extension](threefailure.md) uses maximal subsets whose deletion costs one unit of deficiency. If no opening crosses these subsets, the tasks separate and give three savings. Otherwise an appropriate crossing would have to be a surviving link, impossible. Independent adversarial review checked the two slack cases after the edge between centers, uniqueness of the pair and the cost-one argument. Next investigate maximum four.
