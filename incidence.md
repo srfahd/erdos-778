@@ -59,6 +59,8 @@ Under that same extra slack hypothesis a [projected exterior attack](singlepair.
 
 [Following a shortest path](singlegeo.md) in a nearly tight exterior set forces at least four vertices scoring two away from the neighborhood of the negative vertex. [Three paths to one neutral vertex](singletripod.md) improve the count to at least six. A connected enlarged set has at least three more such vertices than neutral ones, and any nearest neutral serves at most two of them.
 
+[A stronger separation of nearest neutral vertices](singledouble.md) raises the conditional count to seven. A direct [four-edge exchange](noleaves.md) excludes every degree-one vertex with at least four edges. This rules out the entire single-vertex case with the additional slack assumption by applying the [compulsory sweeps](singlefinish.md).
+
 A [minimum exception](sparelength.md) to the two-center classification cannot have a mutually admissible first round in the two opposing strategies. More generally the first return to identical colored edge sets must take at least $(r-1)/5$ rounds.
 
 ## Reproducing the checks
